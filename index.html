@@ -982,7 +982,9 @@ G.TAG_DEFS = {
   'platform985':{ name:'985 平台',    type:'soft' },
   'platform211':{ name:'211 平台',    type:'soft' },
   'platform1': { name:'一本平台',     type:'soft' },
-  'startup':   { name:'创业经历',     type:'soft' }
+  'startup':   { name:'创业经历',     type:'soft' },
+  'patent':    { name:'发明专利',     type:'hard' },
+  'baoyan':    { name:'保研资格',     type:'hard' }
 };
 
 /* ---------- 知识账本（按专业大类） ---------- */
@@ -1024,10 +1026,9 @@ G.TRANSFER = {
 /* ---------- 跑酷投递 ---------- */
 G.PARKOUR = {
   duration: 5000,
-  target: 9,           // >9 即成功（点击 9 次及以上）
-  great: 13,           // ≥13 大成功
-  good: 9,             // ≥9 成功
-  meh: 6,              // ≥6 勉强
+  /* PC 端 6 次即可，手机端放宽到 9 次 */
+  pc:    { target:6, great:10, meh:4 },
+  mobile:{ target:9, great:13, meh:6 },
   tick: 560,           // 头像移动间隔基准（ms）
   easeMin: 0.82,       // 人脉 0 时的移动倍率（越快越难）
   easeMax: 1.40        // 人脉 100 时的移动倍率（越慢越容易）
@@ -1044,6 +1045,24 @@ G.STARTUP = {
   init:{ cash:100000, team:3, product:0, users:0, runway:8 },
   costPerMonth: 6000,    // 每月固定成本
   teamCost: 1500         // 每人每月
+};
+
+/* ---------- 经济压力 ---------- */
+G.ECON = {
+  monthlyCost: 1000,     // 每月强制扣除的零花钱
+  romanceCost: 1500,     // 触发恋爱事件时的额外开销
+  debtWorkGain: 500      // 负债时打工一次的进账（与兼职卡一致）
+};
+
+/* ---------- 隐藏线：专利发明 ---------- */
+G.PATENT = {
+  max: 3,                // 最多 3 个
+  ap: 2,
+  costMoney: 2000,
+  costEnergy: 25,
+  cash: 70000,           // 每个专利 7 万补贴
+  project: 20,           // 研究强相关数值 +20
+  baoyanAt: 3            // 3 个专利触发保研
 };
 
 /* ---------- 秋招 ---------- */
@@ -1087,8 +1106,8 @@ G.YEAR_GOALS = [
   },
   {
     id:'research', name:'研究', icon:'🔬',
-    desc:'进课题组、做项目、打比赛。项目和竞赛是简历里最硬的两块。',
-    match:['project','race','lab','research','library']
+    desc:'进课题组、做项目、打比赛，还能申请专利拿补贴。',
+    match:['project','race','lab','research','library','patent']
   },
   {
     id:'intern', name:'实习', icon:'💼',
@@ -1097,10 +1116,16 @@ G.YEAR_GOALS = [
   },
   {
     id:'startup', name:'创业', icon:'🚀',
-    desc:'攒项目、攒人、攒比赛，为那条隐藏的创业线做准备。',
-    match:['project','race','social','lab','writing']
+    desc:'攒项目、攒人、攒比赛，为创业线做准备，也能走专利路线。',
+    match:['project','race','social','lab','writing','patent']
   }
 ];
+
+/* 强绑定：任何目标下都保留的通用行动（休息 / 摆烂 / 打工） */
+G.UNIVERSAL_ACTIONS = ['rest','slack','parttime'];
+
+/* 负债时唯一可做的行动 */
+G.DEBT_ACTION = 'parttime';
 
 G.goalById = function(id){
   for(var i=0;i<G.YEAR_GOALS.length;i++) if(G.YEAR_GOALS[i].id === id) return G.YEAR_GOALS[i];
@@ -1226,6 +1251,12 @@ G.ACTIONS = [
     desc:'竞赛 +7 · 获奖率看专业能力',
     fx:{ energy:-25, money:-200, contest:7 },
     special:'race' },
+
+  { id:'patent', name:'申请专利', icon:'📜', ap:2,
+    desc:'花 2000 申请 · 成功项目 +20 · 补贴 7 万',
+    avail:function(s){ return s.flags.patentUnlocked && (s.patents || 0) < G.PATENT.max; },
+    fx:{ energy:-25, money:-2000 },
+    special:'patent' },
 
   { id:'social', name:'社交', icon:'🤝', ap:1,
     desc:'人脉 +5',
@@ -1871,7 +1902,7 @@ G.events = [
 /* ============================================================
    D. 情感与家庭 R48–R57
    ============================================================ */
-{ id:'R48', cat:'情感家庭', title:'表白 / 被表白', ch:[0,1,2,3,4,5], cond:function(s){ return !s.romance; },
+{ id:'R48', cat:'情感家庭', title:'表白 / 被表白', ch:[0,1,2,3,4,5], love:true, cond:function(s){ return !s.romance; },
   desc:'晚上十点，一条消息：在吗？我有话想跟你说。',
   opts:[
     { label:'接受', hint:'心态 +15 · 每周少一点时间', fx:{ mood:15, energy:-5, flag:'romance' },
@@ -1882,7 +1913,7 @@ G.events = [
       text:'你们聊了一晚上别的。第二天见面，都当什么都没发生。' }
   ]},
 
-{ id:'R49', cat:'情感家庭', title:'恋爱脑', ch:[1,2,3,4,5], cond:function(s){ return s.romance; },
+{ id:'R49', cat:'情感家庭', title:'恋爱脑', ch:[1,2,3,4,5], love:true, cond:function(s){ return s.romance; },
   desc:'「周六陪我去看展嘛。」周六你本来约了组会。',
   opts:[
     { label:'陪对象', hint:'心态 +5 · 项目 −2', fx:{ mood:5, project:-2, money:-150 },
@@ -1891,7 +1922,7 @@ G.events = [
       text:'你去了组会。晚上收到一条消息：「你好像很忙。」' }
   ]},
 
-{ id:'R50', cat:'情感家庭', title:'分手', ch:[1,2,3,4,5,6], cond:function(s){ return s.romance; },
+{ id:'R50', cat:'情感家庭', title:'分手', ch:[1,2,3,4,5,6], love:true, cond:function(s){ return s.romance; },
   desc:'「我们好像不太合适。」这句话你其实早有预感。',
   opts:[
     { label:'挽回', hint:'生活费 −200 · 心态 +5', fx:{ money:-200, mood:5, flag:'romance' },
@@ -1900,7 +1931,7 @@ G.events = [
       text:'你把她送的东西收进一个纸箱，塞到床底。很久以后才扔。' }
   ]},
 
-{ id:'R51', cat:'情感家庭', title:'异地恋', ch:[2,3,4,5], cond:function(s){ return s.romance; },
+{ id:'R51', cat:'情感家庭', title:'异地恋', ch:[2,3,4,5], love:true, cond:function(s){ return s.romance; },
   desc:'她在另一个城市实习。一个月见一次，来回高铁四百八。',
   opts:[
     { label:'继续跑', hint:'生活费 −500 · 心态 −3', fx:{ money:-500, mood:-3, energy:-8 },
@@ -2863,6 +2894,7 @@ G.newState = function(majorKey, majorName, familyKey){
     yearGoal:null,
     yearGoalChapter:null,
     yearGoalHistory:[],
+    patents:0,
     romance:false,
     delaySemesters:0,
     socialDebuff:{ weeks:0, mul:1 },
@@ -3390,15 +3422,20 @@ U.rulesHTML = function(){
     '<div class="rules-h">资源</div>' + resRows +
 
     '<div class="rules-h">学年目标</div>' +
-    '<p class="rules-p">每到新学年（大一上 / 大二上 / 大三上 / 大四上 / 毕业后一年）会让你选一个目标：<b>绩点 / 研究 / 实习 / 创业</b>。</p>' +
-    '<p class="rules-p">行动卡会按目标<b>分组</b>：上排是“推荐行动”，下排是“其他行动”，卡片上还有分类小标签。目标只影响推荐顺序，不限制你怎么玩。</p>' +
+    '<p class="rules-p">每到新学年（大一上 / 大二上 / 大三上 / 大四上）会让你选一个目标：<b>绩点 / 研究 / 实习 / 创业</b>。</p>' +
+    '<p class="rules-p">目标是<b>强绑定</b>的：当年只开放该目标相关的行动卡，外加「休息 / 摆烂 / 打工」三张通用卡，其他路线的卡今年看不到。</p>' +
+    '<p class="rules-p">选「研究」或「创业」会额外开启隐藏线路<b>专利发明</b>：申请成功给项目经历 +20、补贴 7 万；集满 3 个专利获得保研资格，可在第四年末或第五年末换一个保底研究生名额。</p>' +
+
+    '<div class="rules-h">账本与负债</div>' +
+    '<p class="rules-p">每月（每 4 周）固定扣 <b>1000 元</b>零花钱；触发恋爱事件额外扣 <b>1500 元</b>。</p>' +
+    '<p class="rules-p">余额为负时，除了打工（兼职 / 家教）以外的行动全部锁死，直到把余额补回 0 以上。</p>' +
 
     '<div class="rules-h">随机事件与学期结算</div>' +
     '<p class="rules-p">每回合 25% 概率触发随机事件，每学期至少 2 个。选项没有纯赚的，选之前看清楚代价。</p>' +
     '<p class="rules-p">每学期末结算绩点；寒暑假额外给 <b>3 AP</b>，同一项第二次选收益减半。</p>' +
 
     '<div class="rules-h">四种小游戏</div>' +
-    '<p class="rules-p">📮 <b>跑酷投递</b>：5 秒内点中 HR 头像 9 次，人脉越高头像越慢。</p>' +
+    '<p class="rules-p">📮 <b>跑酷投递</b>：5 秒内点中 HR 头像（PC 6 次 / 手机 9 次），人脉越高头像越慢。</p>' +
     '<p class="rules-p">🎲 <b>跑团面试</b>：d20 + 六维加值 vs DC，三题过两题；大成功/大失败有额外效果。</p>' +
     '<p class="rules-p">🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。</p>' +
     '<p class="rules-p">🚀 <b>创业</b>：8 个月经营，会吃掉大四上的秋招回合。</p>' +
@@ -3801,7 +3838,9 @@ F.ONBOARD_PAGES = [
       html:
         '<p class="ob-lead">除了六维，你还有五项资源要管：</p>' + res +
         '<p class="ob-lead" style="margin-top:16px">另外，<b>每学年开始会让你选一个目标</b>：绩点 / 研究 / 实习 / 创业。</p>' +
-        '<p class="rules-p">行动卡会按目标分成「推荐行动」和「其他行动」两排，推荐只是排序，不会限制你。目标随时可以在右上方「?」里回顾。</p>'
+        '<p class="rules-p">目标是<b>强绑定</b>的：当年只开放和目标相关的行动卡，外加「休息 / 摆烂 / 打工」三张通用卡。</p>' +
+        '<p class="rules-p">每月固定扣 1000 元零花钱，恋爱事件再扣 1500；<b>余额为负时只能打工</b>，直到补回 0 以上。</p>' +
+        '<p class="rules-p">选研究或创业会开启隐藏线路「专利发明」，集满 3 个专利可以换来保研资格。</p>'
     };
   }
 ];
@@ -3881,6 +3920,11 @@ F.askYearGoal = function(cb){
           s.yearGoalChapter = s.chapter;
           s.yearGoalHistory = s.yearGoalHistory || [];
           s.yearGoalHistory.push({ chapter:s.chapter, goal:g.id });
+          if(g.id === 'research' || g.id === 'startup'){
+            s.flags.patentUnlocked = true;
+            G.log('隐藏线路开启：专利发明。', 'good');
+            U.toast('隐藏线路', 'up', '专利发明');
+          }
           G.log('本学年目标：' + g.name, 'chapter');
           U.toast('学年目标', 'up', g.name);
           U.refresh();
@@ -3955,6 +3999,7 @@ F.renderStage = function(){
   var scenes = F.SCENES[s.chapter] || F.SCENES[0];
   var sc = scenes[(s.week - 1) % scenes.length];
   var tips = [];
+  if(s.res.money < 0) tips.push('你现在欠钱了：只能去打工（兼职 / 家教）把余额补到 0 以上。');
   if(s.ap <= 2) tips.push('这个学期的行动点快见底了。');
   if(s.res.energy <= 30) tips.push('你已经连着几天没睡好。');
   if(s.res.mood <= 30) tips.push('你有点撑不住了。');
@@ -3981,19 +4026,22 @@ F.actionsHTML = function(){
   if(mc) cards.splice(2, 0, mc);
 
   var goal = s.yearGoal ? G.goalById(s.yearGoal) : null;
-  var rec = [], rest = [];
-  cards.forEach(function(c){
-    if(goal && goal.match.indexOf(c.id) >= 0) rec.push(c);
-    else rest.push(c);
-  });
+  var universal = G.UNIVERSAL_ACTIONS || [];
 
   var html = '';
-  if(goal && rec.length){
-    html += '<div class="section-label">推荐行动 · 本年目标「' + goal.icon + ' ' + goal.name + '」</div>';
-    html += '<div class="goal-group-note">' + U.esc(goal.desc) + '</div>';
-    html += '<div class="action-grid">' + rec.map(function(c){ return F.cardHTML(c, true); }).join('') + '</div>';
-    html += '<div class="section-label">其他行动</div>';
-    html += '<div class="action-grid">' + rest.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
+  if(goal){
+    /* 强绑定：今年只开放目标相关的行动卡 + 通用行动 */
+    var bound = [], univ = [];
+    cards.forEach(function(c){
+      if(goal.match.indexOf(c.id) >= 0) bound.push(c);
+      else if(universal.indexOf(c.id) >= 0) univ.push(c);
+    });
+    html += '<div class="section-label">本年目标「' + goal.icon + ' ' + goal.name + '」· 专属行动</div>';
+    html += '<div class="goal-group-note">' + U.esc(goal.desc) +
+            '　<span style="color:#7d8a9e">其他路线的行动卡今年不开放。</span></div>';
+    html += '<div class="action-grid">' + bound.map(function(c){ return F.cardHTML(c, true); }).join('') + '</div>';
+    html += '<div class="section-label">通用行动</div>';
+    html += '<div class="action-grid">' + univ.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
   } else {
     html += '<div class="section-label">行动卡 · 本周只能选一张</div>';
     html += '<div class="action-grid">' + cards.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
@@ -4003,8 +4051,11 @@ F.actionsHTML = function(){
 
 F.cardHTML = function(c, rec){
   var s = G.state;
+  var debt = s.res.money < 0;
+  var locked = debt && c.id !== G.DEBT_ACTION;
+  var cost = (debt && c.id === G.DEBT_ACTION) ? 0 : c.ap;   /* 负债时打工免费 */
   var avail = !c.avail || c.avail(s);
-  var disabled = !avail || s.ap < c.ap;
+  var disabled = !avail || s.ap < cost || locked;
   var cls = 'action-card' + (disabled ? ' disabled' : '') + (c.ap === 0 ? ' story-card' : '') + (rec ? ' rec-card' : '');
 
   var cats = G.goalsOfAction(c.id);
@@ -4013,12 +4064,13 @@ F.cardHTML = function(c, rec){
   }).join('');
   if(c.ap === 0) tags += '<span class="card-tag">恢复</span>';
   if(!cats.length && c.ap > 0) tags += '<span class="card-tag">生活</span>';
+  if(locked) tags += '<span class="card-tag" style="color:#ffaab2;border-color:rgba(255,95,109,.35);background:rgba(255,95,109,.1)">欠债中</span>';
 
   return '<button class="' + cls + '" data-act="' + c.id + '">' +
     (rec ? '<span class="card-badge-rec">推荐</span>' : '') +
     '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
     '<span class="ac-name">' + U.esc(c.name) + '</span>' +
-    '<span class="ac-ap' + (c.ap === 0 ? ' zero' : '') + '">' + c.ap + ' AP</span></span>' +
+    '<span class="ac-ap' + (cost === 0 ? ' zero' : '') + '">' + cost + ' AP</span></span>' +
     '<span class="ac-desc">' + U.esc(c.desc) + '</span>' +
     (tags ? '<span class="ac-tags">' + tags + '</span>' : '') +
     '<span class="ac-fx">' + F.fxPills(c.fx) + '</span>' +
@@ -4061,8 +4113,10 @@ F.bindActions = function(root){
 F.doCard = function(card){
   var s = G.state;
   if(!s) return;
-  if(card.ap > s.ap){ U.toast('行动点不够', 'down', ''); return; }
-  s.ap -= card.ap;
+  /* 负债时打工不消耗行动点，避免 AP 用尽后卡死 */
+  var cost = (s.res.money < 0 && card.id === G.DEBT_ACTION) ? 0 : card.ap;
+  if(cost > s.ap){ U.toast('行动点不够', 'down', ''); return; }
+  s.ap -= cost;
   s.actionCounts[card.id] = (s.actionCounts[card.id] || 0) + 1;
   s.lastActionId = card.id;
 
@@ -4078,6 +4132,7 @@ F.doCard = function(card){
   switch(card.special){
     case 'internship': return F.specialInternship(after);
     case 'race': return F.specialRace(after);
+    case 'patent': return F.specialPatent(after);
     case 'transfer':
       s.transfer.prep = Math.min(100, s.transfer.prep + 15);
       U.toast('转学材料', 'up', '+15%');
@@ -4161,6 +4216,62 @@ F.specialRace = function(after){
   });
 };
 
+/* ---------------- 隐藏线：专利发明 ---------------- */
+F.specialPatent = function(after){
+  var s = G.state;
+  var P = G.PATENT;
+  if((s.patents || 0) >= P.max){
+    U.toast('专利已满', 'down', '3 / 3');
+    return after();
+  }
+  var p = G.clamp(0.2 + (s.stats.major + s.stats.project) / 260, 0.2, 0.85);
+  var ok = G.chance(p);
+  var title, body, color;
+
+  if(ok){
+    s.patents = (s.patents || 0) + 1;
+    /* 研究强相关数值 +20，直接加，不吃边际递减 */
+    s.stats.project = G.clamp(s.stats.project + P.project, 0, 100);
+    G.gainMoney(P.cash);
+    G.addTag('发明专利', 'hard');
+    G.log('第 ' + s.patents + ' 个专利授权，补贴 7 万到账。', 'good');
+    title = '专利授权';
+    color = '#3fd6a0';
+    body = '代理所打来电话：授权了。\n\n' +
+           '项目经历 +' + P.project + '　补贴 +' + (P.cash / 10000) + ' 万\n' +
+           '当前专利：' + s.patents + ' / ' + P.max;
+    if(s.patents >= P.baoyanAt && !s.flags.baoyan){
+      s.flags.baoyan = true;
+      G.addTag('保研资格', 'hard');
+      G.log('三个专利到手，保研资格生效。', 'good');
+      body += '\n\n三个专利凑齐——学院给了你一个保研名额。';
+      color = '#f5c451';
+    }
+    G.sfx.win();
+  } else {
+    title = '被驳回';
+    color = '#ffa65c';
+    body = '审查意见下来了：创造性不足。\n\n' +
+           '你看着那两页意见书，把技术方案又改了一版。\n' +
+           '（申请费 2000 已经花掉了）';
+    G.sfx.lose();
+  }
+
+  U.modal({
+    eyebrow:'隐藏线 · 专利发明', title:title,
+    body:'<div style="text-align:center;font-family:monospace;font-size:13px;color:#8d99ad;margin-bottom:14px">' +
+           '本次成功概率 ' + Math.round(p*100) + '% · 已有 ' + s.patents + ' / ' + P.max + ' 个专利</div>' +
+         '<p>' + U.esc(body).replace(/\n/g,'<br>') + '</p>',
+    size:'narrow',
+    footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="pat-ok">继 续</button></div>',
+    onMount:function(panel){
+      panel.querySelector('#pat-ok').addEventListener('click', function(){
+        U.closeModal(); U.refresh(); after();
+      });
+    }
+  });
+};
+
 /* ---------------- 推进一回合 ---------------- */
 F.advance = function(){
   var s = G.state;
@@ -4182,9 +4293,25 @@ F.advance = function(){
     return G.ending.show('dropout');
   }
 
+  F.chargeMonthly();
   U.refresh();
   if(s.week > G.WEEKS_PER_CHAPTER){ return F.endChapter(); }
   F.maybeEvent(function(){ F.beginWeek(); });
+};
+
+/* 每月强制扣零花钱：第 4/8/12/16/20 周各扣一次 */
+F.chargeMonthly = function(){
+  var s = G.state;
+  if(!s) return;
+  if(s.week > G.WEEKS_PER_CHAPTER) return;
+  if(s.week % 4 !== 0) return;
+  var key = 'rent_' + s.chapter + '_' + s.week;
+  if(s.flags[key]) return;
+  s.flags[key] = true;
+  var cost = G.ECON.monthlyCost;
+  G.gainMoney(-cost);
+  U.toast('本月零花钱', 'down', '−' + U.fmtMoney(cost));
+  G.log('这个月的零花钱和生活开销划走了 ' + cost + '。', 'money');
 };
 
 /* ---------------- 随机事件 ---------------- */
@@ -4232,6 +4359,15 @@ F.showEvent = function(ev, after){
   s.totalEvents++;
   s.lastEventWeek = s.week;
   G.log('【' + ev.title + '】', 'event');
+
+  /* 恋爱事件强制开销 */
+  if(ev.love){
+    var cost = G.ECON.romanceCost;
+    G.gainMoney(-cost);
+    U.toast('恋爱开销', 'down', '−' + U.fmtMoney(cost));
+    G.log('谈恋爱是要花钱的：这个月多支出 ' + cost + '。', 'money');
+    U.refresh();
+  }
 
   var opts = ev.opts.map(function(o){
     var reqOk = true, needTxt = '';
@@ -4356,7 +4492,7 @@ F.endChapter = function(){
         panel.querySelector('#ch-next').addEventListener('click', function(){
           U.closeModal();
           if(s.chapter >= 8) return G.ending.compute();
-          if(s.chapter === 7) return F.beginChapter(8);
+          if(s.chapter === 7) return F.baoyanGate(function(){ F.beginChapter(8); });
           F.vacation(function(){ F.beginChapter(s.chapter + 1); });
         });
       }
@@ -4364,12 +4500,40 @@ F.endChapter = function(){
   });
 };
 
+/* ---------------- 保研名额（第四年末 / 第五年末） ---------------- */
+F.baoyanGate = function(cb){
+  var s = G.state;
+  if(!s.flags.baoyan || s.kaoyanResult) return cb();
+  U.modal({
+    eyebrow:'第四年末 · 保研名额',
+    title:'你有一个保底的研究生',
+    body:'<p>三个专利换来的保研名额，现在生效了。</p>' +
+         '<p>接受就去读研；也可以先留着，第五年末还能用。</p>',
+    opts:[
+      { label:'现在就接受（读研）', hint:'结局锁定为「再给自己三年」',
+        onClick:function(){
+          s.kaoyanResult = '上岸';
+          G.addTag('保研资格', 'hard');
+          G.log('接受保研名额，准备读研。', 'good');
+          U.toast('保研', 'up', '已接受');
+          U.refresh();
+          cb();
+        } },
+      { label:'留到第五年末再看', hint:'先找工作，明年这个名额还在',
+        onClick:function(){
+          s.flags.baoyanDeferred = true;
+          G.log('保研名额先留着，明年再说。', 'event');
+          cb();
+        } }
+    ]
+  });
+};
+
 F.ensureEvents = function(cb){
   var s = G.state;
   if(s.eventsThisChapter >= G.EVENT.minPerChapter) return cb();
   var ev = F.pickEvent();
-  if(!ev) return cb();
-  F.showEvent(ev, function(){ F.ensureEvents(cb); });
+  if(!ev) return cb();  F.showEvent(ev, function(){ F.ensureEvents(cb); });
 };
 
 /* ---------------- 寒暑假 ---------------- */
@@ -5199,6 +5363,12 @@ G.mini.shell = function(cfg){
 G.mini.parkour = function(opts){
   opts = opts || {};
   var P = G.PARKOUR;
+  /* 设备判定：PC 6 次即可，手机放宽到 9 次 */
+  var ua = navigator.userAgent || '';
+  var mobile = (window.matchMedia && window.matchMedia('(pointer: coarse)').matches)
+            || (/Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(ua) && ('ontouchstart' in window));
+  var prof = mobile ? P.mobile : P.pc;
+  var target = prof.target, great = prof.great, meh = prof.meh;
   /* 难度挂钩人脉：人脉越高，HR 移动越慢、越好点 */
   var net = G.clamp(G.state.stats.network, 0, 100);
   var ease = P.easeMin + (net/100) * (P.easeMax - P.easeMin);
@@ -5213,7 +5383,7 @@ G.mini.parkour = function(opts){
 
   var shell = G.mini.shell({
     title:'跑酷投递',
-    sub:'把简历塞进 HR 的邮箱 · 5 秒内点中头像 ' + P.target + ' 次'
+    sub:'把简历塞进 HR 的邮箱 · 5 秒内点中头像 ' + target + ' 次（' + (mobile ? '手机' : 'PC') + '）'
   });
 
   shell.body.innerHTML =
@@ -5221,7 +5391,7 @@ G.mini.parkour = function(opts){
       '<div class="pk-timerbar"><div class="pk-timerfill" id="pk-fill"></div></div>' +
       '<div class="parkour-hud">' +
         '<div class="pk-stat"><div class="k">命中</div><div class="v" id="pk-hits">0</div></div>' +
-        '<div class="pk-stat"><div class="k">目标</div><div class="v" style="font-size:22px;color:#8d99ad">' + P.target + '</div></div>' +
+        '<div class="pk-stat"><div class="k">目标</div><div class="v" style="font-size:22px;color:#8d99ad">' + target + '</div></div>' +
         '<div class="pk-stat"><div class="k">空点</div><div class="v" id="pk-miss" style="font-size:22px;color:#8d99ad">0</div></div>' +
       '</div>' +
       '<div class="pk-tip">人脉 ' + Math.round(net) + ' · ' + netLabel + '</div>' +
@@ -5230,7 +5400,7 @@ G.mini.parkour = function(opts){
       '<div class="pk-hint-lock" id="pk-lock">' +
         '<div>' +
           '<h3>准备好了吗</h3>' +
-          '<p>5 秒，点中 HR 头像 ' + P.target + ' 次。<br>手会抖，这很正常。</p>' +
+          '<p>5 秒，点中 HR 头像 ' + target + ' 次。<br>手会抖，这很正常。</p>' +
           '<p style="color:#8d99ad;font-size:12px;margin-bottom:18px">人脉 ' + Math.round(net) + ' → ' + netLabel + '</p>' +
           '<button class="btn btn-primary btn-lg" id="pk-start">开 始</button>' +
         '</div>' +
@@ -5264,11 +5434,11 @@ G.mini.parkour = function(opts){
     avatarEl.classList.add('hit');
     setTimeout(function(){ avatarEl.classList.remove('hit'); }, 90);
     G.sfx.tap();
-    if(hits >= P.target){
+    if(hits >= target){
       arenaEl.classList.add('gold');
       hitsEl.classList.add('gold');
     }
-    if(hits >= P.target && hits % P.target === 0){
+    if(hits >= target && hits % target === 0){
       G.ui.floatText('+1 over', '#f5c451');
     }
   }
@@ -5297,9 +5467,9 @@ G.mini.parkour = function(opts){
     fillEl.style.width = '0%';
 
     var tier, label, sub, color;
-    if(hits >= P.great){ tier = 'great'; label = '大成功'; color = '#f5c451'; sub = '三份简历全部进初筛，其中一份盖了免笔试的章。'; }
-    else if(hits >= P.good){ tier = 'good'; label = '成功'; color = '#3fd6a0'; sub = '三份简历都进了初筛。HR 的头像在你眼前晃了一下。'; }
-    else if(hits >= P.meh){ tier = 'meh'; label = '勉强'; color = '#ff9a5c'; sub = '只有一家进了初筛。另外两家在你点下去之前就关了窗口。'; }
+    if(hits >= great){ tier = 'great'; label = '大成功'; color = '#f5c451'; sub = '三份简历全部进初筛，其中一份盖了免笔试的章。'; }
+    else if(hits >= target){ tier = 'good'; label = '成功'; color = '#3fd6a0'; sub = '三份简历都进了初筛。HR 的头像在你眼前晃了一下。'; }
+    else if(hits >= meh){ tier = 'meh'; label = '勉强'; color = '#ff9a5c'; sub = '只有一家进了初筛。另外两家在你点下去之前就关了窗口。'; }
     else { tier = 'fail'; label = '失败'; color = '#ff5f6d'; sub = '全部已读不回。你甚至不确定自己有没有点中过。'; }
 
     if(tier === 'great' || tier === 'good') G.sfx.win(); else G.sfx.lose();
@@ -5339,7 +5509,7 @@ G.mini.parkour = function(opts){
   arenaEl.addEventListener('touchstart', function(e){
     if(e.target === avatarEl || avatarEl.contains(e.target)){
       if(running && !ended){ hits++; hitsEl.textContent = hits; G.sfx.tap();
-        if(hits >= P.target){ arenaEl.classList.add('gold'); hitsEl.classList.add('gold'); } }
+        if(hits >= target){ arenaEl.classList.add('gold'); hitsEl.classList.add('gold'); } }
     } else if(running && !ended){
       misses++; missEl.textContent = misses;
     }
@@ -6215,6 +6385,7 @@ A.renderStage = function(){
   else if(w <= 18) hint = '签三方之前，你都可以反悔。';
   else if(w === 19) hint = '答辩准备。知识账本会被翻出来。';
   else hint = '大四上结束。';
+  if(s.res.money < 0) hint = '你现在欠钱了：只能先打工（兼职 / 家教）把余额补到 0 以上。';
 
   var story =
     '<div class="story">' +
@@ -6234,13 +6405,15 @@ A.renderStage = function(){
     (s.yearGoal ? ' · 本年目标「' + G.goalById(s.yearGoal).name + '」' : '') +
     '</div><div class="action-grid">';
   actions.forEach(function(c){
-    var dis = s.ap < (c.ap || 0) || (c.avail && !c.avail());
+    var debt = s.res.money < 0;
+    var cost = (debt && c.id === 'parttime') ? 0 : (c.ap || 0);
+    var dis = s.ap < cost || (c.avail && !c.avail()) || (debt && c.id !== 'parttime');
     var cls = 'action-card' + (dis ? ' disabled' : '') + (c.hot ? ' gold-card' : '') + (c.rec ? ' rec-card' : '');
     html += '<button class="' + cls + '" data-au="' + c.id + '">' +
       (c.rec ? '<span class="card-badge-rec">推荐</span>' : '') +
       '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
       '<span class="ac-name">' + c.name + '</span>' +
-      '<span class="ac-ap' + (c.ap ? '' : ' zero') + '">' + (c.ap || 0) + ' AP</span></span>' +
+      '<span class="ac-ap' + (cost ? '' : ' zero') + '">' + cost + ' AP</span></span>' +
       '<span class="ac-desc">' + c.desc + '</span></button>';
   });
   html += '</div>';
@@ -6283,7 +6456,6 @@ A.actions = function(){
         au.prepStack += 1;
         G.flow.doCard({ id:'drill', ap:0, fx:{ major:2, energy:-8, know:true } });
         U.toast('刷题', 'up', 'OA 加成 +3');
-        G.flow.advance();
       } });
   }
   if(w >= 8 && w <= 12){
@@ -6293,7 +6465,6 @@ A.actions = function(){
         au.mock = Math.min(9, au.mock + 3);
         G.flow.doCard({ id:'mock', ap:0, fx:{ comm:2, mood:-2, energy:-6 } });
         U.toast('模拟面试', 'up', '+' + au.mock);
-        G.flow.advance();
       } });
     list.push({ id:'interview', name:'去面试', icon:'🗣', ap:1,
       desc:'从待面试名单里选一家 · 跑团判定', hot:true,
@@ -6325,7 +6496,6 @@ A.actions = function(){
         s.flags.defensePrep = (s.flags.defensePrep || 0) + 3;
         G.flow.doCard({ id:'defense', ap:0, fx:{ major:2, energy:-8, know:true } });
         U.toast('答辩准备', 'up', '+' + s.flags.defensePrep);
-        G.flow.advance();
       } });
   }
   list.push({ id:'research', name:'研究目标公司', icon:'🔍', ap:1,
@@ -6333,7 +6503,11 @@ A.actions = function(){
     run:function(){
       au.research = Math.min(6, au.research + 2);
       G.flow.doCard({ id:'research', ap:0, fx:{ network:2, energy:-5 } });
-      G.flow.advance();
+    } });
+  list.push({ id:'parttime', name:'兼职 / 家教', icon:'💰', ap:1,
+    desc:'生活费 +500 · 精力 −15',
+    run:function(){
+      G.flow.doCard({ id:'parttime', ap:0, fx:{ energy:-15, mood:-2, money:500 } });
     } });
   list.push({ id:'rest', name:'休息', icon:'🛌', ap:0,
     desc:'精力 +25 · 心态 +8',
@@ -6357,8 +6531,9 @@ A.actions = function(){
 
 A.doAction = function(card){
   var s = G.state;
-  if(s.ap < (card.ap || 0) || (card.avail && !card.avail())){ U.toast('现在不能这么做', 'down', ''); return; }
-  if(card.ap) s.ap -= card.ap;
+  var cost = (s.res.money < 0 && card.id === 'parttime') ? 0 : (card.ap || 0);
+  if(s.ap < cost || (card.avail && !card.avail())){ U.toast('现在不能这么做', 'down', ''); return; }
+  if(cost) s.ap -= cost;
   U.refresh();
   card.run();
 };
@@ -6882,7 +7057,7 @@ L.renderStage = function(){
     '<div class="story">' +
       '<div class="story-eyebrow">第二人生 · 毕业后一年 · 第 ' + s.week + ' 周</div>' +
       '<h3 class="story-title">' + ROUTE_NAME[sl.main] + (sl.sub ? ' · 辅线 ' + ROUTE_NAME[sl.sub] : '') + '</h3>' +
-      '<p class="story-text">' + U.esc(scene) + '</p>' +
+      '<p class="story-text">' + U.esc(scene) + (s.res.money < 0 ? '\n你现在欠钱了：只能先去打工把余额补到 0 以上。' : '') + '</p>' +
       '<div class="kv-grid" style="margin-top:14px">' + prog + '</div>' +
     '</div>' +
     '<div class="section-label">本周行动</div><div class="action-grid" id="sl-actions"></div>';
@@ -6891,12 +7066,14 @@ L.renderStage = function(){
   var box = stage.querySelector('#sl-actions');
   var acts = L.actions();
   acts.forEach(function(c){
-    var dis = s.ap < c.ap || (c.avail && !c.avail());
+    var debt = s.res.money < 0;
+    var cost = (debt && c.id === 'parttime') ? 0 : c.ap;
+    var dis = s.ap < cost || (c.avail && !c.avail()) || (debt && c.id !== 'parttime');
     var b = document.createElement('button');
     b.className = 'action-card' + (dis ? ' disabled' : '') + (c.hot ? ' gold-card' : '');
     b.innerHTML = '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
       '<span class="ac-name">' + c.name + '</span>' +
-      '<span class="ac-ap' + (c.ap ? '' : ' zero') + '">' + c.ap + ' AP</span></span>' +
+      '<span class="ac-ap' + (cost ? '' : ' zero') + '">' + cost + ' AP</span></span>' +
       '<span class="ac-desc">' + c.desc + '</span>';
     b.addEventListener('click', function(){
       if(dis) return;
@@ -6919,8 +7096,7 @@ L.actions = function(){
         G.flow.doCard({ id:'study', ap:0, fx:g });
         if(L.hasRoute('kaoyan')) s.routes.kaoyan = Math.min(100, s.routes.kaoyan + (L.isMain('kaoyan') ? 8 : 5));
         if(L.hasRoute('kaogong')) s.routes.kaogong = Math.min(100, s.routes.kaogong + (L.isMain('kaogong') ? 8 : 5));
-        U.toast('复习', 'up', '进度 +' + (8));
-        G.flow.advance();
+        U.toast('复习', 'up', '进度 +8');
       } });
   }
 
@@ -6935,14 +7111,12 @@ L.actions = function(){
     desc:'生活费 +600 · 精力 −12',
     run:function(){
       G.flow.doCard({ id:'parttime', ap:0, fx:{ money:600, energy:-12, mood:-2 } });
-      G.flow.advance();
     } });
   list.push({ id:'family', name:'陪家人', icon:'🏠', ap:1,
     desc:'心态 +8 · 家庭线',
     run:function(){
       G.flow.doCard({ id:'family', ap:0, fx:{ mood:8 } });
       if(s.flags.familySupport) s.res.mood = G.clamp(s.res.mood + 3, 0, 100);
-      G.flow.advance();
     } });
   list.push({ id:'rest', name:'休息', icon:'🛌', ap:0,
     desc:'精力 +25 · 心态 +6',
@@ -6952,8 +7126,9 @@ L.actions = function(){
 
 L.doAction = function(card){
   var s = G.state;
-  if(s.ap < card.ap) return;
-  s.ap -= card.ap;
+  var cost = (s.res.money < 0 && card.id === 'parttime') ? 0 : card.ap;
+  if(s.ap < cost) return;
+  s.ap -= cost;
   U.refresh();
   card.run();
 };
@@ -7138,6 +7313,14 @@ L.gradRetest = function(){
 L.finalWeek = function(){
   var s = G.state;
   var sl = s.secondlife;
+
+  /* 第五年末：之前留着的保研名额在这里兜底生效 */
+  if(s.flags.baoyan && !s.kaoyanResult){
+    s.kaoyanResult = '上岸';
+    G.addTag('保研资格', 'hard');
+    G.log('第五年末，保研名额生效。', 'good');
+  }
+
   var lines = [];
   if(sl.offers.length) lines.push('<div style="color:#8ce9c4">拿到了 ' + sl.offers.length + ' 个 offer（最高 ' + Math.max.apply(null, sl.offers.map(function(o){ return o.salary; })) + ' 万）</div>');
   if(s.kaoyanResult) lines.push('<div>考研：' + s.kaoyanResult + '</div>');
@@ -7671,7 +7854,7 @@ M.help = function(){
       '<p><b style="color:#fff">转学</b>：大一下获知信息 → 大二上打听、申请 → 大二下考试。评分 =（竞赛×2 + 专业能力）÷ 3 + 骰点修正。转入 985 会延毕 2 学期。</p>' +
       '<p><b style="color:#fff">知识账本</b>记录你学过和答错过的东西，大四下答辩时会逐条回收。</p>' +
       '<div class="section-label" style="margin:18px 0 10px">四种小游戏</div>' +
-      '<p>📮 <b>跑酷投递</b>：5 秒内点中 HR 头像 9 次以上。人脉越高，HR 动得越慢、越好点。<br>' +
+      '<p>📮 <b>跑酷投递</b>：5 秒内点中 HR 头像（PC 6 次 / 手机 9 次）。人脉越高，HR 动得越慢、越好点。<br>' +
       '🎲 <b>跑团面试</b>：d20 + 六维加值 vs 难度 DC，三题过两题。<br>' +
       '🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。<br>' +
       '🚀 <b>创业</b>：8 个月，拿投资、招人、活下来。会吃掉大四秋招。</p>' +
