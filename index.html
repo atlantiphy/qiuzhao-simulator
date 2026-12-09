@@ -799,6 +799,163 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .goal-pick .opt-label .ic{font-size:17px;}
 @media(max-width:560px){.goal-pick{grid-template-columns:1fr;}}
 
+
+/* ============================================================
+   应用：侧栏图标 / 股市 / 恋爱 App
+   ============================================================ */
+
+/* ---------- 侧栏应用图标 ---------- */
+.apps-card .app-icons{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.app-icon{
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  padding:10px 6px;border-radius:12px;border:1px solid var(--line);
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  transition:.16s ease;
+}
+.app-icon:hover{transform:translateY(-2px);border-color:rgba(255,154,92,.5);background:rgba(255,107,61,.08);}
+.app-icon .ai{font-size:22px;line-height:1;}
+.app-icon .an{font-size:11px;color:var(--txt2);letter-spacing:.04em;}
+
+/* ---------- 应用外壳 ---------- */
+.app-overlay{
+  position:fixed;inset:0;z-index:95;
+  background:rgba(4,6,10,.88);
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  animation:fadeIn .18s ease both;
+}
+.app-panel{
+  width:min(880px,100%);max-height:calc(100vh - 40px);
+  display:flex;flex-direction:column;
+  border-radius:20px;border:1px solid var(--line-hi);
+  background:linear-gradient(180deg,#141d2b,#0d1420);
+  box-shadow:0 30px 80px rgba(0,0,0,.65);
+  overflow:hidden;
+  animation:modalIn .26s cubic-bezier(.2,.8,.3,1) both;
+}
+.app-head{
+  display:flex;align-items:center;gap:12px;
+  padding:14px 18px;border-bottom:1px solid var(--line);
+  background:rgba(255,255,255,.02);
+}
+.app-emoji{font-size:24px;line-height:1;}
+.app-head-main{flex:1;min-width:0;}
+.app-title{font-family:var(--serif);font-size:18px;letter-spacing:.04em;}
+.app-sub{font-size:11px;color:var(--dim);margin-top:3px;font-family:var(--mono);}
+.app-body{flex:1;overflow:auto;padding:16px 18px 24px;}
+
+/* ---------- 股市 ---------- */
+.stock-tip{
+  font-size:11.5px;color:var(--dim);line-height:1.8;
+  padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.03);
+  border:1px solid var(--line);margin-bottom:10px;
+}
+.stock-tip .up{color:#ff6b6b;}
+.stock-tip .down{color:#2ee6a8;}
+.stock-events{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;}
+.st-event{font-size:11px;color:var(--txt2);}
+.st-event.up{color:#ffb0a0;}
+.st-event.down{color:#8ce9c4;}
+.stock-group{margin-bottom:16px;}
+.stock-group-h{
+  font-size:10.5px;letter-spacing:.18em;color:var(--dim);
+  padding:6px 2px;border-bottom:1px solid var(--line);margin-bottom:4px;
+}
+.stock-row{
+  display:grid;grid-template-columns:minmax(0,1.6fr) 70px 78px 72px 62px;
+  gap:8px;align-items:center;padding:9px 6px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.stock-row:hover{background:rgba(255,255,255,.025);}
+.st-name{display:flex;align-items:baseline;gap:6px;min-width:0;flex-wrap:wrap;}
+.st-name b{font-size:13.5px;font-weight:600;}
+.st-code{font-size:10px;color:var(--dim);font-family:var(--mono);}
+.st-sector{font-size:9.5px;padding:0 5px;border-radius:4px;border:1px solid;line-height:1.5;}
+.st-price{font-family:var(--mono);font-size:13px;text-align:right;color:#fff;}
+.st-chg{font-family:var(--mono);font-size:12px;text-align:right;}
+.st-chg.up{color:#ff6b6b;}
+.st-chg.down{color:#2ee6a8;}
+.st-chg.flat{color:var(--dim);}
+.st-hold{font-family:var(--mono);font-size:11px;text-align:right;color:var(--txt2);}
+.st-trade{
+  font-size:11px;padding:5px 8px;border-radius:8px;
+  border:1px solid rgba(255,107,61,.4);color:#ffcdb9;background:rgba(255,107,61,.1);
+  transition:.15s;
+}
+.st-trade:hover{background:rgba(255,107,61,.2);}
+
+.trade-head{display:flex;align-items:baseline;gap:14px;}
+.th-price{font-family:var(--mono);font-size:30px;color:#fff;}
+.th-chg{font-family:var(--mono);font-size:14px;}
+.th-chg.up{color:#ff6b6b;}
+.th-chg.down{color:#2ee6a8;}
+.th-chg.flat{color:var(--dim);}
+.trade-actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px;}
+.ta-col{display:flex;flex-direction:column;gap:6px;}
+.ta-title{font-size:10.5px;letter-spacing:.18em;color:var(--dim);margin-bottom:2px;}
+.ta-col .btn{justify-content:center;}
+.trade-note{font-size:11px;color:var(--dim);line-height:1.7;margin:14px 0 0;}
+
+/* ---------- 恋爱 App ---------- */
+.love-orient{max-width:420px;margin:30px auto;text-align:center;}
+.lo-title{font-family:var(--serif);font-size:22px;margin-bottom:8px;}
+.lo-sub{font-size:12px;color:var(--dim);line-height:1.8;margin-bottom:22px;}
+.lo-btns{display:flex;gap:14px;justify-content:center;}
+.lo-btn{
+  flex:1;max-width:170px;padding:26px 10px;border-radius:16px;
+  border:1px solid var(--line-hi);background:rgba(255,255,255,.04);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:14px;transition:.18s;
+}
+.lo-btn span{font-size:40px;line-height:1;}
+.lo-btn:hover{border-color:rgba(255,154,92,.6);background:rgba(255,107,61,.1);transform:translateY(-2px);}
+
+.love-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:12px;color:var(--txt2);}
+.love-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;}
+.love-card{
+  border:1px solid var(--line);border-radius:16px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));
+  display:flex;flex-direction:column;
+}
+.love-photo{
+  height:130px;display:grid;place-items:center;font-size:58px;
+  filter:saturate(1.05);
+}
+.love-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1;}
+.love-name{font-size:15px;font-weight:600;}
+.love-name span{font-size:11px;color:var(--dim);font-weight:400;margin-left:4px;}
+.love-tag{font-size:11px;color:#ffd0bd;}
+.love-line{font-size:11.5px;color:var(--dim);line-height:1.7;min-height:36px;}
+.love-match{font-size:11px;color:var(--txt2);margin-top:auto;}
+.love-match b.good{color:#8ce9c4;}
+.love-match b.mid{color:#ffd98a;}
+.love-match b.low{color:#ff9aa3;}
+.love-card .btn{margin-top:8px;}
+.love-note{font-size:11px;color:var(--dim);line-height:1.8;margin-top:14px;}
+.love-partner{
+  max-width:520px;margin:24px auto;text-align:center;
+  border:1px solid rgba(255,143,178,.35);border-radius:18px;
+  background:radial-gradient(400px 200px at 50% 0%,rgba(255,143,178,.12),transparent 70%),rgba(255,255,255,.03);
+  padding:26px 20px;
+}
+.lp-title{font-size:11px;letter-spacing:.2em;color:#ff9ab5;margin-bottom:12px;}
+.lp-who{font-family:var(--serif);font-size:26px;margin-bottom:6px;}
+.lp-sub{font-size:12px;color:var(--txt2);margin-bottom:16px;}
+.love-perk{
+  font-size:12px;line-height:1.9;color:var(--txt2);text-align:left;
+  border:1px dashed rgba(255,255,255,.15);border-radius:12px;padding:12px 14px;
+  background:rgba(0,0,0,.18);
+}
+.love-perk b{color:#fff;}
+
+@media(max-width:600px){
+  .app-overlay{padding:0;}
+  .app-panel{max-height:100vh;height:100vh;border-radius:0;}
+  .stock-row{grid-template-columns:minmax(0,1.2fr) 60px 64px 56px 52px;gap:5px;}
+  .love-grid{grid-template-columns:1fr;}
+  .love-photo{height:150px;}
+}
+
 </style>
 </head>
 <body>
@@ -1428,6 +1585,120 @@ G.OFFER_RANK = function(salaryTotal){
   if (salaryTotal > 0)   return 'C';
   return 'D';
 };
+
+</script>
+<script>
+/* ===== js/data/stocks.js ===== */
+/* ============================================================
+   stocks.js —— 股市数据（2010–2020 A股 / 美股 结构性走势）
+   drift: 年化漂移（长期趋势）  vol: 年化波动  beta: 对大盘的敏感度
+   ============================================================ */
+window.G = window.G || {};
+
+G.STOCK_SECTORS = {
+  tech:     { name:'科技',   color:'#5b9cff' },
+  ev:       { name:'新能源', color:'#3fd6a0' },
+  consumer: { name:'消费',   color:'#ff9a5c' },
+  finance:  { name:'金融',   color:'#f5c451' },
+  estate:   { name:'地产',   color:'#a78bfa' },
+  energy:   { name:'能源',   color:'#9aa7ba' },
+  pharma:   { name:'医药',   color:'#ff8fb2' }
+};
+
+/* 20 个标的：长期趋势参考真实历史（科技长牛、白酒长牛、地产见顶、石油阴跌、乐视退市） */
+G.STOCKS = [
+  { id:'aapl',  name:'苹果',     code:'AAPL',  market:'US', sector:'tech',     price:52, drift: 0.26, vol:0.28, beta:1.05, note:'智能手机时代的最大赢家' },
+  { id:'amzn',  name:'亚马逊',   code:'AMZN',  market:'US', sector:'tech',     price:48, drift: 0.30, vol:0.30, beta:1.10, note:'云业务撑起第二增长曲线' },
+  { id:'msft',  name:'微软',     code:'MSFT',  market:'US', sector:'tech',     price:44, drift: 0.20, vol:0.22, beta:0.95, note:'老牌巨头，稳得像债券' },
+  { id:'goog',  name:'谷歌',     code:'GOOGL', market:'US', sector:'tech',     price:40, drift: 0.19, vol:0.25, beta:1.00, note:'广告现金牛' },
+  { id:'nvda',  name:'英伟达',   code:'NVDA',  market:'US', sector:'tech',     price:30, drift: 0.42, vol:0.42, beta:1.40, note:'十年十倍，波动也十倍' },
+  { id:'tsla',  name:'特斯拉',   code:'TSLA',  market:'US', sector:'ev',       price:36, drift: 0.45, vol:0.62, beta:1.50, note:'马斯克概念股，心脏不好别碰' },
+
+  { id:'moutai',name:'贵州茅台', code:'600519', market:'A', sector:'consumer', price:58, drift: 0.30, vol:0.26, beta:1.00, note:'A股信仰，越跌越有人买' },
+  { id:'wly',   name:'五粮液',   code:'000858', market:'A', sector:'consumer', price:42, drift: 0.24, vol:0.30, beta:1.05, note:'白酒第二把交椅' },
+  { id:'midea', name:'美的集团', code:'000333', market:'A', sector:'consumer', price:24, drift: 0.18, vol:0.26, beta:0.90, note:'家电龙头，现金流好' },
+  { id:'gree',  name:'格力电器', code:'000651', market:'A', sector:'consumer', price:20, drift: 0.12, vol:0.28, beta:0.90, note:'空调卖到天花板' },
+
+  { id:'pingan',name:'中国平安', code:'601318', market:'A', sector:'finance',  price:18, drift: 0.10, vol:0.24, beta:0.85, note:'保险巨头，长期慢牛' },
+  { id:'cmb',   name:'招商银行', code:'600036', market:'A', sector:'finance',  price:15, drift: 0.09, vol:0.20, beta:0.80, note:'零售之王' },
+  { id:'icbc',  name:'工商银行', code:'601398', market:'A', sector:'finance',  price:6,  drift: 0.04, vol:0.14, beta:0.60, note:'大象，股息比涨幅高' },
+
+  { id:'vanke', name:'万科A',    code:'000002', market:'A', sector:'estate',   price:12, drift: 0.02, vol:0.30, beta:0.90, note:'地产黄金时代已经过去' },
+  { id:'petro', name:'中国石油', code:'601857', market:'A', sector:'energy',   price:7,  drift:-0.03, vol:0.22, beta:0.70, note:'上市即巅峰，随后一路阴跌' },
+
+  { id:'catl',  name:'宁德时代', code:'300750', market:'A', sector:'ev',       price:30, drift: 0.38, vol:0.45, beta:1.30, note:'新能源车的心脏' },
+  { id:'byd',   name:'比亚迪',   code:'002594', market:'A', sector:'ev',       price:25, drift: 0.28, vol:0.42, beta:1.20, note:'从电池到整车的十年赌局' },
+  { id:'lux',   name:'立讯精密', code:'002475', market:'A', sector:'tech',     price:14, drift: 0.30, vol:0.38, beta:1.20, note:'果链核心，看苹果脸色' },
+  { id:'hr',    name:'恒瑞医药', code:'600276', market:'A', sector:'pharma',   price:22, drift: 0.16, vol:0.30, beta:1.00, note:'创新药一哥，集采是风险' },
+
+  { id:'le',    name:'乐视网',   code:'300104', market:'A', sector:'tech',     price:2,  drift:-0.55, vol:0.85, beta:1.40, note:'生态化反，最后退市' }
+];
+
+/* 行业事件：每周有概率触发，影响整个板块 */
+G.STOCK_EVENTS = [
+  { sector:'tech',     p:0.07, mag: 0.06, text:'海外科技股集体走强' },
+  { sector:'tech',     p:0.05, mag:-0.06, text:'监管约谈平台企业' },
+  { sector:'ev',       p:0.08, mag: 0.08, text:'新能源补贴政策落地' },
+  { sector:'ev',       p:0.05, mag:-0.07, text:'补贴退坡，板块回调' },
+  { sector:'consumer', p:0.06, mag: 0.05, text:'消费复苏，白酒领涨' },
+  { sector:'consumer', p:0.05, mag:-0.05, text:'高端消费需求走弱' },
+  { sector:'pharma',   p:0.06, mag:-0.08, text:'集采落地，医药承压' },
+  { sector:'pharma',   p:0.04, mag: 0.07, text:'创新药审批提速' },
+  { sector:'estate',   p:0.06, mag:-0.07, text:'楼市调控加码' },
+  { sector:'estate',   p:0.04, mag: 0.06, text:'地产政策边际放松' },
+  { sector:'finance',  p:0.05, mag: 0.04, text:'降准落地，金融板块走强' },
+  { sector:'energy',   p:0.05, mag:-0.05, text:'国际油价大跌' }
+];
+
+/* 大盘：每个市场有独立的多空周期 */
+G.STOCK_MARKETS = {
+  A:  { name:'A股',   base:0.05 },
+  US: { name:'美股',  base:0.09 }
+};
+
+</script>
+<script>
+/* ===== js/data/dating.js ===== */
+/* ============================================================
+   dating.js —— 恋爱 App 数据：性格、姓名、头像
+   成功率与她/他偏好的属性强挂钩
+   ============================================================ */
+window.G = window.G || {};
+
+G.LOVE_PERSONALITIES = [
+  { id:'scholar',  name:'学霸型',   icon:'📚', stat:'major',    tag:'看重成绩和脑子',
+    desc:'聊起专业课眼睛会亮，最讨厌不上进的人。' },
+  { id:'worker',   name:'事业型',   icon:'💼', stat:'intern',   tag:'看重实习和前途',
+    desc:'张口闭口都是实习和 offer，比你还焦虑。' },
+  { id:'artist',   name:'文艺型',   icon:'🎨', stat:'comm',     tag:'看重表达和情绪',
+    desc:'喜欢看展、写东西，聊天不能只回「嗯」。' },
+  { id:'social',   name:'社交达人', icon:'🤝', stat:'network',  tag:'看重人脉和圈子',
+    desc:'认识半个学校的人，聚会永远在 C 位。' },
+  { id:'racer',    name:'竞赛型',   icon:'🏆', stat:'contest',  tag:'看重奖项和作品',
+    desc:'简历比你还长，说话带着胜负欲。' },
+  { id:'maker',    name:'实干型',   icon:'🛠', stat:'project',  tag:'看重动手能力',
+    desc:'不聊虚的，只问「你这个东西做出来了吗」。' },
+  { id:'realist',  name:'现实型',   icon:'💰', stat:'money',    tag:'看重经济条件',
+    desc:'很直接：以后打算在哪个城市、买不买房。' },
+  { id:'chill',    name:'佛系型',   icon:'🍃', stat:'mood',     tag:'看重情绪稳定',
+    desc:'什么都好，但你崩了她/他会先跑。' }
+];
+
+G.LOVE_NAMES = {
+  female:['林小满','陈思远','周雨桐','苏念','许知夏','沈清和','陆晚','顾青禾','唐梨','江月'],
+  male:  ['李承宇','周子谦','陈默','林晓白','徐南','高宇','宋怀','程野','顾川','沈舟']
+};
+
+G.LOVE_AVATARS = {
+  female:['👩','👩‍🎓','👩‍💼','👩‍🎤','👩‍🔬','👩‍🏫','👩‍💻','👩‍🎨'],
+  male:  ['👨','👨‍🎓','👨‍💼','👨‍🎤','👨‍🔬','👨‍🏫','👨‍💻','👨‍🎨']
+};
+
+G.LOVE_COLORS = [
+  ['#ff9a9e','#fad0c4'], ['#a1c4fd','#c2e9fb'], ['#fbc2eb','#a6c1ee'],
+  ['#f6d365','#fda085'], ['#84fab0','#8fd3f4'], ['#d4fc79','#96e6a1'],
+  ['#fccb90','#d57eeb'], ['#e0c3fc','#8ec5fc']
+];
 
 </script>
 <script>
@@ -2901,6 +3172,8 @@ G.newState = function(majorKey, majorName, familyKey){
 
     autumn:null,
     startup:null,
+    stock:null,
+    love:{ gender:null, partner:null, candidates:[] },
     offers:[],          // {company, salary, tier, note, source}
     signed:null,
     kaoyanResult:null,
@@ -3440,6 +3713,10 @@ U.rulesHTML = function(){
     '<p class="rules-p">🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。</p>' +
     '<p class="rules-p">🚀 <b>创业</b>：8 个月经营，会吃掉大四上的秋招回合。</p>' +
 
+    '<div class="rules-h">侧栏应用</div>' +
+    '<p class="rules-p">📈 <b>股市</b>：20 个标的（A股 / 美股），走势参考 2010–2020 的结构性行情（科技长牛、白酒长牛、地产见顶、石油阴跌）。每花 1 点行动点刷新一次行情，<span style="color:#ff6b6b">▲ 红涨</span> / <span style="color:#2ee6a8">▼ 绿跌</span>；买卖股票不消耗行动点。</p>' +
+    '<p class="rules-p">💘 <b>恋爱 App</b>：第一次进入先选取向，之后每次刷新 3 个对象。约会成功率和 TA 偏好的属性强挂钩（学霸看专业、现实派看钱…）。成功约会消耗 1 点行动点并推进一周，失败不消耗。恋爱后：余额为负会被 TA 补平，休息恢复的精力翻倍。</p>' +
+
     '<div class="rules-h">三条主线</div>' +
     '<p class="rules-p"><b>转学</b>：大一下知道消息 → 大二上打听/申请 → 大二下考试，评分 =（竞赛×2 + 专业）÷ 3。转 985 要延毕 2 学期。</p>' +
     '<p class="rules-p"><b>秋招</b>：大四上 20 周，按“定岗 → 投递 → 笔试 → 面试 → 谈薪 → 签约”推进。</p>' +
@@ -3526,6 +3803,15 @@ U.renderSidebar = function(){
 
   var html = '';
 
+  /* 应用入口 */
+  html += '<div class="side-card apps-card"><h4>应用</h4>' +
+    '<div class="app-icons">' +
+      '<button class="app-icon" data-app="stock" title="股市">' +
+        '<span class="ai">📈</span><span class="an">股市</span></button>' +
+      '<button class="app-icon" data-app="love" title="恋爱 App">' +
+        '<span class="ai">💘</span><span class="an">恋爱</span></button>' +
+    '</div></div>';
+
   /* 六维 */
   html += '<div class="side-card"><h4>六维<span class="cnt">简历分 ' + G.resumeScore() + '</span></h4>';
   G.STAT_LIST.forEach(function(st){
@@ -3575,6 +3861,16 @@ U.renderSidebar = function(){
   html += '</div>';
 
   box.innerHTML = html;
+
+  /* 绑定应用图标 */
+  var appBtns = box.querySelectorAll('[data-app]');
+  for(var ai=0; ai<appBtns.length; ai++){
+    (function(b){
+      b.addEventListener('click', function(){
+        if(G.apps) G.apps.open(b.getAttribute('data-app'));
+      });
+    })(appBtns[ai]);
+  }
 };
 
 U.refresh = function(){
@@ -3712,6 +4008,66 @@ U.bar = function(v, color){
 
 </script>
 <script>
+/* ===== js/core/apps.js ===== */
+/* ============================================================
+   apps.js —— 侧栏应用外壳（股市 / 恋爱共用）
+   ============================================================ */
+window.G = window.G || {};
+(function(G){
+'use strict';
+
+G.apps = G.apps || {};
+G.apps.registry = G.apps.registry || {};
+G.apps.current = null;
+
+G.apps.open = function(id){
+  var reg = G.apps.registry[id];
+  if(!reg) return;
+  G.apps.close();
+  var root = document.createElement('div');
+  root.className = 'app-overlay';
+  root.id = 'app-overlay';
+  root.innerHTML =
+    '<div class="app-panel">' +
+      '<header class="app-head">' +
+        '<span class="app-emoji">' + reg.icon + '</span>' +
+        '<div class="app-head-main">' +
+          '<div class="app-title">' + reg.title + '</div>' +
+          '<div class="app-sub" id="app-sub"></div>' +
+        '</div>' +
+        '<button class="icon-btn" id="app-close" title="关闭">✕</button>' +
+      '</header>' +
+      '<div class="app-body" id="app-body"></div>' +
+    '</div>';
+  document.body.appendChild(root);
+
+  root.querySelector('#app-close').addEventListener('click', function(){ G.apps.close(); });
+  root.addEventListener('click', function(e){ if(e.target === root) G.apps.close(); });
+
+  G.apps.current = id;
+  G.apps.refresh();
+};
+
+G.apps.close = function(){
+  var r = document.getElementById('app-overlay');
+  if(r && r.parentNode) r.parentNode.removeChild(r);
+  G.apps.current = null;
+};
+
+G.apps.refresh = function(){
+  var id = G.apps.current;
+  if(!id) return;
+  var reg = G.apps.registry[id];
+  var sub = document.getElementById('app-sub');
+  var body = document.getElementById('app-body');
+  if(sub && reg.sub) sub.innerHTML = reg.sub();
+  if(body && reg.body) body.innerHTML = reg.body();
+};
+
+})(window.G);
+
+</script>
+<script>
 /* ===== js/core/flow.js ===== */
 /* ============================================================
    flow.js —— 回合流程 / 章节 / 固定事件 / 寒暑假 / 转学
@@ -3794,6 +4150,7 @@ F.SCENES = [
 F.startNew = function(majorKey, majorName, familyKey){
   G.state = G.newState(majorKey, majorName, familyKey);
   var s = G.state;
+  if(G.stocks) G.stocks.init(s);
   U.showScreen('game');
   U.refresh();
   F.onboarding(function(){
@@ -4066,12 +4423,15 @@ F.cardHTML = function(c, rec){
   if(!cats.length && c.ap > 0) tags += '<span class="card-tag">生活</span>';
   if(locked) tags += '<span class="card-tag" style="color:#ffaab2;border-color:rgba(255,95,109,.35);background:rgba(255,95,109,.1)">欠债中</span>';
 
+  var desc = c.desc;
+  if(c.id === 'rest' && s.romance) desc = '精力 +50 · 心态 +8（恋爱中翻倍）';
+
   return '<button class="' + cls + '" data-act="' + c.id + '">' +
     (rec ? '<span class="card-badge-rec">推荐</span>' : '') +
     '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
     '<span class="ac-name">' + U.esc(c.name) + '</span>' +
     '<span class="ac-ap' + (cost === 0 ? ' zero' : '') + '">' + cost + ' AP</span></span>' +
-    '<span class="ac-desc">' + U.esc(c.desc) + '</span>' +
+    '<span class="ac-desc">' + U.esc(desc) + '</span>' +
     (tags ? '<span class="ac-tags">' + tags + '</span>' : '') +
     '<span class="ac-fx">' + F.fxPills(c.fx) + '</span>' +
     '</button>';
@@ -4121,7 +4481,14 @@ F.doCard = function(card){
   s.lastActionId = card.id;
 
   if(card.fx){
-    var d = G.applyFx(card.fx);
+    var fxc = card.fx;
+    /* 恋爱中休息回精力翻倍 */
+    if(card.id === 'rest' && s.romance && typeof fxc.energy === 'number'){
+      fxc = {};
+      for(var fk in card.fx) fxc[fk] = card.fx[fk];
+      fxc.energy = fxc.energy * 2;
+    }
+    var d = G.applyFx(fxc);
     U.toastDeltas(d);
   }
   if(card.text) G.log(card.text, 'action');
@@ -4294,9 +4661,21 @@ F.advance = function(){
   }
 
   F.chargeMonthly();
+  F.romanceTopUp();
+  if(G.stocks) G.stocks.tick(s);
   U.refresh();
   if(s.week > G.WEEKS_PER_CHAPTER){ return F.endChapter(); }
   F.maybeEvent(function(){ F.beginWeek(); });
+};
+
+/* 恋爱中：余额为负时对象补足差额 */
+F.romanceTopUp = function(){
+  var s = G.state;
+  if(!s || !s.romance || s.res.money >= 0) return;
+  var gap = -s.res.money;
+  s.res.money = 0;
+  U.toast('对象补了钱', 'up', '+' + U.fmtMoney(gap));
+  G.log('你对象发现你余额是负的，转来 ' + Math.round(gap) + ' 元把窟窿补上了。', 'good');
 };
 
 /* 每月强制扣零花钱：第 4/8/12/16/20 周各扣一次 */
@@ -5276,6 +5655,465 @@ F.FIXED['7:18'] = function(done){
       });
     }
   });
+};
+
+})(window.G);
+
+</script>
+<script>
+/* ===== js/core/stocks.js ===== */
+/* ============================================================
+   stocks.js —— 股市模拟与交易（不消耗行动点）
+   ============================================================ */
+window.G = window.G || {};
+(function(G){
+'use strict';
+var S = G.stocks = {};
+var FEE = 0.001;
+
+function r2(x){ return Math.round(x*100)/100; }
+function gauss(){
+  var u = 0, v = 0;
+  while(u === 0) u = Math.random();
+  while(v === 0) v = Math.random();
+  return Math.sqrt(-2*Math.log(u)) * Math.cos(2*Math.PI*v);
+}
+function stockById(id){
+  for(var i=0;i<G.STOCKS.length;i++) if(G.STOCKS[i].id === id) return G.STOCKS[i];
+  return null;
+}
+
+/* ---------------- 初始化 ---------------- */
+S.init = function(s){
+  s.stock = { week:1, prices:{}, prev:{}, drift:{}, hold:{}, cost:{}, market:{}, events:[] };
+  G.STOCKS.forEach(function(stk){
+    var p0 = r2(stk.price * (0.85 + Math.random()*0.30));
+    s.stock.prices[stk.id] = p0;
+    s.stock.prev[stk.id] = p0;
+    /* 每局漂移在真实趋势附近浮动，结构不变但幅度不同 */
+    s.stock.drift[stk.id] = stk.drift * (0.70 + Math.random()*0.60);
+    s.stock.hold[stk.id] = 0;
+    s.stock.cost[stk.id] = 0;
+  });
+  s.stock.market = {
+    A:  { mood:G.rand(-1,1),  left:G.randInt(10,26) },
+    US: { mood:G.rand(-1,1),  left:G.randInt(10,26) }
+  };
+  s.stock.events = [];
+};
+
+S.ensure = function(s){
+  if(!s.stock) S.init(s);
+};
+
+/* ---------------- 每周刷新 ---------------- */
+S.tick = function(s){
+  S.ensure(s);
+  var st = s.stock;
+  st.week++;
+
+  /* 大盘多空周期 */
+  Object.keys(st.market).forEach(function(k){
+    var m = st.market[k];
+    m.left--;
+    if(m.left <= 0){ m.mood = G.rand(-1,1); m.left = G.randInt(10,30); }
+  });
+
+  /* 行业事件 */
+  var shocks = {};
+  G.STOCK_EVENTS.forEach(function(e){
+    if(G.chance(e.p)){
+      shocks[e.sector] = (shocks[e.sector] || 0) + e.mag;
+      st.events.push({ week:st.week, text:e.text, mag:e.mag });
+    }
+  });
+  if(st.events.length > 24) st.events.shift();
+
+  /* 大盘周收益 */
+  var mret = {};
+  Object.keys(st.market).forEach(function(k){
+    mret[k] = st.market[k].mood*0.004 + (G.STOCK_MARKETS[k].base/52) + gauss()*0.020;
+  });
+
+  /* 个股 */
+  G.STOCKS.forEach(function(stk){
+    var old = st.prices[stk.id];
+    var r = st.drift[stk.id]/52
+          + stk.beta * mret[stk.market]
+          + gauss() * (stk.vol / Math.sqrt(52))
+          + (shocks[stk.sector] || 0);
+    var np = Math.max(0.5, old * (1 + r));
+    st.prev[stk.id] = old;
+    st.prices[stk.id] = r2(np);
+  });
+};
+
+/* ---------------- 查询 ---------------- */
+S.change = function(s, id){
+  S.ensure(s);
+  var st = s.stock;
+  if(!st.prev[id]) return 0;
+  return (st.prices[id] - st.prev[id]) / st.prev[id];
+};
+S.holdValue = function(s){
+  S.ensure(s);
+  var st = s.stock, v = 0;
+  G.STOCKS.forEach(function(stk){ v += (st.hold[stk.id]||0) * st.prices[stk.id]; });
+  return v;
+};
+S.total = function(s){ return s.res.money + S.holdValue(s); };
+
+/* ---------------- 交易 ---------------- */
+S.buy = function(id, qty){
+  var s = G.state; S.ensure(s);
+  var st = s.stock;
+  qty = Math.floor(qty);
+  if(!(qty > 0)) return false;
+  var price = st.prices[id];
+  var cost = r2(price * qty * (1 + FEE));
+  if(s.res.money < cost){
+    G.ui.toast('现金不够', 'down', '');
+    return false;
+  }
+  s.res.money = r2(s.res.money - cost);
+  var oldQty = st.hold[id] || 0, oldCost = st.cost[id] || 0;
+  st.hold[id] = oldQty + qty;
+  st.cost[id] = r2((oldCost*oldQty + cost) / (oldQty + qty));
+  G.log('买入 ' + stockById(id).name + ' ' + qty + ' 股，花了 ' + Math.round(cost) + ' 元。', 'money');
+  G.ui.toast('买入 ' + qty + ' 股', 'down', '−' + G.ui.fmtMoney(cost));
+  return true;
+};
+
+S.sell = function(id, qty){
+  var s = G.state; S.ensure(s);
+  var st = s.stock;
+  qty = Math.floor(qty);
+  var hold = st.hold[id] || 0;
+  if(hold <= 0){ G.ui.toast('没有持仓', 'down', ''); return false; }
+  if(qty > hold) qty = hold;
+  if(!(qty > 0)) return false;
+  var price = st.prices[id];
+  var proceeds = r2(price * qty * (1 - FEE));
+  s.res.money = r2(s.res.money + proceeds);
+  st.hold[id] = hold - qty;
+  if(st.hold[id] === 0) st.cost[id] = 0;
+  G.log('卖出 ' + stockById(id).name + ' ' + qty + ' 股，到手 ' + Math.round(proceeds) + ' 元。', 'money');
+  G.ui.toast('卖出 ' + qty + ' 股', 'up', '+' + G.ui.fmtMoney(proceeds));
+  return true;
+};
+
+S.trade = function(id, side, qty){
+  var s = G.state; S.ensure(s);
+  var st = s.stock;
+  var price = st.prices[id];
+  if(qty === 'all') qty = side === 'buy' ? Math.floor(s.res.money / (price*(1+FEE))) : (st.hold[id]||0);
+  var ok = side === 'buy' ? S.buy(id, qty) : S.sell(id, qty);
+  G.apps.refresh();
+  if(ok){ G.ui.closeModal(); S.openTrade(id); }
+};
+
+S.openTrade = function(id){
+  var s = G.state; S.ensure(s);
+  var st = s.stock;
+  var stk = stockById(id);
+  var price = st.prices[id];
+  var hold = st.hold[id] || 0;
+  var avg = st.cost[id] || 0;
+  var maxBuy = Math.floor(s.res.money / (price*(1+FEE)));
+  var chg = S.change(s, id);
+  var cls = chg > 0 ? 'up' : chg < 0 ? 'down' : 'flat';
+
+  var body =
+    '<div class="trade-head">' +
+      '<div class="th-price">¥' + price.toFixed(2) + '</div>' +
+      '<div class="th-chg ' + cls + '">' + (chg>0?'▲ +':chg<0?'▼ ':'') + (chg*100).toFixed(2) + '%</div>' +
+    '</div>' +
+    '<div class="kv-grid" style="margin-top:12px">' +
+      '<div class="kv"><div class="k">持仓</div><div class="v">' + hold + '<small>股</small></div></div>' +
+      '<div class="kv"><div class="k">成本</div><div class="v">' + (avg ? '¥'+avg.toFixed(2) : '—') + '</div></div>' +
+      '<div class="kv"><div class="k">市值</div><div class="v">' + G.ui.fmtMoney(hold*price) + '</div></div>' +
+      '<div class="kv"><div class="k">现金</div><div class="v">' + G.ui.fmtMoney(s.res.money) + '</div></div>' +
+    '</div>' +
+    '<div class="trade-actions">' +
+      '<div class="ta-col"><div class="ta-title">买入</div>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'buy\',10)">10 股</button>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'buy\',50)">50 股</button>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'buy\',\'all\')" ' + (maxBuy<=0?'disabled':'') + '>' +
+          '全部（' + Math.max(0,maxBuy) + '）</button>' +
+      '</div>' +
+      '<div class="ta-col"><div class="ta-title">卖出</div>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'sell\',10)" ' + (hold<10?'disabled':'') + '>10 股</button>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'sell\',50)" ' + (hold<50?'disabled':'') + '>50 股</button>' +
+        '<button class="btn btn-sm" onclick="G.stocks.trade(\'' + id + '\',\'sell\',\'all\')" ' + (hold<=0?'disabled':'') + '>' +
+          '全部（' + hold + '）</button>' +
+      '</div>' +
+    '</div>' +
+    '<p class="trade-note">交易不消耗行动点 · 手续费 0.1% · 与 ' + stk.note + '</p>';
+
+  G.ui.modal({
+    eyebrow:'交易', title:stk.name + ' · ' + stk.code,
+    body:body, size:'narrow'
+  });
+};
+
+/* ---------------- 股市页面 ---------------- */
+function rowHTML(stk){
+  var s = G.state, st = s.stock;
+  var p = st.prices[stk.id];
+  var chg = S.change(s, stk.id);
+  var cls = chg > 0.0001 ? 'up' : chg < -0.0001 ? 'down' : 'flat';
+  var arrow = chg > 0.0001 ? '▲' : chg < -0.0001 ? '▼' : '—';
+  var hold = st.hold[stk.id] || 0;
+  var sec = G.STOCK_SECTORS[stk.sector] || { name:'', color:'#888' };
+  return '<div class="stock-row">' +
+    '<div class="st-name"><b>' + stk.name + '</b>' +
+      '<span class="st-code">' + stk.code + ' · ' + stk.market + '</span>' +
+      '<span class="st-sector" style="color:' + sec.color + ';border-color:' + sec.color + '33">' + sec.name + '</span></div>' +
+    '<div class="st-price">' + p.toFixed(2) + '</div>' +
+    '<div class="st-chg ' + cls + '">' + arrow + ' ' + Math.abs(chg*100).toFixed(1) + '%</div>' +
+    '<div class="st-hold">' + (hold ? hold + ' 股' : '—') + '</div>' +
+    '<button class="st-trade" onclick="G.stocks.openTrade(\'' + stk.id + '\')">交易</button>' +
+  '</div>';
+}
+
+G.apps.registry.stock = {
+  icon:'📈',
+  title:'股市',
+  sub:function(){
+    var s = G.state; S.ensure(s);
+    var st = s.stock;
+    var hv = S.holdValue(s);
+    return '第 ' + st.week + ' 周 · 现金 ' + G.ui.fmtMoney(s.res.money) +
+           ' · 持仓 ' + G.ui.fmtMoney(hv) +
+           ' · 总资产 ' + G.ui.fmtMoney(S.total(s));
+  },
+  body:function(){
+    var s = G.state; S.ensure(s);
+    var st = s.stock;
+    var evs = st.events.slice(-3).reverse().map(function(e){
+      return '<div class="st-event ' + (e.mag>0?'up':'down') + '">第 ' + e.week + ' 周 · ' + e.text +
+             '（' + (e.mag>0?'+':'') + Math.round(e.mag*100) + '%）</div>';
+    }).join('');
+
+    var markets = ['A','US'].map(function(mk){
+      var list = G.STOCKS.filter(function(x){ return x.market === mk; });
+      return '<div class="stock-group">' +
+        '<div class="stock-group-h">' + G.STOCK_MARKETS[mk].name + ' · ' + list.length + ' 个标的</div>' +
+        list.map(rowHTML).join('') +
+      '</div>';
+    }).join('');
+
+    return '<div class="stock-tip">' +
+        '涨跌用箭头标出：<span class="up">▲ 红涨</span> / <span class="down">▼ 绿跌</span>。' +
+        '每花掉 1 点行动点，行情刷新一次。交易本身不花行动点。' +
+      '</div>' +
+      (evs ? '<div class="stock-events">' + evs + '</div>' : '') +
+      markets;
+  }
+};
+
+})(window.G);
+
+</script>
+<script>
+/* ===== js/core/dating.js ===== */
+/* ============================================================
+   dating.js —— 恋爱 App：取向、三个对象、成功率、恋爱效果
+   ============================================================ */
+window.G = window.G || {};
+(function(G){
+'use strict';
+var D = G.dating = {};
+
+D.ensure = function(s){
+  if(!s.love) s.love = { gender:null, partner:null, candidates:[] };
+  if(!s.love.candidates) s.love.candidates = [];
+};
+
+/* 性格偏好的属性值（现实型看钱，佛系型看心态） */
+D.prefValue = function(s, pers){
+  if(pers.stat === 'money') return Math.min(120, Math.max(0, s.res.money / 300));
+  if(pers.stat === 'mood')  return s.res.mood;
+  return s.stats[pers.stat] || 0;
+};
+
+D.prefLabel = function(pers){
+  if(pers.stat === 'money') return '经济条件';
+  if(pers.stat === 'mood')  return '心态';
+  return G.statName(pers.stat);
+};
+
+D.makeCandidate = function(s, forcedPers){
+  var pers = forcedPers || G.pick(G.LOVE_PERSONALITIES);
+  var v = D.prefValue(s, pers);
+  var pct = Math.round(G.clamp(0.08 + v/130, 0.05, 0.92) * 100);
+  var colors = G.pick(G.LOVE_COLORS);
+  var gender = s.love.gender || 'female';
+  var names = G.LOVE_NAMES[gender];
+  var used = (s.love.candidates || []).map(function(c){ return c.name; });
+  var name = G.pick(names);
+  var guard = 0;
+  while(used.indexOf(name) >= 0 && guard < 20){ name = G.pick(names); guard++; }
+  return {
+    id:'c' + Date.now() + Math.floor(Math.random()*9999),
+    name:name,
+    age:G.randInt(19, 25),
+    pers:pers,
+    pct:pct,
+    avatar:G.pick(G.LOVE_AVATARS[gender]),
+    color1:colors[0], color2:colors[1],
+    line:G.pick([
+      '在图书馆见过你几次，好像总坐同一个位置。',
+      '朋友圈里全是猫，签名是「别问，问就是在忙」。',
+      '聊天回得很快，但经常用表情包收尾。',
+      '第一次见面就问你以后想留在哪个城市。',
+      '说自己不着急，其实比谁都焦虑。',
+      '周末不是在自习室，就是在去自习室的路上。'
+    ])
+  };
+};
+
+D.refresh = function(s){
+  D.ensure(s);
+  var pool = G.shuffle(G.LOVE_PERSONALITIES).slice(0, 3);
+  s.love.candidates = [];
+  pool.forEach(function(p){ s.love.candidates.push(D.makeCandidate(s, p)); });
+};
+
+D.setGender = function(gender){
+  var s = G.state;
+  D.ensure(s);
+  s.love.gender = gender;
+  s.love.candidates = [];
+  D.refresh(s);
+  G.apps.refresh();
+};
+
+D.askDate = function(id){
+  var s = G.state;
+  D.ensure(s);
+  var c = null;
+  s.love.candidates.forEach(function(x){ if(x.id === id) c = x; });
+  if(!c) return;
+
+  if(s.romance){
+    G.ui.toast('你已经在恋爱中', 'down', '');
+    return;
+  }
+  if(s.ap < 1){
+    G.ui.toast('行动点不够，约会要花 1 AP', 'down', '');
+    return;
+  }
+
+  var ok = G.chance(c.pct / 100);
+  if(!ok){
+    G.ui.modal({
+      eyebrow:'被婉拒了', title:c.name + '：我们再了解一下？',
+      body:'<p>你鼓起勇气开口，对方笑了一下，说最近有点忙。</p>' +
+           '<p style="color:#8d99ad;font-size:12px">心动概率 ' + c.pct + '% · 这次没有消耗行动点。</p>',
+      size:'narrow',
+      footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="love-fail">知道了</button></div>',
+      onMount:function(p){
+        p.querySelector('#love-fail').addEventListener('click', function(){
+          G.ui.closeModal(); G.apps.refresh();
+        });
+      }
+    });
+    return;
+  }
+
+  /* 成功：消耗 1 AP，推进一周 */
+  s.ap -= 1;
+  s.love.partner = c;
+  s.romance = true;
+  s.flags.loveApp = true;
+  G.addTag('恋爱中', 'normal');
+  G.log('和 ' + c.name + ' 在一起了。', 'good');
+  G.ui.refresh();
+
+  G.ui.modal({
+    eyebrow:'约会成功', title:'和 ' + c.name + ' 在一起了',
+    body:'<p>你们在校门口那家店坐了一下午，聊到打烊。</p>' +
+         '<p>' + c.name + '（' + c.pers.name + '）· ' + c.age + ' 岁</p>' +
+         '<div class="love-perk"><b>恋爱效果</b><br>' +
+         '· 余额变负时，TA 会帮你补足差额<br>' +
+         '· 「休息」恢复的精力翻倍</div>',
+    size:'narrow',
+    footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="love-ok">继 续</button></div>',
+    onMount:function(p){
+      p.querySelector('#love-ok').addEventListener('click', function(){
+        G.ui.closeModal();
+        G.apps.close();
+        G.flow.advance();
+      });
+    }
+  });
+};
+
+/* ---------------- 页面 ---------------- */
+function candidateHTML(c){
+  var pers = c.pers;
+  var s = G.state;
+  var v = Math.round(D.prefValue(s, pers));
+  return '<div class="love-card">' +
+    '<div class="love-photo" style="background:linear-gradient(135deg,' + c.color1 + ',' + c.color2 + ')">' + c.avatar + '</div>' +
+    '<div class="love-info">' +
+      '<div class="love-name">' + c.name + ' <span>' + c.age + ' 岁</span></div>' +
+      '<div class="love-tag">' + pers.icon + ' ' + pers.name + ' · ' + pers.tag + '</div>' +
+      '<div class="love-line">' + c.line + '</div>' +
+      '<div class="love-match">TA 看重 <b>' + D.prefLabel(pers) + '</b> · 你现在 ' + v +
+        ' · 心动概率 <b class="' + (c.pct >= 55 ? 'good' : c.pct >= 30 ? 'mid' : 'low') + '">' + c.pct + '%</b></div>' +
+      '<button class="btn btn-primary btn-sm" onclick="G.dating.askDate(\'' + c.id + '\')">约 TA（1 AP）</button>' +
+    '</div>' +
+  '</div>';
+}
+
+G.apps.registry.love = {
+  icon:'💘',
+  title:'恋爱 App',
+  sub:function(){
+    var s = G.state; D.ensure(s);
+    if(s.romance) return '恋爱中 · 休息精力翻倍 · 余额由 TA 兜底';
+    return s.love.gender ? '找到合适的人，成功约会消耗 1 行动点' : '先选择你的取向';
+  },
+  body:function(){
+    var s = G.state; D.ensure(s);
+
+    if(s.romance){
+      var p = s.love.partner;
+      var who = p ? (p.avatar + ' ' + p.name) : '（剧情里的那个人）';
+      var sub = p ? (p.pers.icon + ' ' + p.pers.name + ' · ' + p.age + ' 岁') : '';
+      return '<div class="love-partner">' +
+        '<div class="lp-title">你现在有对象了</div>' +
+        '<div class="lp-who">' + who + '</div>' +
+        (sub ? '<div class="lp-sub">' + sub + '</div>' : '') +
+        '<div class="love-perk"><b>恋爱效果</b><br>' +
+          '· 余额变成负数时，TA 会把差额补上<br>' +
+          '· 「休息」恢复的精力翻倍（+50）</div>' +
+      '</div>';
+    }
+
+    if(!s.love.gender){
+      return '<div class="love-orient">' +
+        '<div class="lo-title">你想找……</div>' +
+        '<div class="lo-sub">第一次进入需要先选，之后可以在页面里换一批对象。</div>' +
+        '<div class="lo-btns">' +
+          '<button class="lo-btn" onclick="G.dating.setGender(\'female\')"><span>👩</span>女生</button>' +
+          '<button class="lo-btn" onclick="G.dating.setGender(\'male\')"><span>👨</span>男生</button>' +
+        '</div>' +
+      '</div>';
+    }
+
+    if(!s.love.candidates.length) D.refresh(s);
+
+    return '<div class="love-head">' +
+        '<span>取向：' + (s.love.gender === 'female' ? '👩 女生' : '👨 男生') + '</span>' +
+        '<button class="btn btn-ghost btn-sm" onclick="G.dating.refresh(G.state);G.apps.refresh()">换一批</button>' +
+      '</div>' +
+      '<div class="love-grid">' + s.love.candidates.map(candidateHTML).join('') + '</div>' +
+      '<p class="love-note">成功率与她/他的性格偏好强相关：TA 看重的属性越高，越容易答应。' +
+        '成功约会会消耗 1 行动点并推进一周，失败不消耗。</p>';
+  }
 };
 
 })(window.G);
@@ -7913,11 +8751,13 @@ function bind(){
     if(G.state && !G.state.ending) G.save();
   });
 
-  /* ESC 关闭弹窗，其次关闭规则抽屉 */
+  /* ESC 关闭弹窗 → 应用 → 规则抽屉 */
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       var root = document.getElementById('modal-root');
       if(root && root.classList.contains('open')){ U.closeModal(); return; }
+      var app = document.getElementById('app-overlay');
+      if(app){ G.apps.close(); return; }
       var d = document.getElementById('rules-drawer');
       if(d && d.classList.contains('open')) U.toggleRules(false);
     }
