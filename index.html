@@ -956,6 +956,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .love-photo{height:150px;}
 }
 
+/* ---------- 弹窗关闭按钮（档案 / 时间轴 / 菜单 / 说明） ---------- */
+.modal-x{
+  position:absolute;top:12px;right:12px;z-index:3;
+  width:30px;height:30px;border-radius:9px;
+  border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--txt2);display:grid;place-items:center;font-size:13px;
+  transition:.15s;
+}
+.modal-x:hover{background:rgba(255,255,255,.1);color:#fff;border-color:var(--line-hi);}
 </style>
 </head>
 <body>
@@ -1214,12 +1223,16 @@ G.ECON = {
 /* ---------- 隐藏线：专利发明 ---------- */
 G.PATENT = {
   max: 3,                // 最多 3 个
-  ap: 2,
-  costMoney: 2000,
-  costEnergy: 25,
+  ap: 3,
+  costMoney: 8000,
+  costEnergy: 30,
   cash: 70000,           // 每个专利 7 万补贴
   project: 20,           // 研究强相关数值 +20
-  baoyanAt: 3            // 3 个专利触发保研
+  baoyanAt: 3,           // 3 个专利触发保研
+  reqMajor: 45,          // 申请门槛：专业能力
+  reqProject: 45,        // 申请门槛：项目经历
+  base: 0.04,            // 基础成功率
+  span: 520              // 专业+项目 除以该值后叠加到成功率
 };
 
 /* ---------- 秋招 ---------- */
@@ -1385,8 +1398,8 @@ window.G = window.G || {};
    know:true 记入知识账本 / text 结果文案 / roll 概率分支 */
 G.ACTIONS = [
   { id:'class', name:'上课 / 刷绩点', icon:'📚', ap:1,
-    desc:'专业 +3 · 绩点 +0.1 · 记一条知识',
-    fx:{ energy:-10, mood:-2, major:3, gpa:0.1, know:true },
+    desc:'专业 +3 · 绩点 +0.05 · 记一条知识',
+    fx:{ energy:-10, mood:-2, major:3, gpa:0.05, know:true },
     text:'你在后排记了半页笔记，剩下半页是明天要交的实验报告。' },
 
   { id:'skill', name:'自学技能', icon:'⌨️', ap:1,
@@ -1409,10 +1422,15 @@ G.ACTIONS = [
     fx:{ energy:-25, money:-200, contest:7 },
     special:'race' },
 
-  { id:'patent', name:'申请专利', icon:'📜', ap:2,
-    desc:'花 2000 申请 · 成功项目 +20 · 补贴 7 万',
-    avail:function(s){ return s.flags.patentUnlocked && (s.patents || 0) < G.PATENT.max; },
-    fx:{ energy:-25, money:-2000 },
+  { id:'patent', name:'申请专利', icon:'📜', ap:3,
+    desc:'3 AP + 8000 申请 · 成功项目 +20 · 补贴 7 万',
+    avail:function(s){
+      return s.flags.patentUnlocked &&
+             (s.patents || 0) < G.PATENT.max &&
+             s.stats.major >= G.PATENT.reqMajor &&
+             s.stats.project >= G.PATENT.reqProject;
+    },
+    fx:{ energy:-30, money:-8000 },
     special:'patent' },
 
   { id:'social', name:'社交', icon:'🤝', ap:1,
@@ -3318,6 +3336,14 @@ G.applyFx = function(fx, opt){
     if(typeof fx[k] === 'number' && fx[k] !== 0){
       var v = fx[k];
       if(k === 'ap'){ s.ap = Math.max(0, s.ap + v); rec('AP', k, v, v>0?'up':'down'); return; }
+      if(k === 'gpa'){
+        /* 绩点是独立字段（s.gpa），不能走资源表 */
+        var gb = s.gpa;
+        s.gpa = Math.round(G.clamp(s.gpa + v, 0.5, 4.5) * 100) / 100;
+        var dg = Math.round((s.gpa - gb) * 100) / 100;
+        if(dg) rec('绩点', k, dg, dg>0?'up':'down');
+        return;
+      }
       var got = G.gainRes(k, v);
       if(got) rec(RES_NAME[k] || k, k, Math.round(got*10)/10, got>0?'up':'down');
     }
@@ -3583,6 +3609,7 @@ U.modal = function(cfg){
   var panel = document.createElement('div');
   panel.className = 'modal-panel ' + (cfg.size || '');
   var html = '';
+  if(cfg.closable) html += '<button class="modal-x" id="modal-x" title="关闭">✕</button>';
   if(cfg.eyebrow) html += '<div class="modal-eyebrow">' + U.esc(cfg.eyebrow) + '</div>';
   if(cfg.title) html += '<h2 class="modal-title">' + cfg.title + '</h2>';
   if(cfg.body) html += '<div class="modal-body">' + cfg.body + '</div>';
@@ -3599,6 +3626,12 @@ U.modal = function(cfg){
   if(cfg.footHTML) html += cfg.footHTML;
   panel.innerHTML = html;
   root.appendChild(panel);
+
+  if(cfg.closable){
+    var mx = panel.querySelector('#modal-x');
+    if(mx) mx.addEventListener('click', function(){ U.closeModal(); });
+    back.addEventListener('click', function(){ U.closeModal(); });
+  }
 
   if(cfg.opts && cfg.opts.length){
     var btns = panel.querySelectorAll('.opt-btn');
@@ -4151,6 +4184,7 @@ F.startNew = function(majorKey, majorName, familyKey){
   G.state = G.newState(majorKey, majorName, familyKey);
   var s = G.state;
   if(G.stocks) G.stocks.init(s);
+  G.save();
   U.showScreen('game');
   U.refresh();
   F.onboarding(function(){
@@ -4247,6 +4281,9 @@ F.resume = function(){
   F.beginWeek();
   return true;
 };
+
+/* 兼容别名：外部统一用 G.resume() 读档 */
+G.resume = function(){ return F.resume(); };
 
 /* ---------------- 学年目标 ---------------- */
 F.isYearStart = function(idx){ return idx <= 6 && idx % 2 === 0; };
@@ -4383,25 +4420,27 @@ F.actionsHTML = function(){
   if(mc) cards.splice(2, 0, mc);
 
   var goal = s.yearGoal ? G.goalById(s.yearGoal) : null;
-  var universal = G.UNIVERSAL_ACTIONS || [];
+  var rec = [], rest = [];
+  cards.forEach(function(c){
+    if(goal && goal.match.indexOf(c.id) >= 0) rec.push(c);
+    else rest.push(c);
+  });
+
+  function grid(list, isRec){
+    return '<div class="action-grid">' + list.map(function(c){ return F.cardHTML(c, isRec); }).join('') + '</div>';
+  }
 
   var html = '';
-  if(goal){
-    /* 强绑定：今年只开放目标相关的行动卡 + 通用行动 */
-    var bound = [], univ = [];
-    cards.forEach(function(c){
-      if(goal.match.indexOf(c.id) >= 0) bound.push(c);
-      else if(universal.indexOf(c.id) >= 0) univ.push(c);
-    });
-    html += '<div class="section-label">本年目标「' + goal.icon + ' ' + goal.name + '」· 专属行动</div>';
+  if(goal && rec.length){
+    html += '<div class="section-label">推荐行动 · 本年目标「' + goal.icon + ' ' + goal.name + '」</div>';
     html += '<div class="goal-group-note">' + U.esc(goal.desc) +
-            '　<span style="color:#7d8a9e">其他路线的行动卡今年不开放。</span></div>';
-    html += '<div class="action-grid">' + bound.map(function(c){ return F.cardHTML(c, true); }).join('') + '</div>';
-    html += '<div class="section-label">通用行动</div>';
-    html += '<div class="action-grid">' + univ.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
+            '　<span style="color:#7d8a9e">只是推荐排序，下面「其他行动」照样可以选。</span></div>';
+    html += grid(rec, true);
+    html += '<div class="section-label">其他行动</div>';
+    html += grid(rest, false);
   } else {
     html += '<div class="section-label">行动卡 · 本周只能选一张</div>';
-    html += '<div class="action-grid">' + cards.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
+    html += grid(cards, false);
   }
   return html;
 };
@@ -4591,7 +4630,7 @@ F.specialPatent = function(after){
     U.toast('专利已满', 'down', '3 / 3');
     return after();
   }
-  var p = G.clamp(0.2 + (s.stats.major + s.stats.project) / 260, 0.2, 0.85);
+  var p = G.clamp(P.base + (s.stats.major + s.stats.project) / P.span, 0.03, 0.50);
   var ok = G.chance(p);
   var title, body, color;
 
@@ -4620,7 +4659,7 @@ F.specialPatent = function(after){
     color = '#ffa65c';
     body = '审查意见下来了：创造性不足。\n\n' +
            '你看着那两页意见书，把技术方案又改了一版。\n' +
-           '（申请费 2000 已经花掉了）';
+           '（申请费 8000 已经花掉了）';
     G.sfx.lose();
   }
 
@@ -4663,6 +4702,7 @@ F.advance = function(){
   F.chargeMonthly();
   F.romanceTopUp();
   if(G.stocks) G.stocks.tick(s);
+  G.save();
   U.refresh();
   if(s.week > G.WEEKS_PER_CHAPTER){ return F.endChapter(); }
   F.maybeEvent(function(){ F.beginWeek(); });
@@ -8623,7 +8663,14 @@ M.profile = function(){
       }).join('') || '<div class="empty-note">还没有记录。</div>') +
     '</div></div>';
 
-  U.modal({ eyebrow:'档案', title:'五年档案', body:html, size:'wide' });
+  U.modal({
+    eyebrow:'档案', title:'五年档案', body:html, size:'wide',
+    closable:true,
+    footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="pf-back">回 到 游 戏</button></div>',
+    onMount:function(p){
+      p.querySelector('#pf-back').addEventListener('click', function(){ U.closeModal(); });
+    }
+  });
 };
 
 /* ---------------- 时间轴 ---------------- */
@@ -8650,7 +8697,12 @@ M.timeline = function(){
     eyebrow:'时间轴', title:'8 学期 + 毕业后一年',
     body:'<p style="margin-bottom:16px;color:#7d8a9e;font-size:12px">共 180 回合。当前进度 ' +
       (s.turn) + ' / ' + G.TOTAL_TURNS + '。</p>' + html,
-    size:'wide'
+    size:'wide',
+    closable:true,
+    footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="tl-back">回 到 游 戏</button></div>',
+    onMount:function(p){
+      p.querySelector('#tl-back').addEventListener('click', function(){ U.closeModal(); });
+    }
   });
 };
 
@@ -8658,6 +8710,7 @@ M.timeline = function(){
 M.menu = function(){
   U.modal({
     eyebrow:'菜单', title:'暂停一下',
+    closable:true,
     opts:[
       { label:'保存进度', hint:'存到浏览器本地', onClick:function(){ G.save(); U.toast('已保存', 'up', ''); U.modal(M.menuCfg()); } },
       { label:'读取存档', hint:'会丢失当前进度',
@@ -8675,7 +8728,8 @@ M.menu = function(){
             G.clearSave(); G.state = null; M.openCreate();
           }, '重新开始');
         } },
-      { label:'回到标题', hint:'下次可从存档继续', onClick:function(){ G.save(); G.state = null; M.toTitle(); } }
+      { label:'回到标题', hint:'下次可从存档继续', onClick:function(){ G.save(); G.state = null; M.toTitle(); } },
+      { label:'返回游戏', hint:'关闭菜单，继续这一周', onClick:function(){ G.save(); } }
     ]
   });
 };
@@ -8697,7 +8751,12 @@ M.help = function(){
       '🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。<br>' +
       '🚀 <b>创业</b>：8 个月，拿投资、招人、活下来。会吃掉大四秋招。</p>' +
       '<p style="color:#8d99ad">提示：先把「专业能力」和「竞赛」拉起来，转学和秋招都吃这两项。人脉决定你能不能拿到情报。</p>',
-    size:'wide'
+    size:'wide',
+    closable:true,
+    footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="help-back">回 到 游 戏</button></div>',
+    onMount:function(p){
+      p.querySelector('#help-back').addEventListener('click', function(){ U.closeModal(); });
+    }
   });
 };
 
