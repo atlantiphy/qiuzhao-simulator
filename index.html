@@ -145,6 +145,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   transition:.16s ease;
 }
 .icon-btn:hover{background:var(--panel-hi);color:#fff;border-color:var(--line-hi);}
+.icon-btn.active{background:rgba(255,107,61,.16);border-color:rgba(255,107,61,.5);color:#ffcdb9;}
 
 /* ============================================================
    开局选择
@@ -688,6 +689,116 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .hr-avatar{width:74px;height:74px;font-size:32px;}
 }
 
+/* ============================================================
+   学年目标 / 推荐
+   ============================================================ */
+.chip-goal{
+  color:#ffdca8;border-color:rgba(245,196,81,.38);background:rgba(245,196,81,.09);
+}
+.chip-goal b{color:#ffe9b8;font-weight:600;}
+
+.action-card .card-badge-rec{
+  position:absolute;top:-7px;right:10px;z-index:2;
+  font-size:9.5px;letter-spacing:.1em;padding:2px 8px;border-radius:99px;
+  background:linear-gradient(135deg,#f5c451,#dfa026);color:#2b1d00;font-weight:700;
+  box-shadow:0 4px 12px -4px rgba(245,196,81,.6);
+}
+.action-card.rec-card{
+  border-color:rgba(245,196,81,.45);
+  background:linear-gradient(180deg,rgba(245,196,81,.1),rgba(255,255,255,.015));
+}
+.action-card.rec-card:hover:not(.disabled){
+  border-color:rgba(245,196,81,.75);
+  background:linear-gradient(180deg,rgba(245,196,81,.16),rgba(255,255,255,.02));
+}
+.ac-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px;}
+.card-tag{
+  font-size:9.5px;padding:1px 6px;border-radius:5px;line-height:1.6;
+  background:rgba(255,255,255,.05);color:#94a1b5;border:1px solid rgba(255,255,255,.07);
+}
+.card-tag.rec{color:#ffe1a3;border-color:rgba(245,196,81,.4);background:rgba(245,196,81,.12);}
+.goal-group-note{
+  font-size:11.5px;color:var(--dim);margin:-2px 2px 0;line-height:1.7;
+}
+.goal-group-note b{color:#ffdca8;}
+
+/* ============================================================
+   规则抽屉
+   ============================================================ */
+.rules-drawer{
+  position:fixed;top:0;right:0;bottom:0;z-index:120;
+  width:min(430px,94vw);
+  background:linear-gradient(180deg,#131c2b,#0b121d);
+  border-left:1px solid var(--line-hi);
+  box-shadow:-26px 0 70px rgba(0,0,0,.6);
+  transform:translateX(103%);
+  transition:transform .3s cubic-bezier(.2,.8,.3,1);
+  overflow-y:auto;overscroll-behavior:contain;
+}
+.rules-drawer.open{transform:none;}
+.rules-head{
+  position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;
+  padding:15px 18px;background:rgba(13,20,32,.97);
+  border-bottom:1px solid var(--line);backdrop-filter:blur(10px);
+}
+.rules-head h3{font-family:var(--serif);font-size:17px;margin:0;letter-spacing:.05em;}
+.rules-head .sub{font-size:10.5px;color:var(--dim);letter-spacing:.1em;}
+.rules-inner{padding:6px 18px 70px;}
+.rules-h{
+  font-size:10.5px;letter-spacing:.22em;color:var(--accent);font-weight:600;
+  margin:22px 0 8px;
+}
+.rules-p{font-size:12.5px;line-height:1.9;color:var(--txt2);margin:0 0 6px;}
+.rules-p b{color:#fff;font-weight:600;}
+.rules-table{width:100%;border-collapse:collapse;font-size:11.5px;margin:4px 0;}
+.rules-table th{
+  text-align:left;color:var(--dim);font-weight:500;padding:5px 6px;
+  border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.08em;white-space:nowrap;
+}
+.rules-table td{
+  padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.05);
+  vertical-align:top;line-height:1.65;color:var(--txt2);
+}
+.rules-table td b{color:#fff;font-weight:600;}
+.rules-kv{display:flex;gap:10px;font-size:12px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.rules-kv .k{width:48px;flex:none;color:var(--dim);}
+.rules-kv .v{flex:1;color:var(--txt2);line-height:1.65;}
+.rules-kv .v b{color:#ffdca8;}
+.rules-note{
+  margin-top:14px;padding:10px 12px;border-radius:10px;
+  background:rgba(255,107,61,.07);border:1px solid rgba(255,107,61,.2);
+  font-size:11.5px;line-height:1.8;color:#ffcdb9;
+}
+.rules-toggle-hint{
+  position:fixed;right:14px;bottom:14px;z-index:60;
+  font-size:11px;color:var(--dim);background:rgba(12,18,28,.9);
+  border:1px solid var(--line);border-radius:99px;padding:6px 12px;
+  pointer-events:none;opacity:0;transition:opacity .3s;
+}
+.rules-toggle-hint.show{opacity:1;}
+
+/* ============================================================
+   开局说明 / 学年目标弹窗
+   ============================================================ */
+.ob-pager{display:flex;align-items:center;gap:6px;margin-bottom:14px;}
+.ob-dot{width:22px;height:4px;border-radius:9px;background:rgba(255,255,255,.12);transition:.25s;}
+.ob-dot.on{background:var(--accent);}
+.ob-step{font-size:10.5px;color:var(--dim);letter-spacing:.14em;margin-left:auto;font-family:var(--mono);}
+.ob-lead{font-size:14px;line-height:2;color:var(--txt2);margin:0 0 14px;}
+.ob-lead b{color:#fff;}
+.ob-list{display:flex;flex-direction:column;gap:9px;margin:12px 0 4px;}
+.ob-item{display:flex;gap:10px;font-size:12.5px;line-height:1.75;color:var(--txt2);}
+.ob-item .n{
+  flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(255,107,61,.14);color:#ffbfa6;font-family:var(--mono);font-size:10.5px;margin-top:2px;
+}
+.ob-item b{color:#fff;font-weight:600;}
+.goal-pick{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px;}
+.goal-pick .opt-btn{min-height:96px;}
+.goal-pick .opt-label{display:flex;align-items:center;gap:8px;font-size:14px;}
+.goal-pick .opt-label .ic{font-size:17px;}
+@media(max-width:560px){.goal-pick{grid-template-columns:1fr;}}
+
 </style>
 </head>
 <body>
@@ -746,6 +857,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
       <div class="topbar-spacer"></div>
       <div class="ap-pill" id="hud-ap">AP 20</div>
       <div class="topbar-btns">
+        <button class="icon-btn" id="btn-rules" title="游戏规则">?</button>
         <button class="icon-btn" id="btn-profile" title="档案">档</button>
         <button class="icon-btn" id="btn-timeline" title="时间轴">时</button>
         <button class="icon-btn" id="btn-menu" title="菜单">☰</button>
@@ -764,6 +876,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
         <div class="meter-num" id="num-mood">100</div>
       </div>
       <div class="meterbar-right">
+        <div class="chip chip-goal" id="chip-goal">本年目标 —</div>
         <div class="chip" id="chip-money">¥ 1,800</div>
         <div class="chip" id="chip-rep">声望 0</div>
         <div class="chip chip-school" id="chip-school">双非二本 · 工科 · 计算机</div>
@@ -777,6 +890,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   </section>
 
   <!-- ========== 浮层 ========== -->
+  <div id="rules-drawer" class="rules-drawer" aria-hidden="true"></div>
   <div id="modal-root" class="modal-root"></div>
   <div id="toast-root" class="toast-root"></div>
   <div id="fx-root" class="fx-root"></div>
@@ -962,6 +1076,60 @@ G.ENERGY_LABELS = [
   { min:20, t:'强撑' },
   { min:0,  t:'透支' }
 ];
+
+/* ---------- 学年目标 ---------- */
+/* 每学年开始时四选一；行动卡按目标分组推荐 */
+G.YEAR_GOALS = [
+  {
+    id:'gpa', name:'绩点', icon:'📚',
+    desc:'把专业课和绩点拉起来。保研、转学、笔试、毕设答辩都吃这一项。',
+    match:['class','skill','library','cram','transfer']
+  },
+  {
+    id:'research', name:'研究', icon:'🔬',
+    desc:'进课题组、做项目、打比赛。项目和竞赛是简历里最硬的两块。',
+    match:['project','race','lab','research','library']
+  },
+  {
+    id:'intern', name:'实习', icon:'💼',
+    desc:'去公司。实习占简历分 20%，也是大厂和大四转正的敲门砖。',
+    match:['internship','social','club','cram','writing']
+  },
+  {
+    id:'startup', name:'创业', icon:'🚀',
+    desc:'攒项目、攒人、攒比赛，为那条隐藏的创业线做准备。',
+    match:['project','race','social','lab','writing']
+  }
+];
+
+G.goalById = function(id){
+  for(var i=0;i<G.YEAR_GOALS.length;i++) if(G.YEAR_GOALS[i].id === id) return G.YEAR_GOALS[i];
+  return null;
+};
+G.goalsOfAction = function(actionId){
+  var out = [];
+  G.YEAR_GOALS.forEach(function(g){ if(g.match.indexOf(actionId) >= 0) out.push(g); });
+  return out;
+};
+
+/* ---------- 数值影响说明（开局说明 / 规则面板共用） ---------- */
+G.STAT_EFFECTS = [
+  { k:'专业能力', w:'简历分 10%', d:'上课、自学、泡馆、背八股', e:'笔试 OA、技术面、转学评分、毕设答辩、考研初试' },
+  { k:'项目经历', w:'简历分 15%', d:'做项目、实验室、专业专属卡', e:'技术面讲故事、创业线门槛、毕设' },
+  { k:'实习',     w:'简历分 20%', d:'投实习、暑期实习', e:'大厂初筛门槛、转正保底 offer' },
+  { k:'竞赛',     w:'简历分 15%', d:'打比赛、竞赛事件', e:'免笔试、转学评分权重 ×2、创业伙伴邀约' },
+  { k:'人脉',     w:'—',          d:'社交、社团、校友分享', e:'内推、转学情报、跑酷投递速度、创业组队' },
+  { k:'沟通',     w:'简历分 10%', d:'社团、志愿、演讲、上台', e:'群面、HR 面、谈薪、答辩' }
+];
+
+G.RES_EFFECTS = [
+  { k:'精力', d:'每张行动卡都消耗', e:'归零会病倒，跳过一周' },
+  { k:'心态', d:'压力、失败、熬夜消耗', e:'归零直接休学结局' },
+  { k:'生活费', d:'比赛、报班、社交、违约金', e:'兼职与家里补贴补充；长期为负会背上负债' },
+  { k:'声望', d:'社团、志愿、干部', e:'保研与部分事件的开门门槛' },
+  { k:'灵感', d:'每学期 1 点', e:'跑团面试可以重掷一次' }
+];
+
 
 </script>
 <script>
@@ -2692,6 +2860,9 @@ G.newState = function(majorKey, majorName, familyKey){
 
     transfer:{ known:false, trueIntel:false, prep:0, applied:false, done:false, result:null },
     routes:{ kaoyan:0, kaogong:0 },
+    yearGoal:null,
+    yearGoalChapter:null,
+    yearGoalHistory:[],
     romance:false,
     delaySemesters:0,
     socialDebuff:{ weeks:0, mul:1 },
@@ -3188,6 +3359,85 @@ U.alert = function(title, body, onClose, btnLabel){
   });
 };
 
+/* ---------------- 游戏规则抽屉 ---------------- */
+U.rulesHTML = function(){
+  var statRows = (G.STAT_EFFECTS || []).map(function(x){
+    return '<tr><td><b>' + x.k + '</b><br><span style="color:#7d8a9e">' + x.w + '</span></td>' +
+           '<td>' + x.d + '</td><td>' + x.e + '</td></tr>';
+  }).join('');
+
+  var resRows = (G.RES_EFFECTS || []).map(function(x){
+    return '<div class="rules-kv"><span class="k">' + x.k + '</span>' +
+           '<span class="v">' + x.d + '；' + x.e + '</span></div>';
+  }).join('');
+
+  return '' +
+  '<div class="rules-head">' +
+    '<div><h3>游戏规则</h3><div class="sub">随时开关 · 不影响游戏进行</div></div>' +
+    '<button class="icon-btn rules-close" id="rules-close" title="关闭">✕</button>' +
+  '</div>' +
+  '<div class="rules-inner">' +
+
+    '<div class="rules-h">核心循环</div>' +
+    '<p class="rules-p">一回合 = 一周。每周从行动卡里<b>选一张</b>，消耗行动点（AP）后推进一周。</p>' +
+    '<p class="rules-p">每学期 <b>20 AP / 20 周</b>：1 AP 的卡一周能做一次，2 AP 的卡等于占掉两周，所以休息（0 AP）也是资源。</p>' +
+    '<p class="rules-p"><b>精力归零</b>会病倒跳过一周；<b>心态归零</b>直接休学结局。</p>' +
+
+    '<div class="rules-h">六维 · 影响什么</div>' +
+    '<table class="rules-table"><tr><th>属性</th><th>主要来源</th><th>影响</th></tr>' + statRows + '</table>' +
+    '<p class="rules-p" style="margin-top:8px">简历分 = 学历×30% + 项目×15% + 实习×20% + 竞赛×15% + 专业×10% + 沟通×10% + 标签加成。</p>' +
+
+    '<div class="rules-h">资源</div>' + resRows +
+
+    '<div class="rules-h">学年目标</div>' +
+    '<p class="rules-p">每到新学年（大一上 / 大二上 / 大三上 / 大四上 / 毕业后一年）会让你选一个目标：<b>绩点 / 研究 / 实习 / 创业</b>。</p>' +
+    '<p class="rules-p">行动卡会按目标<b>分组</b>：上排是“推荐行动”，下排是“其他行动”，卡片上还有分类小标签。目标只影响推荐顺序，不限制你怎么玩。</p>' +
+
+    '<div class="rules-h">随机事件与学期结算</div>' +
+    '<p class="rules-p">每回合 25% 概率触发随机事件，每学期至少 2 个。选项没有纯赚的，选之前看清楚代价。</p>' +
+    '<p class="rules-p">每学期末结算绩点；寒暑假额外给 <b>3 AP</b>，同一项第二次选收益减半。</p>' +
+
+    '<div class="rules-h">四种小游戏</div>' +
+    '<p class="rules-p">📮 <b>跑酷投递</b>：5 秒内点中 HR 头像 9 次，人脉越高头像越慢。</p>' +
+    '<p class="rules-p">🎲 <b>跑团面试</b>：d20 + 六维加值 vs DC，三题过两题；大成功/大失败有额外效果。</p>' +
+    '<p class="rules-p">🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。</p>' +
+    '<p class="rules-p">🚀 <b>创业</b>：8 个月经营，会吃掉大四上的秋招回合。</p>' +
+
+    '<div class="rules-h">三条主线</div>' +
+    '<p class="rules-p"><b>转学</b>：大一下知道消息 → 大二上打听/申请 → 大二下考试，评分 =（竞赛×2 + 专业）÷ 3。转 985 要延毕 2 学期。</p>' +
+    '<p class="rules-p"><b>秋招</b>：大四上 20 周，按“定岗 → 投递 → 笔试 → 面试 → 谈薪 → 签约”推进。</p>' +
+    '<p class="rules-p"><b>第二人生</b>：毕业后一年，秋招二战 / 春招 / 考研二战 / 考公，四选一。</p>' +
+
+    '<div class="rules-h">存档</div>' +
+    '<p class="rules-p">自动保存在浏览器本地（localStorage）。换域名或清缓存都会丢档，重要节点可以在菜单里手动保存。</p>' +
+
+    '<div class="rules-note">提示：先把「专业能力」和「竞赛」拉起来，转学和秋招都吃这两项；「人脉」决定你能不能拿到情报和内推。</div>' +
+  '</div>';
+};
+
+U.toggleRules = function(force){
+  var d = document.getElementById('rules-drawer');
+  if(!d) return;
+  if(!d.dataset.built){
+    d.innerHTML = U.rulesHTML();
+    d.dataset.built = '1';
+    var close = d.querySelector('#rules-close');
+    if(close) close.addEventListener('click', function(){ U.toggleRules(false); });
+  }
+  var open = (force === undefined) ? !d.classList.contains('open') : !!force;
+  d.classList.toggle('open', open);
+  d.setAttribute('aria-hidden', open ? 'false' : 'true');
+  var b = document.getElementById('btn-rules');
+  if(b) b.classList.toggle('active', open);
+  if(open) d.scrollTop = 0;
+};
+
+/* ---------------- 图标按钮激活态 ---------------- */
+U.setRuleBtn = function(on){
+  var b = document.getElementById('btn-rules');
+  if(b) b.classList.toggle('active', !!on);
+};
+
 /* ---------------- HUD ---------------- */
 U.refreshHUD = function(){
   var s = G.state;
@@ -3213,6 +3463,17 @@ U.refreshHUD = function(){
   var mm = document.querySelector('.meter[data-kind=mood]');
   if(me) me.classList.toggle('low', en <= 25);
   if(mm) mm.classList.toggle('low', mo <= 25);
+
+  var cg = $('chip-goal');
+  if(cg){
+    var goal = s.yearGoal ? G.goalById(s.yearGoal) : null;
+    if(goal){
+      cg.style.display = '';
+      cg.innerHTML = '本年目标 <b>' + goal.icon + ' ' + goal.name + '</b>';
+    } else {
+      cg.style.display = 'none';
+    }
+  }
 
   var cm = $('chip-money'); if(cm) cm.textContent = U.fmtMoney(s.res.money);
   var cr = $('chip-rep'); if(cr) cr.textContent = '声望 ' + Math.round(s.res.rep);
@@ -3388,7 +3649,10 @@ U.chapterCard = function(chapterIdx, cb){
       '<button class="btn btn-primary" id="cc-go">进 入</button>' +
     '</div>';
   document.body.appendChild(wrap);
+  var fired = false;
   wrap.querySelector('#cc-go').addEventListener('click', function(){
+    if(fired) return;      /* 防止连点重复进入章节 */
+    fired = true;
     wrap.style.transition = 'opacity .3s';
     wrap.style.opacity = '0';
     setTimeout(function(){
@@ -3495,7 +3759,86 @@ F.startNew = function(majorKey, majorName, familyKey){
   var s = G.state;
   U.showScreen('game');
   U.refresh();
-  F.beginChapter(0, true);
+  F.onboarding(function(){
+    F.beginChapter(0, true);
+  });
+};
+
+/* ---------------- 开局说明 ---------------- */
+F.ONBOARD_PAGES = [
+  function(){
+    return {
+      title:'这五年怎么过',
+      html:
+        '<p class="ob-lead">你是双非二本，学校不会给你加分。<b>但每一周你都能给自己加一点。</b></p>' +
+        '<div class="ob-list">' +
+          '<div class="ob-item"><span class="n">1</span><span><b>一回合 = 一周</b>。每周从行动卡里选一张，花掉行动点（AP）后时间前进一周。</span></div>' +
+          '<div class="ob-item"><span class="n">2</span><span>每学期 <b>20 AP / 20 周</b>。1 AP 的卡一周做一次，2 AP 的卡等于占两周，所以「休息」也是一种策略。</span></div>' +
+          '<div class="ob-item"><span class="n">3</span><span><b>精力归零</b>会病倒跳过一周，<b>心态归零</b>直接休学结局。别只顾着刷数值。</span></div>' +
+          '<div class="ob-item"><span class="n">4</span><span>每学期至少 2 个随机事件，选项没有纯赚的，先看清代价再点。</span></div>' +
+        '</div>'
+    };
+  },
+  function(){
+    var rows = (G.STAT_EFFECTS || []).map(function(x){
+      return '<tr><td><b>' + x.k + '</b><br><span style="color:#7d8a9e">' + x.w + '</span></td>' +
+             '<td>' + x.d + '</td><td>' + x.e + '</td></tr>';
+    }).join('');
+    return {
+      title:'六维分别影响什么',
+      html:
+        '<p class="ob-lead">简历分、笔试、面试、转学、答辩，全靠这六项。数值高的项目成长会变慢，<b>一学期只够主攻 1–2 项</b>。</p>' +
+        '<table class="rules-table"><tr><th>属性</th><th>怎么涨</th><th>影响什么</th></tr>' + rows + '</table>' +
+        '<p class="rules-p" style="margin-top:10px">简历分 = 学历×30% + 项目×15% + 实习×20% + 竞赛×15% + 专业×10% + 沟通×10% + 标签。</p>'
+    };
+  },
+  function(){
+    var res = (G.RES_EFFECTS || []).map(function(x){
+      return '<div class="rules-kv"><span class="k">' + x.k + '</span><span class="v">' + x.d + '；' + x.e + '</span></div>';
+    }).join('');
+    return {
+      title:'资源与学年目标',
+      html:
+        '<p class="ob-lead">除了六维，你还有五项资源要管：</p>' + res +
+        '<p class="ob-lead" style="margin-top:16px">另外，<b>每学年开始会让你选一个目标</b>：绩点 / 研究 / 实习 / 创业。</p>' +
+        '<p class="rules-p">行动卡会按目标分成「推荐行动」和「其他行动」两排，推荐只是排序，不会限制你。目标随时可以在右上方「?」里回顾。</p>'
+    };
+  }
+];
+
+F.onboarding = function(cb){
+  var page = 0;
+  var total = F.ONBOARD_PAGES.length;
+
+  function render(){
+    var data = F.ONBOARD_PAGES[page]();
+    var dots = '';
+    for(var i=0;i<total;i++) dots += '<span class="ob-dot' + (i === page ? ' on' : '') + '"></span>';
+    var isLast = page === total - 1;
+    var foot = '<div class="modal-foot">' +
+        '<button class="btn btn-text" id="ob-skip">跳过说明</button>' +
+        '<span style="flex:1"></span>' +
+        (page > 0 ? '<button class="btn btn-ghost" id="ob-prev">上一步</button>' : '') +
+        '<button class="btn btn-primary" id="ob-next">' + (isLast ? '选本学年目标' : '下一步') + '</button>' +
+      '</div>';
+
+    U.modal({
+      eyebrow:'开始之前', title:data.title,
+      body:'<div class="ob-pager">' + dots + '<span class="ob-step">' + (page+1) + ' / ' + total + '</span></div>' + data.html,
+      size:'wide',
+      footHTML:foot,
+      onMount:function(p){
+        p.querySelector('#ob-next').addEventListener('click', function(){
+          if(isLast){ U.closeModal(); cb(); }
+          else { page++; U.closeModal(); render(); }
+        });
+        var prev = p.querySelector('#ob-prev');
+        if(prev) prev.addEventListener('click', function(){ page--; U.closeModal(); render(); });
+        p.querySelector('#ob-skip').addEventListener('click', function(){ U.closeModal(); cb(); });
+      }
+    });
+  }
+  render();
 };
 
 F.resume = function(){
@@ -3507,6 +3850,46 @@ F.resume = function(){
   if(G.state.chapter === 8 && G.state.secondlife){ return G.secondlife.resume(); }
   F.beginWeek();
   return true;
+};
+
+/* ---------------- 学年目标 ---------------- */
+F.isYearStart = function(idx){ return idx <= 6 && idx % 2 === 0; };
+
+F.askYearGoal = function(cb){
+  var s = G.state;
+  var ch = G.chapterInfo(s.chapter);
+  var prev = s.yearGoal ? G.goalById(s.yearGoal) : null;
+
+  U.modal({
+    eyebrow:'学年开始 · ' + ch.name,
+    title:'这一年的目标',
+    body:'<p>新学年第一天。你想把这一年花在哪件事上？</p>' +
+         '<p style="color:#8d99ad;font-size:12px;margin-top:6px">选完之后，行动卡会按目标分成「推荐行动」和「其他行动」。' +
+         (prev ? '上一学年你的目标是 <b style="color:#ffdca8">' + prev.name + '</b>。' : '') + '</p>',
+    footHTML:'<div class="goal-pick" id="goal-pick"></div>',
+    size:'wide',
+    onMount:function(p){
+      var box = p.querySelector('#goal-pick');
+      G.YEAR_GOALS.forEach(function(g){
+        var b = document.createElement('button');
+        b.className = 'opt-btn';
+        b.innerHTML = '<span class="opt-label"><span class="ic">' + g.icon + '</span>' + g.name + '</span>' +
+                      '<span class="opt-hint">' + g.desc + '</span>';
+        b.addEventListener('click', function(){
+          U.closeModal();
+          s.yearGoal = g.id;
+          s.yearGoalChapter = s.chapter;
+          s.yearGoalHistory = s.yearGoalHistory || [];
+          s.yearGoalHistory.push({ chapter:s.chapter, goal:g.id });
+          G.log('本学年目标：' + g.name, 'chapter');
+          U.toast('学年目标', 'up', g.name);
+          U.refresh();
+          cb();
+        });
+        box.appendChild(b);
+      });
+    }
+  });
 };
 
 /* ---------------- 章节 ---------------- */
@@ -3526,11 +3909,18 @@ F.beginChapter = function(idx, first){
   if(s.res.energy < 60) s.res.energy = Math.min(100, s.res.energy + 25);
   G.log('进入 ' + G.chapterInfo(idx).num + ' · ' + G.chapterInfo(idx).name, 'chapter');
 
-  function go(){
+  function enter(){
     U.refresh();
     if(idx === 6){ return G.autumn.begin(); }
     if(idx === 8){ return G.secondlife.begin(); }
     F.beginWeek();
+  }
+
+  function go(){
+    if(F.isYearStart(idx)){
+      return F.askYearGoal(enter);
+    }
+    enter();
   }
 
   if(first){ return go(); }
@@ -3590,22 +3980,49 @@ F.actionsHTML = function(){
   var mc = G.MAJOR_ACTIONS[mcKey];
   if(mc) cards.splice(2, 0, mc);
 
-  var html = '<div class="section-label">行动卡 · 本周只能选一张</div><div class="action-grid">';
+  var goal = s.yearGoal ? G.goalById(s.yearGoal) : null;
+  var rec = [], rest = [];
   cards.forEach(function(c){
-    var avail = !c.avail || c.avail(s);
-    var disabled = !avail || s.ap < c.ap;
-    var cls = 'action-card' + (disabled ? ' disabled' : '');
-    if(c.ap === 0) cls += ' story-card';
-    html += '<button class="' + cls + '" data-act="' + c.id + '">' +
-      '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
-      '<span class="ac-name">' + U.esc(c.name) + '</span>' +
-      '<span class="ac-ap' + (c.ap === 0 ? ' zero' : '') + '">' + c.ap + ' AP</span></span>' +
-      '<span class="ac-desc">' + U.esc(c.desc) + '</span>' +
-      '<span class="ac-fx">' + F.fxPills(c.fx) + '</span>' +
-      '</button>';
+    if(goal && goal.match.indexOf(c.id) >= 0) rec.push(c);
+    else rest.push(c);
   });
-  html += '</div>';
+
+  var html = '';
+  if(goal && rec.length){
+    html += '<div class="section-label">推荐行动 · 本年目标「' + goal.icon + ' ' + goal.name + '」</div>';
+    html += '<div class="goal-group-note">' + U.esc(goal.desc) + '</div>';
+    html += '<div class="action-grid">' + rec.map(function(c){ return F.cardHTML(c, true); }).join('') + '</div>';
+    html += '<div class="section-label">其他行动</div>';
+    html += '<div class="action-grid">' + rest.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
+  } else {
+    html += '<div class="section-label">行动卡 · 本周只能选一张</div>';
+    html += '<div class="action-grid">' + cards.map(function(c){ return F.cardHTML(c, false); }).join('') + '</div>';
+  }
   return html;
+};
+
+F.cardHTML = function(c, rec){
+  var s = G.state;
+  var avail = !c.avail || c.avail(s);
+  var disabled = !avail || s.ap < c.ap;
+  var cls = 'action-card' + (disabled ? ' disabled' : '') + (c.ap === 0 ? ' story-card' : '') + (rec ? ' rec-card' : '');
+
+  var cats = G.goalsOfAction(c.id);
+  var tags = cats.slice(0, 2).map(function(g){
+    return '<span class="card-tag' + (rec && g.id === s.yearGoal ? ' rec' : '') + '">' + g.name + '</span>';
+  }).join('');
+  if(c.ap === 0) tags += '<span class="card-tag">恢复</span>';
+  if(!cats.length && c.ap > 0) tags += '<span class="card-tag">生活</span>';
+
+  return '<button class="' + cls + '" data-act="' + c.id + '">' +
+    (rec ? '<span class="card-badge-rec">推荐</span>' : '') +
+    '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
+    '<span class="ac-name">' + U.esc(c.name) + '</span>' +
+    '<span class="ac-ap' + (c.ap === 0 ? ' zero' : '') + '">' + c.ap + ' AP</span></span>' +
+    '<span class="ac-desc">' + U.esc(c.desc) + '</span>' +
+    (tags ? '<span class="ac-tags">' + tags + '</span>' : '') +
+    '<span class="ac-fx">' + F.fxPills(c.fx) + '</span>' +
+    '</button>';
 };
 
 F.fxPills = function(fx){
@@ -5583,7 +6000,8 @@ function newState(){
 A.begin = function(){
   var s = G.state;
   s.autumn = newState();
-  U.chapterCard(6, function(){ A.beginWeek(); });
+  /* 章节过场由 flow.beginChapter 统一播放，这里直接进入第一周 */
+  A.beginWeek();
 };
 
 A.resume = function(){
@@ -5812,11 +6230,14 @@ A.renderStage = function(){
     '</div>';
 
   var actions = A.actions();
-  var html = '<div class="section-label">本周行动</div><div class="action-grid">';
+  var html = '<div class="section-label">本周行动' +
+    (s.yearGoal ? ' · 本年目标「' + G.goalById(s.yearGoal).name + '」' : '') +
+    '</div><div class="action-grid">';
   actions.forEach(function(c){
     var dis = s.ap < (c.ap || 0) || (c.avail && !c.avail());
-    var cls = 'action-card' + (dis ? ' disabled' : '') + (c.hot ? ' gold-card' : '');
+    var cls = 'action-card' + (dis ? ' disabled' : '') + (c.hot ? ' gold-card' : '') + (c.rec ? ' rec-card' : '');
     html += '<button class="' + cls + '" data-au="' + c.id + '">' +
+      (c.rec ? '<span class="card-badge-rec">推荐</span>' : '') +
       '<span class="ac-top"><span class="ac-icon">' + c.icon + '</span>' +
       '<span class="ac-name">' + c.name + '</span>' +
       '<span class="ac-ap' + (c.ap ? '' : ' zero') + '">' + (c.ap || 0) + ' AP</span></span>' +
@@ -5920,6 +6341,17 @@ A.actions = function(){
   list.push({ id:'slack', name:'摆烂', icon:'🫠', ap:0,
     desc:'精力 +15 · 心态 +10 · 本周不会有事件',
     run:function(){ G.flow.doCard(G.ACTIONS.find(function(c){ return c.id === 'slack'; })); } });
+
+  /* 按本年目标给秋招行动打推荐标记 */
+  var goalRec = {
+    gpa:['drill','defense'],
+    research:['drill','defense'],
+    intern:['mock','interview','negotiate','sign','research','apply'],
+    startup:['apply']
+  };
+  var cur = (s.yearGoal && goalRec[s.yearGoal]) ? goalRec[s.yearGoal] : [];
+  list.forEach(function(c){ c.rec = cur.indexOf(c.id) >= 0; });
+
   return list;
 };
 
@@ -6302,7 +6734,8 @@ function newState(){
 L.begin = function(){
   var s = G.state;
   s.secondlife = newState();
-  U.chapterCard(8, function(){ L.beginWeek(); });
+  /* 章节过场由 flow.beginChapter 统一播放 */
+  L.beginWeek();
 };
 
 L.resume = function(){
@@ -7213,6 +7646,7 @@ M.menu = function(){
             else U.toast('没有存档', 'down', '');
           });
         } },
+      { label:'游戏规则', hint:'可随时打开 / 关闭的说明面板（右上角 ? 同效）', onClick:function(){ U.toggleRules(true); } },
       { label:'玩法说明', hint:'规则与四种小游戏', onClick:function(){ M.help(); } },
       { label:'重新开局', hint:'清空当前存档',
         onClick:function(){
@@ -7284,6 +7718,8 @@ function bind(){
 
   var prof = document.getElementById('btn-profile');
   if(prof) prof.addEventListener('click', M.profile);
+  var rulesBtn = document.getElementById('btn-rules');
+  if(rulesBtn) rulesBtn.addEventListener('click', function(){ U.toggleRules(); });
   var tl = document.getElementById('btn-timeline');
   if(tl) tl.addEventListener('click', M.timeline);
   var menu = document.getElementById('btn-menu');
@@ -7294,11 +7730,13 @@ function bind(){
     if(G.state && !G.state.ending) G.save();
   });
 
-  /* ESC 关闭非强制弹窗 */
+  /* ESC 关闭弹窗，其次关闭规则抽屉 */
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape'){
       var root = document.getElementById('modal-root');
-      if(root && root.classList.contains('open')) U.closeModal();
+      if(root && root.classList.contains('open')){ U.closeModal(); return; }
+      var d = document.getElementById('rules-drawer');
+      if(d && d.classList.contains('open')) U.toggleRules(false);
     }
   });
 }
