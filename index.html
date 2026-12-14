@@ -2745,7 +2745,7 @@ G.events = [
   opts:[
     { label:'去看', hint:'约 40% 获奖', roll:{ p:0.4,
         ok:{ fx:{ tag:'奖学金', tagType:'soft', money:2000, mood:10, rep:8 }, text:'三等奖，两千。你妈让你把证书拍给她，她拿去给亲戚看。' },
-        no:{ fx:{ mood:-8 }, text:'名单上没有你。你算了算绩点，差了 0.03。' } } },
+        no:{ fx:{ mood:-10 }, text:'名单上没有你。你算了算绩点，差了 0.03。' } } },
     { label:'不看了', hint:'心态 +2', fx:{ mood:2 },
       text:'室友回来说他拿了二等。你说厉害，然后翻了个身。' }
   ]},
@@ -3062,7 +3062,7 @@ G.events = [
       text:'你把稿子存进一个叫「以后再说」的文件夹。它再没被打开过。' }
   ]},
 
-{ id:'R61', cat:'竞赛项目', title:'挑战杯答辩', ch:[],
+{ id:'R61', cat:'竞赛项目', title:'挑战杯答辩', ch:[3],
   desc:'答辩现场，评委第三排，五个人，七分钟，一张 PPT 都不能多。',
   opts:[
     { label:'认真准备三稿', hint:'沟通 +5 · 声望 +8', fx:{ comm:5, rep:8, energy:-12, mood:4 },
@@ -3079,7 +3079,7 @@ G.events = [
     { label:'上台领奖', hint:'获奖看专业与竞赛', roll:{ p:function(s){
         return G.clamp(0.10 + (s.stats.major*0.6 + s.stats.contest)/300, 0.08, 0.7); },
         ok:{ fx:{ contest:5, money:2000, mood:12, flag:'startupAward' }, text:'二等奖，两万。你们队在食堂开了瓶可乐庆祝。' },
-        no:{ fx:{ mood:-5, project:2 }, text:'优秀奖，没有奖金。你拿了个证书，回宿舍继续改 BP。' } } },
+        no:{ fx:{ mood:-10, project:2 }, text:'优秀奖，没有奖金。你拿了个证书，回宿舍继续改 BP。' } } },
     { label:'提前离场，去赶面试', hint:'心态 −2 · 精力 +5', fx:{ mood:-2, energy:5 },
       text:'你走出行政楼时，里面正在念三等奖。你没回头。' }
   ]},
@@ -3163,7 +3163,7 @@ G.events = [
       text:'你点了「不再关注」。世界清净了一点点。' }
   ]},
 
-{ id:'R71', cat:'实习秋招', title:'面试撞车', ch:[], cond:function(s){ return s.chapter === 6; },
+{ id:'R71', cat:'实习秋招', title:'面试撞车', ch:[6], cond:function(s){ return s.chapter === 6; },
   desc:'同一天下午，两家公司都要你去面试。一家在城东，一家在城西。',
   opts:[
     { label:'两家都接，打车横穿城市', hint:'精力 −30 · 心态 −5', fx:{ energy:-30, mood:-5, flag:'twoInterviews' },
@@ -3175,7 +3175,7 @@ G.events = [
         no:{ fx:{ mood:-8, rep:-4 }, text:'HR 说「我们这边流程比较紧」，然后把你的名字划掉了。' } } }
   ]},
 
-{ id:'R72', cat:'实习秋招', title:'大厂开奖日', ch:[], cond:function(s){ return s.chapter === 6; },
+{ id:'R72', cat:'实习秋招', title:'大厂开奖日', ch:[6], cond:function(s){ return s.chapter === 6; },
   desc:'群里从早上八点开始刷屏。有人发了 offer 截图，有人发了「感谢信」。',
   opts:[
     { label:'一直刷群，等消息', hint:'心态 −8 · 信息', fx:{ mood:-8, flag:'knowsMarket' },
@@ -3193,7 +3193,7 @@ G.events = [
       text:'你说：「您是不是对我的项目不太感兴趣？」他愣了一下，然后合上了电脑。' }
   ]},
 
-{ id:'R74', cat:'实习秋招', title:'群面被抢话', ch:[], cond:function(s){ return s.chapter === 6; },
+{ id:'R74', cat:'实习秋招', title:'群面被抢话', ch:[6], cond:function(s){ return s.chapter === 6; },
   desc:'无领导小组讨论。你刚说到一半，对面的人接过了话头。',
   opts:[
     { label:'抢回来，把观点说完', hint:'通过率 +10% · 口碑 −1', fx:{ flag:'groupWin', comm:3, mood:3 },
@@ -3211,7 +3211,7 @@ G.events = [
       text:'你把签好的三方放进抽屉。第二天早上，你重新打开了招聘软件。' }
   ]},
 
-{ id:'R76', cat:'实习秋招', title:'春招名额突然放出', ch:[], cond:function(s){ return s.chapter === 7; },
+{ id:'R76', cat:'实习秋招', title:'春招名额突然放出', ch:[7], cond:function(s){ return s.chapter === 7; },
   desc:'凌晨，群里有人发：某大厂春招补录，只开两天。',
   opts:[
     { label:'立刻投', hint:'行动点 −1 · 机会', fx:{ ap:-1, mood:4, flag:'springShot' },
@@ -3233,7 +3233,7 @@ G.events = [
 /* ============================================================
    G. 第二人生 R78–R86
    ============================================================ */
-{ id:'R78', cat:'第二人生', title:'二战自习室遇到前同事', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R78', cat:'第二人生', title:'二战自习室遇到前同事', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'自习室第三排，一张熟悉的脸。他去年和你一起实习，后来没留下。',
   opts:[
     { label:'聊两句', hint:'心态 +5 · 人脉 +5', fx:{ mood:5, network:5 },
@@ -3242,7 +3242,7 @@ G.events = [
       text:'你不想说话。你们之间隔着一个专业书立，谁也没再抬头。' }
   ]},
 
-{ id:'R79', cat:'第二人生', title:'考公上岸的室友', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R79', cat:'第二人生', title:'考公上岸的室友', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'宿舍群里，他发了张工作证的照片。下面一排「恭喜」。',
   opts:[
     { label:'羡慕，回个红包', hint:'心态 −8 · 人脉 +2', fx:{ mood:-8, money:-100, network:2 },
@@ -3251,7 +3251,7 @@ G.events = [
       text:'他给你发了一份资料，说「申论别背模板，容易被看出来」。' }
   ]},
 
-{ id:'R80', cat:'第二人生', title:'家里最后通牒', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R80', cat:'第二人生', title:'家里最后通牒', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'「年底之前还定不下来，就回来。」你爸的语气没有商量的余地。',
   opts:[
     { label:'答应，给自己定个期限', hint:'心态 −5 · 时间压力', fx:{ mood:-5, flag:'deadline' },
@@ -3260,7 +3260,7 @@ G.events = [
       text:'你说再给你一年。他挂了电话。第二天，你妈转来两千块。' }
   ]},
 
-{ id:'R81', cat:'第二人生', title:'前公司回头捞人', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R81', cat:'第二人生', title:'前公司回头捞人', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'你拒过的那个 offer，HR 又发来消息：「岗位又开了，还考虑吗？」',
   opts:[
     { label:'接受，先上岸', hint:'获得 offer', fx:{ flag:'secondChanceOffer', mood:10 },
@@ -3269,7 +3269,7 @@ G.events = [
       text:'你回了「谢谢，不用了」。发送之后，你在窗边站了很久。' }
   ]},
 
-{ id:'R82', cat:'第二人生', title:'考公上岸 vs offer', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R82', cat:'第二人生', title:'考公上岸 vs offer', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'同一个月，两条路都通了。你必须扔掉一个。',
   opts:[
     { label:'选编制', hint:'锁定考公结局', fx:{ flag:'chooseCivil', mood:8 },
@@ -3278,7 +3278,7 @@ G.events = [
       text:'你给单位打电话说不去了。对方说「想好了？」你说想好了。' }
   ]},
 
-{ id:'R83', cat:'第二人生', title:'春招最后一家', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R83', cat:'第二人生', title:'春招最后一家', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'招聘会最后一天，最后一个展位。HR 正在收易拉宝。',
   opts:[
     { label:'冲上去递简历', hint:'±20% 通过率 · 单场定生死', roll:{ p:0.55,
@@ -3288,7 +3288,7 @@ G.events = [
       text:'你在门口站了一会儿，然后走了。那天风很大。' }
   ]},
 
-{ id:'R84', cat:'第二人生', title:'同学都上岸了', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R84', cat:'第二人生', title:'同学都上岸了', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'朋友圈像一场集体报喜。你数了一下，有四个人在同一周入职。',
   opts:[
     { label:'把朋友圈关了', hint:'心态 −10 · 专注', fx:{ mood:-10, major:2 },
@@ -3297,7 +3297,7 @@ G.events = [
       text:'你列了一张表：想要什么、能接受什么、不能接受什么。写到第三行，你停住了。' }
   ]},
 
-{ id:'R85', cat:'第二人生', title:'考研复试被刷', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R85', cat:'第二人生', title:'考研复试被刷', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'复试成绩出来，你排在录取名额后面两位。',
   opts:[
     { label:'立刻转春招', hint:'心态 −20 · 转线', fx:{ mood:-20, flag:'turnSpring', comm:2 },
@@ -3306,7 +3306,7 @@ G.events = [
       text:'你打了二十七个电话。有三个学校说可以试试。' }
   ]},
 
-{ id:'R86', cat:'第二人生', title:'家里生意需要人', ch:[], cond:function(s){ return s.chapter === 8; },
+{ id:'R86', cat:'第二人生', title:'家里生意需要人', ch:[8], cond:function(s){ return s.chapter === 8; },
   desc:'你爸的店要扩一个门面，缺一个能管账、能跑货的人。他说：你要是没找到，就回来。',
   opts:[
     { label:'回家', hint:'隐藏结局「回家」', fx:{ flag:'hometown', mood:6 },
@@ -3338,7 +3338,7 @@ G.events = [
       text:'你说你想先去大厂看看。他说理解，然后自己注册了公司。' }
   ]},
 
-{ id:'R89', cat:'隐藏线', title:'毕业论文选题', ch:[], hidden:true,
+{ id:'R89', cat:'隐藏线', title:'毕业论文选题', ch:[6], hidden:true,
   desc:'导师给了两个方向：一个是他手上的课题，稳；一个是你自己想做的，没人做过。',
   opts:[
     { label:'选导师的课题', hint:'稳 · 项目 +5', fx:{ project:5, mood:3, flag:'safeThesis' },
@@ -4016,7 +4016,18 @@ G.addTag = function(name, type){
   for(var k in G.TAG_DEFS){ if(G.TAG_DEFS[k].name === name){ def = G.TAG_DEFS[k]; break; } }
   var t = { id:(def ? Object.keys(G.TAG_DEFS).filter(function(k2){return G.TAG_DEFS[k2]===def;})[0] : ('t_'+name)),
             name:name, type:type || (def ? def.type : 'normal') };
+  /* 定义里就是负面的标签，无论调用方怎么传都按负面处理 */
+  if(def && def.type === 'negative') t.type = 'negative';
   s.tags.push(t);
+  /* 每获得一个负面标签：心态 -15 */
+  if(t.type === 'negative'){
+    var before = s.res.mood;
+    s.res.mood = G.clamp(s.res.mood - 15, 0, 100);
+    var d = Math.round((s.res.mood - before) * 10) / 10;
+    if(G.log) G.log('获得负面标签「' + t.name + '」，心态 ' + d + '。', 'bad');
+    if(G.ui && G.ui.toast) G.ui.toast('负面标签 · ' + t.name, 'down', '心态 ' + d);
+    if(G.checkVitals) G.checkVitals();
+  }
   return t;
 };
 G.removeTag = function(name){
@@ -4482,6 +4493,7 @@ U.rulesHTML = function(){
     '<div class="rules-h">随机事件与学期结算</div>' +
     '<p class="rules-p">每回合 25% 概率触发随机事件，每学期至少 2 个。选项没有纯赚的，选之前看清楚代价。</p>' +
     '<p class="rules-p">每学期末结算绩点；寒暑假额外给 <b>3 AP</b>，同一项第二次选收益减半。</p>' +
+    '<p class="rules-p"><b style="color:#f0a6c0">心态惩罚</b>：获得<b>负面标签</b> 心态 −15；<b>奖项没拿到</b> 心态 −10；参与过股市后，每周持仓<b>浮亏</b>或<b>割肉卖出</b> 心态 −10。</p>' +
 
     '<div class="rules-h">四种小游戏</div>' +
     '<p class="rules-p">📮 <b>跑酷投递</b>：5 秒内点中 HR 头像（PC 6 次 / 手机 9 次），人脉越高头像越慢。</p>' +
@@ -4490,7 +4502,7 @@ U.rulesHTML = function(){
     '<p class="rules-p">🚀 <b>创业</b>：8 个月经营，会吃掉大四上的秋招回合。</p>' +
 
     '<div class="rules-h">侧栏应用</div>' +
-    '<p class="rules-p">📈 <b>股市</b>：20 个标的（A股 / 美股），走势参考 2010–2020 的结构性行情（科技长牛、白酒长牛、地产见顶、石油阴跌）。每花 1 点行动点刷新一次行情，<span style="color:#ff6b6b">▲ 红涨</span> / <span style="color:#2ee6a8">▼ 绿跌</span>；买卖股票不消耗行动点。</p>' +
+    '<p class="rules-p">📈 <b>股市</b>：20 个标的（A股 / 美股），走势参考 2010–2020 的结构性行情（科技长牛、白酒长牛、地产见顶、石油阴跌）。每花 1 点行动点刷新一次行情，<span style="color:#ee9a92">▲ 红涨</span> / <span style="color:#9ec9a4">▼ 绿跌</span>；买卖股票不消耗行动点。</p>' +
     '<p class="rules-p">💘 <b>恋爱 App</b>：第一次进入先选取向，之后每次刷新 3 个对象。约会成功率和 TA 偏好的属性强挂钩（学霸看专业、现实派看钱…）。成功约会消耗 1 点行动点并推进一周，失败不消耗。恋爱后：余额为负会被 TA 补平，休息恢复的精力翻倍。</p>' +
 
     '<div class="rules-h">三条主线</div>' +
@@ -5316,7 +5328,7 @@ F.specialInternship = function(after){
         if(s.stats.intern >= 50 && !G.hasTag('大厂实习')) G.addTag('大厂实习','hard');
       } else {
         G.gainStat('intern', 2);
-        G.gainStat('mood', -3);
+        G.gainRes('mood', -3);
         G.addWeak('面试表达');
         U.toast('实习', 'down', '没通过');
         G.log('实习面试没过。你在楼下坐了一会儿才走。', 'bad');
@@ -5349,7 +5361,7 @@ F.specialRace = function(after){
            (highTier ? '\n评委点评时说「这个方案的专业完成度很高」。' : '');
     G.sfx.win();
   } else {
-    G.gainStat('mood', -4);
+    G.gainRes('mood', -10);
     title = '没进决赛';
     body = evalLine + '作品交上去了，评审意见只有一行：「完成度不足」。\n\n你回到宿舍，把那版代码又看了一遍。';
     G.sfx.lose();
@@ -5444,7 +5456,11 @@ F.advance = function(){
 
   F.chargeMonthly();
   F.romanceTopUp();
-  if(G.stocks) G.stocks.tick(s);
+  if(G.stocks){ G.stocks.tick(s); G.stocks.weeklyMood(s); }
+  if(s.res.mood <= 0){
+    s.ending = 'dropout';
+    return G.ending.show('dropout');
+  }
   G.save();
   U.refresh();
   if(s.week > G.WEEKS_PER_CHAPTER){ return F.endChapter(); }
@@ -5628,7 +5644,7 @@ F.endChapter = function(){
     } else {
       s.gpa = Math.max(0.5, s.gpa - 0.08);
       examTxt = '有一门课没过。绩点掉到 ' + s.gpa.toFixed(2) + '。';
-      G.gainStat('mood', -8);
+      G.gainRes('mood', -8);
     }
     G.log(examTxt, 'exam');
     s.moodCurve.push(Math.round(s.res.mood));
@@ -6139,7 +6155,7 @@ F.FIXED['4:6'] = function(done){
                 G.gainStat('intern', 15); G.addTag('大厂实习','hard');
                 U.toast('实习', 'up', '+15'); G.log('拿到大厂实习。', 'good');
               } else {
-                G.gainStat('intern', 4); G.gainStat('mood', -5);
+                G.gainStat('intern', 4); G.gainRes('mood', -5);
                 U.toast('实习', 'down', '没通过'); G.addWeak('面试表达');
               }
               U.refresh(); done();
@@ -6204,7 +6220,7 @@ F.FIXED['5:4'] = function(done){
                 s.flags.summerIntern = true;
                 U.toast('实习', 'up', '+15'); G.log('拿到大厂暑期实习。', 'good');
               } else {
-                G.gainStat('intern', 5); G.gainStat('mood', -6);
+                G.gainStat('intern', 5); G.gainRes('mood', -6);
                 U.toast('实习', 'down', '没拿到'); G.addWeak('业务理解');
               }
               U.refresh(); done();
@@ -6468,7 +6484,7 @@ function stockById(id){
 
 /* ---------------- 初始化 ---------------- */
 S.init = function(s){
-  s.stock = { week:1, prices:{}, prev:{}, drift:{}, hold:{}, cost:{}, market:{}, events:[] };
+  s.stock = { week:1, prices:{}, prev:{}, drift:{}, hold:{}, cost:{}, market:{}, events:[], joined:false };
   G.STOCKS.forEach(function(stk){
     var p0 = r2(stk.price * (0.85 + Math.random()*0.30));
     s.stock.prices[stk.id] = p0;
@@ -6486,7 +6502,13 @@ S.init = function(s){
 };
 
 S.ensure = function(s){
-  if(!s.stock) S.init(s);
+  if(!s.stock){ S.init(s); return; }
+  var st = s.stock;
+  if(typeof st.joined !== 'boolean'){
+    var any = false;
+    G.STOCKS.forEach(function(stk){ if(st.hold && (st.hold[stk.id] || 0) > 0) any = true; });
+    st.joined = any;
+  }
 };
 
 /* ---------------- 每周刷新 ---------------- */
@@ -6545,6 +6567,33 @@ S.holdValue = function(s){
   return v;
 };
 S.total = function(s){ return s.res.money + S.holdValue(s); };
+/* 当前持仓的成本 / 市值 / 浮动盈亏 */
+S.portfolio = function(s){
+  S.ensure(s);
+  var st = s.stock, any = false, cost = 0, val = 0;
+  G.STOCKS.forEach(function(stk){
+    var h = st.hold[stk.id] || 0;
+    if(h > 0){
+      any = true;
+      cost += h * (st.cost[stk.id] || 0);
+      val += h * st.prices[stk.id];
+    }
+  });
+  return { any:any, cost:cost, val:val, pnl:val - cost };
+};
+/* 每周行情刷新后：参与过股市且持仓浮亏 → 心态 -10 */
+S.weeklyMood = function(s){
+  if(!s) return;
+  S.ensure(s);
+  var st = s.stock;
+  if(!st.joined) return;
+  var p = S.portfolio(s);
+  if(p.any && p.val < p.cost - 0.01){
+    G.gainRes('mood', -10);
+    if(G.log) G.log('股票持仓浮亏，心态 -10。', 'bad');
+    if(G.ui && G.ui.toast) G.ui.toast('股票亏本', 'down', '心态 −10');
+  }
+};
 
 /* ---------------- 交易 ---------------- */
 S.buy = function(id, qty){
@@ -6559,6 +6608,7 @@ S.buy = function(id, qty){
     return false;
   }
   s.res.money = r2(s.res.money - cost);
+  st.joined = true;
   var oldQty = st.hold[id] || 0, oldCost = st.cost[id] || 0;
   st.hold[id] = oldQty + qty;
   st.cost[id] = r2((oldCost*oldQty + cost) / (oldQty + qty));
@@ -6576,12 +6626,21 @@ S.sell = function(id, qty){
   if(qty > hold) qty = hold;
   if(!(qty > 0)) return false;
   var price = st.prices[id];
+  var avg = st.cost[id] || 0;
   var proceeds = r2(price * qty * (1 - FEE));
+  var realizedLoss = avg > 0 && price < avg - 0.001;
+  st.joined = true;
   s.res.money = r2(s.res.money + proceeds);
   st.hold[id] = hold - qty;
   if(st.hold[id] === 0) st.cost[id] = 0;
   G.log('卖出 ' + stockById(id).name + ' ' + qty + ' 股，到手 ' + Math.round(proceeds) + ' 元。', 'money');
   G.ui.toast('卖出 ' + qty + ' 股', 'up', '+' + G.ui.fmtMoney(proceeds));
+  if(realizedLoss){
+    G.gainRes('mood', -10);
+    if(G.log) G.log('割肉卖出 ' + stockById(id).name + '，心态 -10。', 'bad');
+    if(G.ui && G.ui.toast) G.ui.toast('割肉亏损', 'down', '心态 −10');
+    if(G.ui && G.ui.refresh) G.ui.refresh();
+  }
   return true;
 };
 
@@ -6689,6 +6748,7 @@ G.apps.registry.stock = {
     return '<div class="stock-tip">' +
         '涨跌用箭头标出：<span class="up">▲ 红涨</span> / <span class="down">▼ 绿跌</span>。' +
         '每花掉 1 点行动点，行情刷新一次。交易本身不花行动点。' +
+        '参与股市后：<b>持仓浮亏每周心态 −10</b>，<b>割肉卖出再 −10</b>。' +
       '</div>' +
       (evs ? '<div class="stock-events">' + evs + '</div>' : '') +
       markets;
