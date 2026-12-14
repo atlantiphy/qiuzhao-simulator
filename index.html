@@ -8,31 +8,43 @@
 <title>秋招模拟器 · 五年，试着赢一次</title>
 <style>
 /* ============================================================
-   秋招模拟器 · 样式表
+   秋招模拟器 · 样式表（黑板粉笔 Chalkboard 主题）
    ============================================================ */
 :root{
-  --bg:#0a0f17;
-  --bg2:#0e1521;
-  --bg3:#131c2b;
-  --panel:rgba(255,255,255,.042);
-  --panel-hi:rgba(255,255,255,.07);
-  --line:rgba(255,255,255,.085);
-  --line-hi:rgba(255,255,255,.16);
-  --txt:#e9edf4;
-  --txt2:#b9c3d3;
-  --dim:#7d8a9e;
-  --accent:#ff6b3d;
-  --accent2:#ff9a5c;
-  --gold:#f5c451;
-  --green:#3fd6a0;
-  --red:#ff5f6d;
-  --blue:#5b9cff;
-  --violet:#a78bfa;
+  --board:#2b3a33;
+  --board2:#26342e;
+  --board3:#22302a;
+  --chalk:#f2efe6;
+  --chalk-shadow:1px 1px 0 rgba(242,239,230,.4);
+  --pink:#f0a6c0;
+  --yellow:#f2d06b;
+  --sky:#9ecfe4;
+  --wood:#7d5f45;
+  --chalk-up:#ee9a92;
+  --chalk-down:#9ec9a4;
+
+  --bg:#2b3a33;
+  --bg2:#26342e;
+  --bg3:#22302a;
+  --panel:rgba(242,239,230,.035);
+  --panel-hi:rgba(242,239,230,.075);
+  --line:rgba(242,239,230,.24);
+  --line-hi:rgba(242,239,230,.48);
+  --txt:#f2efe6;
+  --txt2:rgba(242,239,230,.86);
+  --dim:rgba(242,239,230,.56);
+  --accent:#f2d06b;
+  --accent2:#f0a6c0;
+  --gold:#f2d06b;
+  --green:#9ecfe4;
+  --red:#f0a6c0;
+  --blue:#9ecfe4;
+  --violet:#f0a6c0;
   --r:14px;
   --r-lg:20px;
-  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --shadow:0 16px 44px rgba(0,0,0,.45);
   --font: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
-  --serif: "Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --serif: "Chalkboard SE","Caveat","Segoe Print","Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Songti SC",cursive;
   --mono: "SF Mono","Cascadia Mono","Consolas","Menlo",monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -40,25 +52,38 @@ html,body{height:100%;}
 body{
   margin:0;
   font-family:var(--font);
+  font-size:15px;
   color:var(--txt);
-  background:
-    radial-gradient(1200px 700px at 12% -8%, rgba(255,107,61,.10), transparent 60%),
-    radial-gradient(900px 600px at 88% 0%, rgba(91,156,255,.10), transparent 55%),
-    radial-gradient(800px 800px at 50% 110%, rgba(167,139,250,.07), transparent 60%),
-    linear-gradient(180deg,#0a0f17 0%,#0c121c 45%,#0a0e15 100%);
+  background-color:var(--board);
+  background-image:
+    radial-gradient(60% 45% at 16% 12%, rgba(255,255,255,.065), transparent 70%),
+    radial-gradient(52% 42% at 84% 78%, rgba(255,255,255,.05), transparent 70%),
+    radial-gradient(44% 36% at 52% 46%, rgba(255,255,255,.04), transparent 72%),
+    linear-gradient(114deg, transparent 38%, rgba(255,255,255,.05) 46%, rgba(255,255,255,.022) 53%, transparent 61%);
   background-attachment:fixed;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
+  box-shadow:inset 0 0 80px rgba(0,0,0,.35);
 }
+/* 木边框 */
+body::before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:2000;
+  border:6px solid var(--wood);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.35), inset 0 0 80px rgba(0,0,0,.35);
+  background:linear-gradient(90deg,rgba(125,95,69,.0),rgba(255,255,255,.04) 30%,rgba(0,0,0,.06) 55%,rgba(255,255,255,.03) 80%,rgba(125,95,69,0));
+}
+/* feTurbulence 粉笔噪点叠加层 */
 body::after{
   content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E");
   mix-blend-mode:overlay;
+  opacity:.9;
 }
+body{text-shadow:1px 1px 0 rgba(242,239,230,.4);}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit;font-size:inherit;}
 ::-webkit-scrollbar{width:10px;height:10px;}
-::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:99px;border:3px solid transparent;background-clip:padding-box;}
-::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,.2);background-clip:padding-box;}
+::-webkit-scrollbar-thumb{background:rgba(242,239,230,.18);border-radius:99px;border:3px solid transparent;background-clip:padding-box;}
+::-webkit-scrollbar-thumb:hover{background:rgba(242,239,230,.3);background-clip:padding-box;}
 ::-webkit-scrollbar-track{background:transparent;}
 
 /* ============ 屏幕切换 ============ */
@@ -965,10 +990,580 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   transition:.15s;
 }
 .modal-x:hover{background:rgba(255,255,255,.1);color:#fff;border-color:var(--line-hi);}
+
+/* ============================================================
+   黑板粉笔主题 · 覆盖层（Chalkboard / Chalk）
+   底：#2b3a33 哑光石板 + 噪点 + 放射涂抹 + 板擦粉尘 + 木框
+   笔：#f2efe6 粉笔白，重影 text-shadow
+   彩色粉笔：粉 #f0a6c0 / 黄 #f2d06b / 天蓝 #9ecfe4
+   ============================================================ */
+
+/* ---------- 标题与手写字体 ---------- */
+.title-main{
+  font-family:var(--serif) !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-text-fill-color:#f2efe6 !important;
+  color:#f2efe6 !important;
+  filter:none !important;
+  text-shadow:2px 2px 0 rgba(242,239,230,.38), 0 0 30px rgba(242,239,230,.10) !important;
+  transform:rotate(-0.6deg);
+  letter-spacing:.08em;
+}
+.title-bg::before{animation:none !important;background:radial-gradient(600px 400px at 50% 40%, rgba(255,255,255,.05), transparent 70%) !important;}
+.title-kicker{color:var(--chalk-dim,#b8b3a6);letter-spacing:.3em;}
+.title-sub{color:var(--txt2);font-size:15px;}
+.title-quote{color:var(--pink);font-family:var(--serif);}
+.title-quote span::before,.title-quote span::after{background:linear-gradient(90deg,transparent,var(--pink));}
+.title-meta{color:var(--dim);}
+.title-version{color:var(--dim);}
+.story-title,.modal-title,.ending-title,.cc-name,.mc-name,.create-head h2,.brand-name,.side-card h4,.ending-card .v{
+  font-family:var(--serif) !important;
+  color:#f2efe6;
+  text-shadow:var(--chalk-shadow);
+}
+.story-title{transform:rotate(-0.4deg);}
+.modal-title{transform:rotate(0.4deg);}
+.ending-title{transform:rotate(-0.5deg);}
+.chapter-card .cc-name{transform:rotate(0.5deg);background:none !important;-webkit-text-fill-color:#f2efe6 !important;color:#f2efe6 !important;}
+.chapter-card{background-color:var(--board);background-image:radial-gradient(600px 400px at 50% 45%,rgba(255,255,255,.06),transparent 70%),linear-gradient(114deg,transparent 40%,rgba(255,255,255,.05) 48%,transparent 58%);}
+.chapter-card .cc-sub{color:var(--txt2);}
+.chapter-card .cc-line{background:var(--yellow);}
+.chapter-card .cc-num{color:var(--yellow);}
+
+/* ---------- 按钮：粉笔描边的不规则圆角矩形 ---------- */
+.btn{
+  border:2.5px solid rgba(242,239,230,.86) !important;
+  border-radius:12px 15px 11px 16px !important;
+  background:transparent !important;
+  color:var(--chalk) !important;
+  box-shadow:none !important;
+  text-shadow:var(--chalk-shadow);
+  overflow:visible !important;
+  position:relative;
+  font-weight:600;
+  letter-spacing:.06em;
+}
+.btn::before{
+  content:"";position:absolute;inset:-2px;pointer-events:none;
+  border:2px solid rgba(242,239,230,.38);
+  border-radius:12px 15px 11px 16px;
+  filter:url(#chalk-rough-sm);
+  opacity:.8;
+}
+.btn:hover{
+  background:rgba(242,239,230,.08) !important;
+  border-color:#f2efe6 !important;
+  color:#fff !important;
+  transform:translateY(-1px) rotate(-0.4deg);
+}
+.btn-sm{border-width:2px !important;border-radius:10px 13px 9px 14px !important;padding:7px 14px;}
+.btn-text{
+  border:none !important;background:transparent !important;color:var(--dim) !important;
+  text-shadow:none;box-shadow:none !important;
+}
+.btn-text::before{display:none;}
+.btn-danger{border-color:var(--pink) !important;color:var(--pink) !important;background:transparent !important;}
+
+/* 主操作：粉笔填满，露出板底色 */
+.btn-primary{
+  background-color:var(--chalk) !important;
+  background-image:
+    radial-gradient(circle at 18% 28%, rgba(43,58,51,.30) 0 15%, transparent 16%),
+    radial-gradient(circle at 74% 70%, rgba(43,58,51,.24) 0 11%, transparent 12%),
+    radial-gradient(circle at 46% 36%, rgba(43,58,51,.16) 0 8%, transparent 9%),
+    repeating-linear-gradient(97deg, rgba(43,58,51,.12) 0 2px, transparent 2px 8px) !important;
+  color:#2b3a33 !important;
+  border-color:#f2efe6 !important;
+  text-shadow:none !important;
+  box-shadow:2px 3px 0 rgba(0,0,0,.28) !important;
+  transform:rotate(-0.5deg);
+}
+.btn-primary:hover{
+  background-color:var(--chalk) !important;
+  filter:none !important;
+  transform:rotate(-0.5deg) translateY(-1px) !important;
+  color:#1f2b25 !important;
+}
+.btn-primary::before{border-color:rgba(43,58,51,.35);}
+.btn:disabled{opacity:.35 !important;filter:none !important;}
+
+.icon-btn{
+  border:2px solid rgba(242,239,230,.55) !important;
+  border-radius:10px 12px 9px 13px !important;
+  background:transparent !important;
+  color:var(--chalk) !important;
+  width:32px;height:32px;font-size:13px;
+}
+.icon-btn:hover{background:rgba(242,239,230,.1) !important;color:#fff !important;border-color:#f2efe6 !important;}
+.icon-btn.active{background:rgba(242,208,107,.18) !important;border-color:var(--yellow) !important;color:var(--yellow) !important;}
+
+/* ---------- 顶部栏 ---------- */
+.topbar{
+  background:rgba(43,58,51,.86) !important;
+  border-bottom:2px dashed rgba(242,239,230,.28) !important;
+  backdrop-filter:none !important;-webkit-backdrop-filter:none !important;
+}
+.brand-mark{
+  width:28px;height:28px;border-radius:8px 10px 7px 11px !important;
+  background:transparent !important;color:var(--yellow) !important;
+  border:2px solid var(--chalk);box-shadow:none !important;
+  font-family:var(--serif) !important;font-size:16px !important;
+  transform:rotate(-3deg);
+}
+.brand-name{color:var(--chalk) !important;letter-spacing:.1em;}
+.chapter-now{color:var(--txt2);}
+.ap-pill{
+  color:var(--yellow) !important;background:transparent !important;
+  border:2px solid rgba(242,208,107,.65) !important;
+  border-radius:10px 12px 9px 13px !important;
+  text-shadow:1px 1px 0 rgba(242,208,107,.35);
+}
+.ap-pill.low{color:var(--pink) !important;border-color:var(--pink) !important;background:transparent !important;}
+.meterbar{
+  background:rgba(43,58,51,.55) !important;
+  border-bottom:2px dashed rgba(242,239,230,.22) !important;
+}
+.meter-label,.meter-num{color:var(--dim);}
+.meter-track{background:transparent !important;border:1.5px dashed rgba(242,239,230,.3);border-radius:8px !important;height:9px;}
+.meter-fill{border-radius:7px !important;}
+.meter[data-kind=energy] .meter-fill{background:var(--sky) !important;}
+.meter[data-kind=mood] .meter-fill{background:var(--pink) !important;}
+.meter.low .meter-fill{background:var(--pink) !important;opacity:.85;}
+.chip{
+  background:transparent !important;color:var(--txt2);
+  border:1.5px solid rgba(242,239,230,.35) !important;
+  border-radius:8px 10px 7px 11px !important;
+  font-size:12px !important;
+}
+.chip-school{color:var(--txt2) !important;}
+.chip.gold,.chip-goal{color:var(--yellow) !important;border-color:var(--yellow) !important;background:rgba(242,208,107,.08) !important;}
+
+/* ---------- 叙述面板 ---------- */
+.story{
+  background:rgba(242,239,230,.02) !important;
+  border:2px solid rgba(242,239,230,.3) !important;
+  border-radius:14px 18px 13px 19px !important;
+  box-shadow:inset 0 0 40px rgba(0,0,0,.18);
+}
+.story::before{
+  width:3px !important;
+  background:linear-gradient(180deg,var(--yellow),rgba(242,208,107,0)) !important;
+  border-radius:3px;
+}
+.story-eyebrow{color:var(--yellow) !important;letter-spacing:.18em;font-size:11.5px;}
+.story-text{font-size:15.5px !important;line-height:1.95;color:var(--txt2) !important;}
+.story-text em{color:var(--pink) !important;font-style:normal;}
+.story-text b{color:#fff !important;}
+.section-label{color:var(--txt2);font-size:11.5px;letter-spacing:.16em;}
+.section-label::after{background:linear-gradient(90deg,rgba(242,239,230,.35),transparent) !important;height:1.5px !important;}
+.goal-group-note{color:var(--dim);}
+
+/* ---------- 行动卡：粉笔涂出的粗糙长方形 ---------- */
+.action-grid{gap:12px;}
+.action-card{
+  background:rgba(242,239,230,.022) !important;
+  border:none !important;
+  border-radius:12px 15px 11px 16px !important;
+  box-shadow:none !important;
+  padding:15px 15px 13px !important;
+  transition:transform .16s ease, background .16s ease;
+  position:relative;
+  isolation:isolate;
+}
+.action-card::before{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:2;
+  border:2.5px solid rgba(242,239,230,.74);
+  border-radius:12px 15px 11px 16px;
+  filter:url(#chalk-rough);
+  opacity:.92;
+}
+.action-card::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;
+  border-radius:12px 15px 11px 16px;
+  background:
+    radial-gradient(circle at 22% 18%, rgba(255,255,255,.05) 0 18%, transparent 42%),
+    radial-gradient(circle at 78% 82%, rgba(255,255,255,.035) 0 14%, transparent 36%);
+}
+.action-card:hover:not(.disabled){
+  transform:translateY(-2px) rotate(-0.5deg) !important;
+  background:rgba(242,239,230,.055) !important;
+  box-shadow:2px 3px 0 rgba(0,0,0,.25) !important;
+}
+.action-card:hover:not(.disabled)::before{border-color:var(--yellow);filter:url(#chalk-rough);}
+.action-card:active:not(.disabled){transform:translateY(0) scale(.995) !important;}
+.action-card.disabled{opacity:.34 !important;}
+.action-card.story-card{background:rgba(158,207,228,.05) !important;}
+.action-card.story-card::before{border-color:rgba(158,207,228,.6);}
+.action-card.gold-card{background:rgba(242,208,107,.05) !important;}
+.action-card.gold-card::before{border-color:rgba(242,208,107,.62);}
+.action-card.rec-card{background:rgba(242,208,107,.06) !important;}
+.action-card.rec-card::before{border-color:rgba(242,208,107,.78);}
+.ac-name{font-size:15px !important;letter-spacing:.02em;color:var(--chalk);}
+.ac-icon{font-size:17px !important;}
+.ac-desc{font-size:12.5px !important;color:var(--dim) !important;line-height:1.65;}
+.ac-ap{
+  background:transparent !important;color:var(--yellow) !important;
+  border:1.5px solid rgba(242,208,107,.6) !important;
+  border-radius:6px 8px 5px 9px !important;
+  font-size:10.5px !important;padding:2px 7px !important;
+  text-shadow:1px 1px 0 rgba(242,208,107,.3);
+}
+.ac-ap.zero{color:var(--dim) !important;border-color:rgba(242,239,230,.28) !important;}
+.ac-tags{gap:5px;}
+.card-tag{
+  background:transparent !important;color:var(--dim) !important;
+  border:1px dashed rgba(242,239,230,.34) !important;
+  border-radius:5px 7px 4px 8px !important;
+  font-size:10px !important;
+}
+.card-tag.rec{color:var(--yellow) !important;border-color:var(--yellow) !important;background:rgba(242,208,107,.1) !important;}
+.card-badge-rec{
+  background:var(--yellow) !important;color:#2b3a33 !important;
+  text-shadow:none !important;
+  border-radius:8px 10px 7px 11px !important;
+  transform:rotate(-2deg);
+  box-shadow:1px 2px 0 rgba(0,0,0,.25) !important;
+  font-weight:700;
+}
+.fx-pill{
+  background:transparent !important;color:var(--txt2) !important;
+  border:1px dashed rgba(242,239,230,.28) !important;
+  border-radius:5px 7px 4px 8px !important;
+  font-size:10px !important;
+}
+.fx-pill.up{color:var(--sky) !important;border-color:rgba(158,207,228,.5) !important;background:transparent !important;}
+.fx-pill.down{color:var(--pink) !important;border-color:rgba(240,166,192,.5) !important;background:transparent !important;}
+
+/* ---------- 侧栏 ---------- */
+.side-card{
+  background:rgba(242,239,230,.018) !important;
+  border:2px solid rgba(242,239,230,.26) !important;
+  border-radius:13px 16px 12px 17px !important;
+}
+.side-card h4{color:var(--txt2) !important;font-size:12px !important;letter-spacing:.12em;}
+.side-card h4 .cnt{color:var(--yellow) !important;}
+.ms-track{background:transparent !important;border:1.5px dashed rgba(242,239,230,.28);height:8px !important;border-radius:7px !important;}
+.ms-fill{background:var(--yellow) !important;border-radius:6px !important;}
+.ms-name,.ms-val{color:var(--dim);font-family:var(--mono);}
+.tag{
+  background:transparent !important;color:var(--txt2) !important;
+  border:1.5px dashed rgba(242,239,230,.34) !important;
+  border-radius:6px 8px 5px 9px !important;
+  font-size:11px !important;
+}
+.tag.hard{color:var(--yellow) !important;border-color:var(--yellow) !important;background:rgba(242,208,107,.08) !important;}
+.tag.soft{color:var(--sky) !important;border-color:var(--sky) !important;background:rgba(158,207,228,.08) !important;}
+.tag.negative{color:var(--pink) !important;border-color:var(--pink) !important;background:rgba(240,166,192,.08) !important;}
+.know{background:rgba(158,207,228,.08) !important;color:var(--sky) !important;border:1px dashed rgba(158,207,228,.4) !important;border-radius:5px 7px 4px 8px !important;}
+.know.weak{background:rgba(240,166,192,.1) !important;color:var(--pink) !important;border-color:rgba(240,166,192,.45) !important;}
+.route-row{color:var(--dim);font-size:12px;}
+.route-row b{color:var(--txt2);}
+.empty-note,.empty{color:var(--dim);}
+.app-icon{
+  background:transparent !important;
+  border:2px solid rgba(242,239,230,.4) !important;
+  border-radius:12px 15px 11px 16px !important;
+}
+.app-icon:hover{background:rgba(242,239,230,.07) !important;border-color:var(--yellow) !important;transform:translateY(-2px) rotate(-0.5deg) !important;}
+.app-icon .an{color:var(--txt2);}
+
+/* ---------- 弹窗 ---------- */
+.modal-backdrop{background:rgba(15,22,18,.72) !important;backdrop-filter:blur(4px) !important;-webkit-backdrop-filter:blur(4px) !important;}
+.modal-panel{
+  background-color:var(--board2) !important;
+  background-image:
+    radial-gradient(420px 240px at 18% 0%, rgba(255,255,255,.06), transparent 70%),
+    radial-gradient(360px 220px at 85% 100%, rgba(255,255,255,.04), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E") !important;
+  border:2.5px solid rgba(242,239,230,.55) !important;
+  border-radius:16px 20px 14px 22px !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.5), inset 0 0 70px rgba(0,0,0,.28) !important;
+}
+.modal-eyebrow{color:var(--yellow) !important;letter-spacing:.18em;}
+.modal-body{font-size:15px !important;line-height:1.95;color:var(--txt2) !important;}
+.opt-btn{
+  background:transparent !important;
+  border:2px solid rgba(242,239,230,.38) !important;
+  border-radius:12px 15px 11px 16px !important;
+  padding:13px 16px !important;
+}
+.opt-btn:hover:not(.disabled){background:rgba(242,239,230,.07) !important;border-color:var(--yellow) !important;transform:translateX(2px) rotate(-0.3deg) !important;}
+.opt-label{font-size:15px !important;color:var(--chalk);}
+.opt-hint{font-size:12px !important;color:var(--dim) !important;}
+.modal-x{
+  background:transparent !important;border:2px solid rgba(242,239,230,.45) !important;
+  border-radius:9px 11px 8px 12px !important;color:var(--txt2) !important;
+}
+.modal-x:hover{background:rgba(242,239,230,.1) !important;color:#fff !important;border-color:#f2efe6 !important;}
+.result-box{background:rgba(242,239,230,.04) !important;border:1.5px dashed rgba(242,239,230,.3) !important;color:var(--txt2) !important;border-radius:12px 15px 11px 16px !important;}
+.result-box.good{border-color:var(--sky) !important;background:rgba(158,207,228,.07) !important;color:var(--sky) !important;}
+.result-box.bad{border-color:var(--pink) !important;background:rgba(240,166,192,.07) !important;color:var(--pink) !important;}
+.result-box.gold{border-color:var(--yellow) !important;background:rgba(242,208,107,.08) !important;color:var(--yellow) !important;}
+
+/* ---------- Toast ---------- */
+.toast{
+  background:rgba(43,58,51,.97) !important;
+  border:2px solid rgba(242,239,230,.45) !important;
+  border-radius:10px 13px 9px 14px !important;
+  box-shadow:2px 3px 0 rgba(0,0,0,.3) !important;
+  color:var(--chalk) !important;font-size:13px !important;
+}
+.toast.up{color:var(--sky) !important;}
+.toast.down{color:var(--pink) !important;}
+
+/* ---------- 开局选择 ---------- */
+.major-card{
+  background:rgba(242,239,230,.02) !important;
+  border:2px solid rgba(242,239,230,.4) !important;
+  border-radius:14px 18px 13px 19px !important;
+  box-shadow:none !important;
+}
+.major-card:hover{background:rgba(242,239,230,.06) !important;border-color:var(--yellow) !important;transform:translateY(-3px) rotate(-0.4deg) !important;}
+.major-card.sel{border-color:var(--yellow) !important;box-shadow:2px 3px 0 rgba(0,0,0,.3) !important;}
+.major-card.sel::after{display:none;}
+.mc-examples,.mc-roles{color:var(--dim);}
+.mc-mod{background:transparent !important;border:1px dashed rgba(242,239,230,.3) !important;color:var(--txt2) !important;border-radius:5px 7px 4px 8px !important;}
+.mc-mod.up{color:var(--sky) !important;border-color:rgba(158,207,228,.5) !important;}
+.mc-mod.down{color:var(--pink) !important;border-color:rgba(240,166,192,.5) !important;}
+.detail-box{
+  background:rgba(242,239,230,.02) !important;
+  border:2px solid rgba(242,239,230,.35) !important;
+  border-radius:14px 18px 13px 19px !important;
+}
+.detail-col h3{color:var(--yellow) !important;letter-spacing:.14em;}
+.stat-cell{background:transparent !important;border:1.5px dashed rgba(242,239,230,.32) !important;border-radius:9px 12px 8px 13px !important;}
+.stat-cell .sv{color:var(--chalk) !important;}
+.stat-cell .sn,.family-note{color:var(--dim) !important;}
+.pick-chip{
+  background:transparent !important;border:2px solid rgba(242,239,230,.35) !important;
+  border-radius:9px 12px 8px 13px !important;color:var(--txt2) !important;font-size:13.5px !important;
+}
+.pick-chip:hover{border-color:var(--yellow) !important;color:#fff !important;}
+.pick-chip.sel{background:rgba(242,208,107,.14) !important;border-color:var(--yellow) !important;color:var(--yellow) !important;}
+
+/* ---------- 规则抽屉 ---------- */
+.rules-drawer{
+  background-color:var(--board2) !important;
+  background-image:radial-gradient(400px 300px at 30% 0%, rgba(255,255,255,.05), transparent 70%) !important;
+  border-left:2.5px solid rgba(242,239,230,.45) !important;
+  box-shadow:-24px 0 60px rgba(0,0,0,.45) !important;
+}
+.rules-head{background:rgba(38,52,46,.97) !important;border-bottom:2px dashed rgba(242,239,230,.28) !important;}
+.rules-head .sub{color:var(--dim);}
+.rules-h{color:var(--yellow) !important;letter-spacing:.16em;}
+.rules-p{color:var(--txt2) !important;font-size:13px !important;}
+.rules-table th{color:var(--dim) !important;border-bottom:1.5px dashed rgba(242,239,230,.3) !important;}
+.rules-table td{border-bottom:1px dashed rgba(242,239,230,.16) !important;color:var(--txt2) !important;}
+.rules-kv{border-bottom:1px dashed rgba(242,239,230,.16) !important;}
+.rules-kv .v{color:var(--txt2) !important;}
+.rules-note{background:rgba(240,166,192,.08) !important;border:1.5px dashed rgba(240,166,192,.4) !important;color:var(--pink) !important;border-radius:12px 15px 11px 16px !important;}
+
+/* ---------- 开局说明 / 学年目标 ---------- */
+.ob-lead{color:var(--txt2);font-size:15px;}
+.ob-lead b{color:var(--chalk);}
+.ob-item{color:var(--txt2);font-size:13.5px;}
+.ob-item .n{background:transparent !important;border:1.5px solid var(--yellow);color:var(--yellow) !important;}
+.ob-dot{background:rgba(242,239,230,.18);}
+.ob-dot.on{background:var(--yellow);}
+.ob-step{color:var(--dim);}
+.goal-pick .opt-btn{background:transparent !important;}
+.goal-pick .opt-btn:hover:not(.disabled){border-color:var(--yellow) !important;}
+
+/* ---------- 图表 / 结算 ---------- */
+.ending-rank{
+  background:linear-gradient(180deg,#f2efe6,var(--yellow) 70%,#c9a84a) !important;
+  -webkit-background-clip:text !important;background-clip:text !important;color:transparent !important;
+  filter:none !important;
+  text-shadow:none !important;
+  transform:rotate(-1deg);
+}
+.ending-sub,.ending-card .k{color:var(--dim);}
+.ending-card{
+  background:rgba(242,239,230,.025) !important;
+  border:1.5px solid rgba(242,239,230,.3) !important;
+  border-radius:12px 15px 11px 16px !important;
+}
+.ending-quote{border-left:2px solid var(--pink);color:var(--txt2);font-family:var(--serif);}
+.chart-box{
+  background:rgba(242,239,230,.02) !important;
+  border:1.5px solid rgba(242,239,230,.25) !important;
+  border-radius:14px 17px 12px 18px !important;
+}
+.kv{
+  background:rgba(242,239,230,.025) !important;
+  border:1.5px dashed rgba(242,239,230,.28) !important;
+  border-radius:10px 13px 9px 14px !important;
+}
+.kv .k{color:var(--dim);}
+.kv .v{color:var(--chalk);font-size:17px !important;}
+.kv .v small{color:var(--dim);}
+.sl-track{background:transparent !important;border:1.5px dashed rgba(242,239,230,.28);border-radius:7px !important;height:8px;}
+.sl-fill{border-radius:6px !important;background:var(--yellow) !important;}
+.sl-name{color:var(--dim);}
+.sl-val{color:var(--txt2);font-size:13px !important;}
+.chart-legend{color:var(--dim);}
+.tl-node{background:var(--board) !important;border-color:rgba(242,239,230,.4) !important;}
+.tl-item.done .tl-node{background:var(--yellow) !important;border-color:var(--yellow) !important;box-shadow:0 0 0 4px rgba(242,208,107,.15) !important;}
+.tl-item.current .tl-node{background:var(--chalk) !important;border-color:var(--chalk) !important;}
+.tl-axis::before{background:rgba(242,239,230,.2) !important;}
+.tl-ch,.tl-desc,.tl-name{color:var(--dim) !important;}
+
+/* ---------- 小游戏 ---------- */
+.mini-root{
+  background-color:var(--board) !important;
+  background-image:
+    radial-gradient(60% 45% at 20% 15%, rgba(255,255,255,.06), transparent 70%),
+    radial-gradient(50% 40% at 82% 80%, rgba(255,255,255,.045), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.78' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.10'/%3E%3C/svg%3E") !important;
+  background-blend-mode:normal;
+}
+.mini-head{background:rgba(43,58,51,.9) !important;border-bottom:2px dashed rgba(242,239,230,.28) !important;}
+.mini-title{font-family:var(--serif) !important;color:var(--chalk) !important;font-size:18px !important;}
+.mini-sub{color:var(--dim) !important;}
+.parkour-arena{
+  background-color:var(--board) !important;
+  background-image:
+    radial-gradient(600px 400px at 50% 40%, rgba(255,255,255,.05), transparent 70%),
+    repeating-linear-gradient(0deg, rgba(242,239,230,.05) 0 1px, transparent 1px 46px),
+    repeating-linear-gradient(90deg, rgba(242,239,230,.05) 0 1px, transparent 1px 46px) !important;
+}
+.parkour-arena.gold{background-color:var(--board) !important;background-image:radial-gradient(700px 500px at 50% 40%, rgba(242,208,107,.16), transparent 70%), repeating-linear-gradient(0deg, rgba(242,208,107,.06) 0 1px, transparent 1px 46px), repeating-linear-gradient(90deg, rgba(242,208,107,.06) 0 1px, transparent 1px 46px) !important;}
+.hr-avatar{
+  background:radial-gradient(circle at 35% 30%, #43564c, #26342e) !important;
+  border:2.5px solid rgba(242,239,230,.5) !important;
+  box-shadow:0 0 0 8px rgba(242,239,230,.04), 0 16px 36px rgba(0,0,0,.45) !important;
+}
+.pk-stat .k,.pk-tip{color:var(--dim) !important;}
+.pk-hint-lock{background:rgba(43,58,51,.92) !important;}
+.pk-hint-lock p{color:var(--txt2) !important;}
+.dice-q,.pz-card,.su-log,.chart-box{
+  background:rgba(242,239,230,.03) !important;
+  border:2px solid rgba(242,239,230,.35) !important;
+  border-radius:14px 17px 12px 18px !important;
+}
+.dice-q .qtext,.pz-q{color:var(--chalk) !important;font-size:15px !important;}
+.dice-q .dc{color:var(--dim) !important;}
+.dice-q .dc b{color:var(--yellow) !important;}
+.dice-cube{
+  background:rgba(242,239,230,.04) !important;
+  border:2.5px solid rgba(242,239,230,.6) !important;
+  border-radius:16px 20px 14px 22px !important;
+  color:var(--chalk) !important;
+  box-shadow:2px 3px 0 rgba(0,0,0,.3) !important;
+}
+.dice-cube.crit{border-color:var(--yellow) !important;color:var(--yellow) !important;box-shadow:0 0 36px rgba(242,208,107,.3) !important;}
+.dice-cube.fumble{border-color:var(--pink) !important;color:var(--pink) !important;box-shadow:0 0 30px rgba(240,166,192,.25) !important;}
+.dice-sum{color:var(--dim) !important;}
+.dice-sum b{color:var(--chalk) !important;}
+.pz-timer{background:transparent !important;border:1.5px dashed rgba(242,239,230,.35) !important;color:var(--txt2) !important;border-radius:8px 10px 7px 11px !important;}
+.pz-timer.danger{color:var(--pink) !important;border-color:var(--pink) !important;}
+.pz-type{color:var(--yellow) !important;border-color:rgba(242,208,107,.55) !important;background:transparent !important;}
+.pz-figure{background:rgba(0,0,0,.14) !important;border:1.5px dashed rgba(242,239,230,.28) !important;color:var(--chalk) !important;}
+.pz-opt{background:transparent !important;border:2px solid rgba(242,239,230,.32) !important;border-radius:11px 14px 10px 15px !important;color:var(--txt2) !important;}
+.pz-opt:hover:not(.disabled){background:rgba(242,239,230,.06) !important;border-color:var(--yellow) !important;}
+.pz-opt .k{color:var(--dim) !important;}
+.pz-opt.right{border-color:var(--sky) !important;background:rgba(158,207,228,.12) !important;color:var(--sky) !important;}
+.pz-opt.wrong{border-color:var(--pink) !important;background:rgba(240,166,192,.12) !important;color:var(--pink) !important;}
+.pz-exp{background:rgba(158,207,228,.07) !important;border:1.5px dashed rgba(158,207,228,.4) !important;color:var(--sky) !important;border-radius:11px 14px 10px 15px !important;}
+.su-act{background:transparent !important;border:2px solid rgba(242,239,230,.35) !important;border-radius:11px 14px 10px 15px !important;}
+.su-act:hover:not(.disabled){background:rgba(242,239,230,.06) !important;border-color:var(--yellow) !important;}
+.su-act .d,.su-month,.su-log div{color:var(--dim) !important;}
+.su-res .kv{background:transparent !important;}
+.mini-result .nums .v{color:var(--chalk) !important;font-size:26px !important;}
+.mini-result p{color:var(--dim) !important;}
+
+/* ---------- 侧栏应用 ---------- */
+.app-overlay{background:rgba(15,22,18,.84) !important;}
+.app-panel{
+  background-color:var(--board2) !important;
+  background-image:
+    radial-gradient(420px 240px at 18% 0%, rgba(255,255,255,.06), transparent 70%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.08'/%3E%3C/svg%3E") !important;
+  border:2.5px solid rgba(242,239,230,.5) !important;
+  border-radius:18px 22px 16px 24px !important;
+  box-shadow:0 24px 60px rgba(0,0,0,.5) !important;
+}
+.app-head{background:rgba(38,52,46,.85) !important;border-bottom:2px dashed rgba(242,239,230,.28) !important;}
+.app-title{font-family:var(--serif) !important;color:var(--chalk) !important;}
+.app-sub{color:var(--dim) !important;}
+.stock-tip{background:rgba(242,239,230,.03) !important;border:1.5px dashed rgba(242,239,230,.28) !important;color:var(--dim) !important;}
+.stock-tip .up{color:var(--chalk-up) !important;}
+.stock-tip .down{color:var(--chalk-down) !important;}
+.stock-row{border-bottom:1px dashed rgba(242,239,230,.16) !important;}
+.stock-row:hover{background:rgba(242,239,230,.04) !important;}
+.stock-group-h{color:var(--dim) !important;border-bottom:1.5px dashed rgba(242,239,230,.25) !important;}
+.st-name b{color:var(--chalk) !important;}
+.st-code{color:var(--dim) !important;}
+.st-price{color:var(--chalk) !important;font-size:14px !important;}
+.st-chg.up{color:var(--chalk-up) !important;}
+.st-chg.down{color:var(--chalk-down) !important;}
+.st-hold{color:var(--dim) !important;}
+.st-trade{background:transparent !important;border:1.5px solid var(--yellow) !important;color:var(--yellow) !important;border-radius:8px 10px 7px 11px !important;}
+.st-trade:hover{background:rgba(242,208,107,.14) !important;}
+.st-event{color:var(--dim) !important;}
+.st-event.up{color:var(--chalk-up) !important;}
+.st-event.down{color:var(--chalk-down) !important;}
+.th-price{color:var(--chalk) !important;}
+.th-chg.up{color:var(--chalk-up) !important;}
+.th-chg.down{color:var(--chalk-down) !important;}
+.ta-title{color:var(--dim) !important;}
+.trade-note{color:var(--dim) !important;}
+.love-orient .lo-title{font-family:var(--serif) !important;color:var(--chalk) !important;transform:rotate(-0.5deg);}
+.lo-sub{color:var(--dim) !important;}
+.lo-btn{background:rgba(242,239,230,.03) !important;border:2px solid rgba(242,239,230,.4) !important;border-radius:16px 20px 14px 22px !important;}
+.lo-btn:hover{background:rgba(242,239,230,.07) !important;border-color:var(--pink) !important;}
+.love-head{color:var(--txt2) !important;}
+.love-card{background:rgba(242,239,230,.025) !important;border:2px solid rgba(242,239,230,.35) !important;border-radius:14px 18px 13px 19px !important;}
+.love-tag{color:var(--pink) !important;}
+.love-line,.love-note,.love-match{color:var(--dim) !important;}
+.love-match b.good{color:var(--sky) !important;}
+.love-match b.mid{color:var(--yellow) !important;}
+.love-match b.low{color:var(--pink) !important;}
+.love-partner{background:rgba(240,166,192,.06) !important;border:2px solid rgba(240,166,192,.45) !important;border-radius:16px 20px 14px 22px !important;}
+.lp-who{font-family:var(--serif) !important;color:var(--chalk) !important;}
+.love-perk{background:rgba(0,0,0,.14) !important;border:1.5px dashed rgba(242,239,230,.28) !important;color:var(--txt2) !important;}
+.lp-title,.lp-sub{color:var(--dim) !important;}
+.lp-title{color:var(--pink) !important;}
+
+/* ---------- 细节 ---------- */
+a{color:var(--sky);}
+strong,b{color:var(--chalk);}
+::selection{background:rgba(242,208,107,.35);color:#1f2b25;}
+hr{border-color:rgba(242,239,230,.2);}
+
+/* ---------- 手机端顶栏压缩（黑板主题） ---------- */
+@media(max-width:600px){
+  .brand{display:none;}
+  .topbar{gap:6px;padding:8px 10px;}
+  .chapter-now{font-size:11.5px;margin-left:0;}
+  .icon-btn{width:29px;height:29px;font-size:12px;}
+  .topbar-btns{gap:4px;}
+  .ap-pill{padding:4px 8px;font-size:11px;}
+  .meterbar{gap:8px;}
+  .chip-goal{font-size:10.5px !important;}
+  .app-panel{box-shadow:none !important;}
+}
+
 </style>
 </head>
 <body>
 <div id="app">
+
+  <!-- 粉笔描边滤镜（作用于卡片/按钮的描边伪元素，不扭曲文字） -->
+  <svg class="chalk-defs" width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;overflow:hidden">
+    <defs>
+      <filter id="chalk-rough" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="chalk-rough-sm" x="-8%" y="-8%" width="116%" height="116%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="3" result="noise"/>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
 
   <!-- ========== 标题页 ========== -->
   <section id="screen-title" class="screen active">
@@ -1614,13 +2209,13 @@ G.OFFER_RANK = function(salaryTotal){
 window.G = window.G || {};
 
 G.STOCK_SECTORS = {
-  tech:     { name:'科技',   color:'#5b9cff' },
-  ev:       { name:'新能源', color:'#3fd6a0' },
-  consumer: { name:'消费',   color:'#ff9a5c' },
-  finance:  { name:'金融',   color:'#f5c451' },
-  estate:   { name:'地产',   color:'#a78bfa' },
-  energy:   { name:'能源',   color:'#9aa7ba' },
-  pharma:   { name:'医药',   color:'#ff8fb2' }
+  tech:     { name:'科技',   color:'#9ecfe4' },
+  ev:       { name:'新能源', color:'#f2d06b' },
+  consumer: { name:'消费',   color:'#f0a6c0' },
+  finance:  { name:'金融',   color:'#f2d06b' },
+  estate:   { name:'地产',   color:'#f0a6c0' },
+  energy:   { name:'能源',   color:'#f2efe6' },
+  pharma:   { name:'医药',   color:'#f0a6c0' }
 };
 
 /* 20 个标的：长期趋势参考真实历史（科技长牛、白酒长牛、地产见顶、石油阴跌、乐视退市） */
@@ -3094,7 +3689,7 @@ G.DEFAULT_ENDING = {
 };
 
 /* 结局徽记配色 */
-G.TONE_COLOR = { gold:'#f5c451', warm:'#ff9a5c', normal:'#9fb0c9', bad:'#ff5f6d' };
+G.TONE_COLOR = { gold:'#f2d06b', warm:'#f2d06b', normal:'#f2efe6', bad:'#f0a6c0' };
 
 </script>
 
@@ -3937,7 +4532,7 @@ U.radarSVG = function(values, labels, size){
     var x2 = cx + Math.cos(ang)*R, y2 = cy + Math.sin(ang)*R;
     axes += '<line x1="'+cx+'" y1="'+cy+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="rgba(255,255,255,.06)"/>';
     var lx = cx + Math.cos(ang)*(R+22), ly = cy + Math.sin(ang)*(R+22);
-    lbls += '<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" fill="#8d99ad" font-size="10.5" text-anchor="middle" font-family="sans-serif">'+labels[i]+'</text>';
+    lbls += '<text x="'+lx.toFixed(1)+'" y="'+(ly+4).toFixed(1)+'" fill="#c9c4b8" font-size="10.5" text-anchor="middle" font-family="sans-serif">'+labels[i]+'</text>';
   }
   var poly = values.map(function(v,i){
     var ang = -Math.PI/2 + i*2*Math.PI/n;
@@ -3946,15 +4541,15 @@ U.radarSVG = function(values, labels, size){
   });
   var polyStr = poly.map(function(p){ return p.join(','); }).join(' ');
   var dots = poly.map(function(p){
-    return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#ff6b3d" stroke="#0a0f17" stroke-width="1.5"/>';
+    return '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3" fill="#f2d06b" stroke="#2b3a33" stroke-width="1.5"/>';
   }).join('');
 
   return '<svg viewBox="0 0 '+size+' '+(size+10)+'" xmlns="http://www.w3.org/2000/svg">' +
     '<defs><radialGradient id="rg" cx="50%" cy="50%" r="50%">' +
-    '<stop offset="0%" stop-color="rgba(255,107,61,.42)"/><stop offset="100%" stop-color="rgba(255,107,61,.10)"/>' +
+    '<stop offset="0%" stop-color="rgba(242,208,107,.32)"/><stop offset="100%" stop-color="rgba(242,208,107,.08)"/>' +
     '</radialGradient></defs>' +
     grid + axes +
-    '<polygon points="'+polyStr+'" fill="url(#rg)" stroke="#ff6b3d" stroke-width="1.6" stroke-linejoin="round"/>' +
+    '<polygon points="'+polyStr+'" fill="url(#rg)" stroke="#f2d06b" stroke-width="1.6" stroke-linejoin="round"/>' +
     dots + lbls + '</svg>';
 };
 
@@ -3989,10 +4584,10 @@ U.lineChartSVG = function(series, opts){
     if(si.fill){
       paths += '<path d="'+area+'" fill="'+si.fill+'" opacity=".15"/>';
     }
-    paths += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(si.color||'#ff6b3d')+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    paths += '<polyline points="'+pts.join(' ')+'" fill="none" stroke="'+(si.color||'#f2d06b')+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
     if(si.dots !== false){
       si.data.forEach(function(v,i){
-        paths += '<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(v).toFixed(1)+'" r="2.4" fill="'+(si.color||'#ff6b3d')+'"/>';
+        paths += '<circle cx="'+xOf(i).toFixed(1)+'" cy="'+yOf(v).toFixed(1)+'" r="2.4" fill="'+(si.color||'#f2d06b')+'"/>';
       });
     }
   });
@@ -4032,7 +4627,7 @@ U.chapterCard = function(chapterIdx, cb){
 U.tierClass = function(t){ return t || 'C'; };
 
 U.bar = function(v, color){
-  var c = color || 'linear-gradient(90deg,#ff6b3d,#f5c451)';
+  var c = color || 'linear-gradient(90deg,#f2d06b,#f2d06b)';
   return '<span style="display:inline-block;width:70px;height:5px;border-radius:9px;background:rgba(255,255,255,.08);vertical-align:middle;overflow:hidden">' +
     '<i style="display:block;height:100%;width:' + G.clamp(v,0,100) + '%;background:' + c + '"></i></span>';
 };
@@ -4297,8 +4892,8 @@ F.askYearGoal = function(cb){
     eyebrow:'学年开始 · ' + ch.name,
     title:'这一年的目标',
     body:'<p>新学年第一天。你想把这一年花在哪件事上？</p>' +
-         '<p style="color:#8d99ad;font-size:12px;margin-top:6px">选完之后，行动卡会按目标分成「推荐行动」和「其他行动」。' +
-         (prev ? '上一学年你的目标是 <b style="color:#ffdca8">' + prev.name + '</b>。' : '') + '</p>',
+         '<p style="color:#c9c4b8;font-size:12px;margin-top:6px">选完之后，行动卡会按目标分成「推荐行动」和「其他行动」。' +
+         (prev ? '上一学年你的目标是 <b style="color:#f2d06b">' + prev.name + '</b>。' : '') + '</p>',
     footHTML:'<div class="goal-pick" id="goal-pick"></div>',
     size:'wide',
     onMount:function(p){
@@ -4460,7 +5055,7 @@ F.cardHTML = function(c, rec){
   }).join('');
   if(c.ap === 0) tags += '<span class="card-tag">恢复</span>';
   if(!cats.length && c.ap > 0) tags += '<span class="card-tag">生活</span>';
-  if(locked) tags += '<span class="card-tag" style="color:#ffaab2;border-color:rgba(255,95,109,.35);background:rgba(255,95,109,.1)">欠债中</span>';
+  if(locked) tags += '<span class="card-tag" style="color:#f0a6c0;border-color:rgba(240,166,192,.45);background:rgba(240,166,192,.08)">欠债中</span>';
 
   var desc = c.desc;
   if(c.id === 'rest' && s.romance) desc = '精力 +50 · 心态 +8（恋爱中翻倍）';
@@ -4642,7 +5237,7 @@ F.specialPatent = function(after){
     G.addTag('发明专利', 'hard');
     G.log('第 ' + s.patents + ' 个专利授权，补贴 7 万到账。', 'good');
     title = '专利授权';
-    color = '#3fd6a0';
+    color = '#9ecfe4';
     body = '代理所打来电话：授权了。\n\n' +
            '项目经历 +' + P.project + '　补贴 +' + (P.cash / 10000) + ' 万\n' +
            '当前专利：' + s.patents + ' / ' + P.max;
@@ -4651,7 +5246,7 @@ F.specialPatent = function(after){
       G.addTag('保研资格', 'hard');
       G.log('三个专利到手，保研资格生效。', 'good');
       body += '\n\n三个专利凑齐——学院给了你一个保研名额。';
-      color = '#f5c451';
+      color = '#f2d06b';
     }
     G.sfx.win();
   } else {
@@ -4665,7 +5260,7 @@ F.specialPatent = function(after){
 
   U.modal({
     eyebrow:'隐藏线 · 专利发明', title:title,
-    body:'<div style="text-align:center;font-family:monospace;font-size:13px;color:#8d99ad;margin-bottom:14px">' +
+    body:'<div style="text-align:center;font-family:monospace;font-size:13px;color:#c9c4b8;margin-bottom:14px">' +
            '本次成功概率 ' + Math.round(p*100) + '% · 已有 ' + s.patents + ' / ' + P.max + ' 个专利</div>' +
          '<p>' + U.esc(body).replace(/\n/g,'<br>') + '</p>',
     size:'narrow',
@@ -4842,7 +5437,7 @@ F.resolveEvent = function(ev, o, after){
 
   var html = '<p>' + U.esc(text).replace(/\n/g,'</p><p>') + '</p>';
   if(rollInfo){
-    html = '<p style="color:' + (rollInfo === '成功' ? '#8ce9c4' : '#ffaab2') + '">判定：' + rollInfo + '</p>' + html;
+    html = '<p style="color:' + (rollInfo === '成功' ? '#9ecfe4' : '#f0a6c0') + '">判定：' + rollInfo + '</p>' + html;
   }
   if(got.length){
     html += '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:12px">';
@@ -5173,12 +5768,12 @@ F.FIXED['1:10'] = function(done){
     G.addTag('四级已过', 'normal');
     G.gainRes('mood', 8);
     G.addKnow('四级词汇');
-    body = '<p>查分页面刷新了三次。</p><p><b style="color:#8ce9c4">436</b>。过了。</p><p>你在阳台上给家里打了个电话，说「过了」。你妈问多少分，你说不重要。</p>';
+    body = '<p>查分页面刷新了三次。</p><p><b style="color:#9ecfe4">436</b>。过了。</p><p>你在阳台上给家里打了个电话，说「过了」。你妈问多少分，你说不重要。</p>';
     G.sfx.win();
   } else {
     G.gainRes('mood', -8);
     G.addWeak('英语听力');
-    body = '<p>查分页面刷新了三次。</p><p><b style="color:#ffaab2">423</b>。差两分。</p><p>你把手机扣在桌上，坐了很久。第二次考，是大二上。</p>';
+    body = '<p>查分页面刷新了三次。</p><p><b style="color:#f0a6c0">423</b>。差两分。</p><p>你把手机扣在桌上，坐了很久。第二次考，是大二上。</p>';
     G.sfx.lose();
   }
   U.modal({
@@ -5215,7 +5810,7 @@ F.FIXED['2:5'] = function(done){
               eyebrow:'真情报', title:'今年有 2 个名额',
               body:'<p>「今年开了两个名额，一所 211，一所一本。985 那个系没开。」</p>' +
                    '<p>他压低声音：「评分里竞赛占两份，专业占一份。绩点够线就行。」</p>' +
-                   '<p style="color:#8ce9c4">转学评分 =（竞赛 × 2 + 专业能力）÷ 3 + 骰点修正</p>',
+                   '<p style="color:#9ecfe4">转学评分 =（竞赛 × 2 + 专业能力）÷ 3 + 骰点修正</p>',
               size:'narrow',
               footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="f-ok">记下来</button></div>',
               onMount:function(p){ p.querySelector('#f-ok').addEventListener('click', function(){ U.closeModal(); U.refresh(); done(); }); }
@@ -5246,12 +5841,12 @@ F.FIXED['2:10'] = function(done){
   if(pass){
     G.addTag('六级已过', 'normal');
     G.gainRes('mood', 8);
-    body = '<p><b style="color:#8ce9c4">452</b>。低空飞过。</p><p>你截图发了朋友圈，配文只有一个句号。</p>';
+    body = '<p><b style="color:#9ecfe4">452</b>。低空飞过。</p><p>你截图发了朋友圈，配文只有一个句号。</p>';
     G.sfx.win();
   } else {
     G.addTag('六级未过', 'negative');
     G.gainRes('mood', -6);
-    body = '<p><b style="color:#ffaab2">398</b>。差了 27 分。</p><p>你决定大三再考一次。后来没考。</p>';
+    body = '<p><b style="color:#f0a6c0">398</b>。差了 27 分。</p><p>你决定大三再考一次。后来没考。</p>';
     G.sfx.lose();
   }
   U.modal({
@@ -5361,7 +5956,7 @@ F.applyTransfer = function(score, done){
   G.log('转学结果：' + tier.title + '（评分 ' + score + '）', 'exam');
   U.refresh();
 
-  var color = tier.edu >= 55 ? '#f5c451' : tier.edu >= 40 ? '#3fd6a0' : '#ff5f6d';
+  var color = tier.edu >= 55 ? '#f2d06b' : tier.edu >= 40 ? '#9ecfe4' : '#f0a6c0';
   U.modal({
     eyebrow:'转学结果', title:tier.title,
     body:'<div style="text-align:center;margin-bottom:16px">' +
@@ -5369,7 +5964,7 @@ F.applyTransfer = function(score, done){
            '<div style="font-size:11px;letter-spacing:.2em;color:#7d8a9e">转学评分</div>' +
          '</div>' +
          '<p>' + U.esc(tier.text).replace(/\n/g,'</p><p>') + '</p>' +
-         '<p style="color:#8d99ad;font-size:12px">人脉 ×' + tier.netMul + ' · 声望清零 · 心态 ' + tier.mood +
+         '<p style="color:#c9c4b8;font-size:12px">人脉 ×' + tier.netMul + ' · 声望清零 · 心态 ' + tier.mood +
          (tier.delay ? ' · 延毕 ' + tier.delay + ' 学期' : '') + '</p>',
     size:'narrow',
     footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="f-ok">继 续</button></div>',
@@ -5604,7 +6199,7 @@ F.FIXED['7:8'] = function(done){
     eyebrow:'余韵篇 · 答辩', title:'毕设答辩',
     body:'<p>答辩教室在三楼。你提前二十分钟到，在走廊里把 PPT 过了一遍。</p>' +
          '<p>桌上抽到的三个问题，来自你这五年学过、也答错过的东西。</p>' +
-         (prep ? '<p style="color:#8ce9c4">答辩准备加成 +' + prep + '</p>' : ''),
+         (prep ? '<p style="color:#9ecfe4">答辩准备加成 +' + prep + '</p>' : ''),
     size:'narrow',
     opts:[
       { label:'进去', hint:'三题定生死', onClick:function(){
@@ -6050,7 +6645,7 @@ D.askDate = function(id){
     G.ui.modal({
       eyebrow:'被婉拒了', title:c.name + '：我们再了解一下？',
       body:'<p>你鼓起勇气开口，对方笑了一下，说最近有点忙。</p>' +
-           '<p style="color:#8d99ad;font-size:12px">心动概率 ' + c.pct + '% · 这次没有消耗行动点。</p>',
+           '<p style="color:#c9c4b8;font-size:12px">心动概率 ' + c.pct + '% · 这次没有消耗行动点。</p>',
       size:'narrow',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="love-fail">知道了</button></div>',
       onMount:function(p){
@@ -6269,8 +6864,8 @@ G.mini.parkour = function(opts){
       '<div class="pk-timerbar"><div class="pk-timerfill" id="pk-fill"></div></div>' +
       '<div class="parkour-hud">' +
         '<div class="pk-stat"><div class="k">命中</div><div class="v" id="pk-hits">0</div></div>' +
-        '<div class="pk-stat"><div class="k">目标</div><div class="v" style="font-size:22px;color:#8d99ad">' + target + '</div></div>' +
-        '<div class="pk-stat"><div class="k">空点</div><div class="v" id="pk-miss" style="font-size:22px;color:#8d99ad">0</div></div>' +
+        '<div class="pk-stat"><div class="k">目标</div><div class="v" style="font-size:22px;color:#c9c4b8">' + target + '</div></div>' +
+        '<div class="pk-stat"><div class="k">空点</div><div class="v" id="pk-miss" style="font-size:22px;color:#c9c4b8">0</div></div>' +
       '</div>' +
       '<div class="pk-tip">人脉 ' + Math.round(net) + ' · ' + netLabel + '</div>' +
       '<div class="hr-avatar" id="pk-avatar" style="left:50%;top:50%;transform:translate(-50%,-50%)">' +
@@ -6279,7 +6874,7 @@ G.mini.parkour = function(opts){
         '<div>' +
           '<h3>准备好了吗</h3>' +
           '<p>5 秒，点中 HR 头像 ' + target + ' 次。<br>手会抖，这很正常。</p>' +
-          '<p style="color:#8d99ad;font-size:12px;margin-bottom:18px">人脉 ' + Math.round(net) + ' → ' + netLabel + '</p>' +
+          '<p style="color:#c9c4b8;font-size:12px;margin-bottom:18px">人脉 ' + Math.round(net) + ' → ' + netLabel + '</p>' +
           '<button class="btn btn-primary btn-lg" id="pk-start">开 始</button>' +
         '</div>' +
       '</div>' +
@@ -6317,7 +6912,7 @@ G.mini.parkour = function(opts){
       hitsEl.classList.add('gold');
     }
     if(hits >= target && hits % target === 0){
-      G.ui.floatText('+1 over', '#f5c451');
+      G.ui.floatText('+1 over', '#f2d06b');
     }
   }
 
@@ -6345,10 +6940,10 @@ G.mini.parkour = function(opts){
     fillEl.style.width = '0%';
 
     var tier, label, sub, color;
-    if(hits >= great){ tier = 'great'; label = '大成功'; color = '#f5c451'; sub = '三份简历全部进初筛，其中一份盖了免笔试的章。'; }
-    else if(hits >= target){ tier = 'good'; label = '成功'; color = '#3fd6a0'; sub = '三份简历都进了初筛。HR 的头像在你眼前晃了一下。'; }
-    else if(hits >= meh){ tier = 'meh'; label = '勉强'; color = '#ff9a5c'; sub = '只有一家进了初筛。另外两家在你点下去之前就关了窗口。'; }
-    else { tier = 'fail'; label = '失败'; color = '#ff5f6d'; sub = '全部已读不回。你甚至不确定自己有没有点中过。'; }
+    if(hits >= great){ tier = 'great'; label = '大成功'; color = '#f2d06b'; sub = '三份简历全部进初筛，其中一份盖了免笔试的章。'; }
+    else if(hits >= target){ tier = 'good'; label = '成功'; color = '#9ecfe4'; sub = '三份简历都进了初筛。HR 的头像在你眼前晃了一下。'; }
+    else if(hits >= meh){ tier = 'meh'; label = '勉强'; color = '#f2d06b'; sub = '只有一家进了初筛。另外两家在你点下去之前就关了窗口。'; }
+    else { tier = 'fail'; label = '失败'; color = '#f0a6c0'; sub = '全部已读不回。你甚至不确定自己有没有点中过。'; }
 
     if(tier === 'great' || tier === 'good') G.sfx.win(); else G.sfx.lose();
 
@@ -6638,7 +7233,7 @@ G.mini.diceSeries = function(cfg){
 
   function summary(){
     var passed = wins >= need;
-    var color = passed ? '#3fd6a0' : '#ff5f6d';
+    var color = passed ? '#9ecfe4' : '#f0a6c0';
     var title = passed ? (wins === questions.length ? '全过 · 直接进下一轮' : '通过') : (wins === 1 ? '加面' : '结束');
     shell.body.innerHTML =
       '<div class="mini-result">' +
@@ -6760,7 +7355,7 @@ G.mini.puzzle = function(cfg){
     detail.push({ id:q.id, ok:ok, type:q.type });
 
     var exp = shell.body.querySelector('#pz-exp');
-    exp.innerHTML = '<div class="pz-exp"><b style="color:' + (ok ? '#8ce9c4' : '#ffaab2') + '">' +
+    exp.innerHTML = '<div class="pz-exp"><b style="color:' + (ok ? '#9ecfe4' : '#f0a6c0') + '">' +
       (ok ? '答对了。' : '答错了。') + '</b> ' + G.ui.esc(q.exp || '') + '</div>' +
       '<div style="text-align:right;margin-top:14px"><button class="btn btn-primary btn-sm" id="pz-next">' +
       (idx + 1 >= count ? '交 卷' : '下 一 题') + '</button></div>';
@@ -6777,13 +7372,13 @@ G.mini.puzzle = function(cfg){
     var total = count;
     var title, color, sub;
     if(cfg.bank === 'yan'){
-      if(correct === total){ title = '全对 · 导师点头'; color = '#3fd6a0'; sub = '导师在名单上写了什么，你没看清。但他笑了。'; }
-      else if(correct >= total - 1){ title = '正常'; color = '#f5c451'; sub = '有一题答得含糊，总体还在他的预期里。'; }
-      else { title = '被刷风险大增'; color = '#ff5f6d'; sub = '导师把笔放下，说「基础还是要再补一补」。'; }
+      if(correct === total){ title = '全对 · 导师点头'; color = '#9ecfe4'; sub = '导师在名单上写了什么，你没看清。但他笑了。'; }
+      else if(correct >= total - 1){ title = '正常'; color = '#f2d06b'; sub = '有一题答得含糊，总体还在他的预期里。'; }
+      else { title = '被刷风险大增'; color = '#f0a6c0'; sub = '导师把笔放下，说「基础还是要再补一补」。'; }
     } else {
-      if(correct === total){ title = '笔试高分'; color = '#3fd6a0'; sub = '三题全对，进面概率 +20%。'; }
-      else if(correct >= 2){ title = '正常'; color = '#f5c451'; sub = '够用了。行测这种东西，没有人能全对。'; }
-      else { title = '大概率落榜'; color = '#ff5f6d'; sub = '你盯着那道图形推理，直到交卷铃响。'; }
+      if(correct === total){ title = '笔试高分'; color = '#9ecfe4'; sub = '三题全对，进面概率 +20%。'; }
+      else if(correct >= 2){ title = '正常'; color = '#f2d06b'; sub = '够用了。行测这种东西，没有人能全对。'; }
+      else { title = '大概率落榜'; color = '#f0a6c0'; sub = '你盯着那道图形推理，直到交卷铃响。'; }
     }
     if(timeout) sub = '时间到了。剩下 ' + (total - answered) + ' 题按错算。' + sub;
 
@@ -6978,7 +7573,7 @@ G.mini.startup = function(cfg){
       else if(st.users >= 40000 && st.acqOffer) result = '被收购';
       else result = '小而美';
     }
-    var color = result === '上市' ? '#f5c451' : result === '被收购' ? '#3fd6a0' : result === '小而美' ? '#9fb0c9' : '#ff5f6d';
+    var color = result === '上市' ? '#f2d06b' : result === '被收购' ? '#9ecfe4' : result === '小而美' ? '#f2efe6' : '#f0a6c0';
     var texts = {
       '上市':'你敲了钟。西装是租的，手是抖的。',
       '被收购':'没上市，但也没输。合同上的数字够你在老家买一套房。',
@@ -7128,7 +7723,7 @@ A.setup = function(){
       eyebrow:'一条岔路', title:'创业还是秋招',
       body:'<p>投资人的微信还躺在置顶里。合伙人昨天又问你：「想好了吗？」</p>' +
            '<p>选创业，秋招的 20 周会被压缩成「创业 17 周 + 应急 3 周」。</p>' +
-           '<p style="color:#ffbfa6">毕设答辩 −10，心态每月 −5，失败不可逆。</p>',
+           '<p style="color:#f2d06b">毕设答辩 −10，心态每月 −5，失败不可逆。</p>',
       opts:[
         { label:'创业 · 把秋招赌掉', hint:'进入创业模拟 · 17 周', onClick:function(){
             s.autumn.mode = 'startup';
@@ -7154,7 +7749,7 @@ A.setup = function(){
                return '<div class="kv"><div class="k">' + b.k + '</div><div class="v">' + b.v + '</div></div>';
              }).join('') +
            '</div>' +
-           '<p style="margin-top:14px;color:#8d99ad;font-size:12px">简历分越高，笔试难度越低。它不会直接给你 offer。</p>',
+           '<p style="margin-top:14px;color:#c9c4b8;font-size:12px">简历分越高，笔试难度越低。它不会直接给你 offer。</p>',
       size:'wide',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="au-start">开始投递</button></div>',
       onMount:function(p){
@@ -7273,7 +7868,7 @@ A.renderStage = function(){
       '<div class="kv-grid" style="margin-top:14px">' +
         '<div class="kv"><div class="k">已投</div><div class="v">' + applied + '<small>家</small></div></div>' +
         '<div class="kv"><div class="k">待面试</div><div class="v">' + itv + '<small>家</small></div></div>' +
-        '<div class="kv"><div class="k">offer</div><div class="v" style="color:' + (ofs ? '#f5c451' : '#fff') + '">' + ofs + '</div></div>' +
+        '<div class="kv"><div class="k">offer</div><div class="v" style="color:' + (ofs ? '#f2d06b' : '#fff') + '">' + ofs + '</div></div>' +
         '<div class="kv"><div class="k">简历分</div><div class="v">' + G.resumeScore() + '</div></div>' +
       '</div>' +
     '</div>';
@@ -7488,11 +8083,11 @@ A.applyFlow = function(){
             c.oaBonus = freeOA ? 3 : 0;
             c.miss = 0;
             au.applied.push(c);
-            lines.push('<div style="color:#8ce9c4">✓ ' + c.name + ' 进入初筛' + (freeOA ? '（免笔试）' : '') + '</div>');
+            lines.push('<div style="color:#9ecfe4">✓ ' + c.name + ' 进入初筛' + (freeOA ? '（免笔试）' : '') + '</div>');
           } else {
             c.miss = (c.miss || 0) + 1;
             c.status = 'ghosted';
-            lines.push('<div style="color:#ffaab2">× ' + c.name + ' 已读不回</div>' +
+            lines.push('<div style="color:#f0a6c0">× ' + c.name + ' 已读不回</div>' +
               (!okByCount ? '<div style="font-size:11px;color:#7d8a9e">　跑酷没跟上节奏</div>' :
                '<div style="font-size:11px;color:#7d8a9e">　简历分差 ' + Math.max(0, A.need(c) - resume) + ' 分</div>'));
           }
@@ -7563,10 +8158,10 @@ A.oaWeek = function(){
       if(ok){
         c.status = 'interview';
         passed++;
-        lines.push('<div style="color:#8ce9c4">✓ ' + c.name + ' 通过（' + total + ' / ' + dc + '）</div>');
+        lines.push('<div style="color:#9ecfe4">✓ ' + c.name + ' 通过（' + total + ' / ' + dc + '）</div>');
       } else {
         c.status = 'rejected';
-        lines.push('<div style="color:#ffaab2">× ' + c.name + ' 没过（' + total + ' / ' + dc + '）</div>');
+        lines.push('<div style="color:#f0a6c0">× ' + c.name + ' 没过（' + total + ' / ' + dc + '）</div>');
       }
     });
     if(passed === 0) G.gainRes('mood', -5);
@@ -7647,12 +8242,12 @@ A.offerWeek = function(){
     var lines = au.offers.map(function(o){
       return '<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.06)">' +
         '<span>' + o.name + ' <span class="pi-tier ' + o.tier + '" style="margin-left:6px">' + o.tier + '</span></span>' +
-        '<b style="font-family:monospace;color:#f5c451">' + o.salary + ' 万</b></div>';
+        '<b style="font-family:monospace;color:#f2d06b">' + o.salary + ' 万</b></div>';
     }).join('');
     U.modal({
       eyebrow:'第 13 周 · 开奖', title:'你有 ' + au.offers.length + ' 个 offer',
       body:'<p>手机震了三次。你按顺序点开，心跳一次比一次快。</p><div style="margin-top:12px">' + lines + '</div>' +
-           '<p style="margin-top:14px;color:#8d99ad;font-size:12px">接下来三周可以谈薪。谈好了再签。</p>',
+           '<p style="margin-top:14px;color:#c9c4b8;font-size:12px">接下来三周可以谈薪。谈好了再签。</p>',
       size:'narrow',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="of-ok">继 续</button></div>',
       onMount:function(p){
@@ -7845,7 +8440,7 @@ L.chooseRoute = function(){
       eyebrow:'第二人生 · 第一周', title:'这一年，怎么过',
       body:'<p>毕业证拿到了。同学陆续入职，你的时间忽然变得很完整，也很空。</p>' +
            '<p>选 <b>1 条主线 + 1 条辅线</b>。辅线效率只有 60%。</p>' +
-           (hasOffer ? '<p style="color:#ffbfa6">你手上还有一个 offer。选别的路，就意味着毁约——违约金 5000，口碑也会受影响。</p>' : '') +
+           (hasOffer ? '<p style="color:#f2d06b">你手上还有一个 offer。选别的路，就意味着毁约——违约金 5000，口碑也会受影响。</p>' : '') +
            '<div class="section-label" style="margin:16px 0 8px">主线</div>' +
            '<div class="pick-row">' + routes.map(function(r){
              return '<button class="pick-chip ' + (tmp.main === r.id ? 'sel' : '') + '" data-m="' + r.id + '">' + r.name + '</button>';
@@ -7855,7 +8450,7 @@ L.chooseRoute = function(){
            routes.filter(function(r){ return r.id !== 'work'; }).map(function(r){
              return '<button class="pick-chip ' + (tmp.sub === r.id ? 'sel' : '') + '" data-s="' + r.id + '">' + r.name + '</button>';
            }).join('') + '</div>' +
-           '<p style="margin-top:14px;color:#8d99ad;font-size:12px" id="sl-note">选择一条路，然后接受它的代价。</p>',
+           '<p style="margin-top:14px;color:#c9c4b8;font-size:12px" id="sl-note">选择一条路，然后接受它的代价。</p>',
       size:'wide',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="sl-go" disabled>就 这 样</button></div>',
       onMount:function(p){
@@ -8129,7 +8724,7 @@ L.gradExam = function(){
   U.modal({
     eyebrow:'考研 · 初试', title:'十二月，考场',
     body:'<p>两天，四门。第二天下午的专业课，你写满了十一页。</p>' +
-         '<p style="color:#8d99ad;font-size:12px">复习进度 ' + Math.round(s.routes.kaoyan) + '% · 专业 ' + Math.round(s.stats.major) + '</p>',
+         '<p style="color:#c9c4b8;font-size:12px">复习进度 ' + Math.round(s.routes.kaoyan) + '% · 专业 ' + Math.round(s.stats.major) + '</p>',
     opts:[{ label:'查分', onClick:function(){
       if(pass){
         s.secondlife.flags.exam = true;
@@ -8200,11 +8795,11 @@ L.finalWeek = function(){
   }
 
   var lines = [];
-  if(sl.offers.length) lines.push('<div style="color:#8ce9c4">拿到了 ' + sl.offers.length + ' 个 offer（最高 ' + Math.max.apply(null, sl.offers.map(function(o){ return o.salary; })) + ' 万）</div>');
+  if(sl.offers.length) lines.push('<div style="color:#9ecfe4">拿到了 ' + sl.offers.length + ' 个 offer（最高 ' + Math.max.apply(null, sl.offers.map(function(o){ return o.salary; })) + ' 万）</div>');
   if(s.kaoyanResult) lines.push('<div>考研：' + s.kaoyanResult + '</div>');
   if(s.kaogongResult) lines.push('<div>考公：' + s.kaogongResult + '</div>');
   if(s.startup) lines.push('<div>创业：' + s.startup.result + '</div>');
-  if(!lines.length) lines.push('<div style="color:#ffaab2">这一年，什么都没有发生。</div>');
+  if(!lines.length) lines.push('<div style="color:#f0a6c0">这一年，什么都没有发生。</div>');
 
   G.save();
   U.modal({
@@ -8350,7 +8945,7 @@ E.compute = function(){
 /* ---------------- 渲染 ---------------- */
 E.render = function(def, r){
   var s = G.state;
-  var tone = G.TONE_COLOR[def.tone] || '#9fb0c9';
+  var tone = G.TONE_COLOR[def.tone] || '#f2efe6';
   var catLabels = { SS:'顶级大厂', S:'一线大厂', A:'中厂', B:'稳健公司', C:'保底', D:'暂无' };
 
   /* 雷达 */
@@ -8397,9 +8992,9 @@ E.render = function(def, r){
       '<div class="section-label" style="margin:26px 0 10px">五年评价</div>' +
       '<div class="chart-box" style="display:flex;align-items:center;gap:26px;flex-wrap:wrap">' +
         '<div style="font-family:var(--mono);font-size:52px;font-weight:700;color:' +
-          (r.score >= 85 ? '#f5c451' : r.score >= 70 ? '#3fd6a0' : r.score >= 55 ? '#9fb0c9' : '#ff5f6d') + '">' + r.score + '</div>' +
+          (r.score >= 85 ? '#f2d06b' : r.score >= 70 ? '#9ecfe4' : r.score >= 55 ? '#f2efe6' : '#f0a6c0') + '">' + r.score + '</div>' +
         '<div style="flex:1;min-width:200px">' +
-          '<div style="font-size:12px;color:#8d99ad;line-height:2">' +
+          '<div style="font-size:12px;color:#c9c4b8;line-height:2">' +
             '就业 ' + JOB_SCORE[r.job] + ' / 学历 '+ (Math.round((r.edu-30)/40*15)) + ' / 六维 ' + r.avg +
             ' / 心态均值 ' + r.moodAvg + ' / 标签 ' + s.tags.length + ' 个<br>' +
             '学会 ' + s.knows.length + ' 个知识点，其中 ' + s.knows.filter(function(k){ return k.weak; }).length + ' 个是薄弱点。<br>' +
@@ -8415,7 +9010,7 @@ E.render = function(def, r){
           G.STAT_LIST.map(function(st){
             var v = Math.round(s.stats[st.key]);
             return '<div class="sl-row"><span class="sl-name">' + st.name + '</span>' +
-              '<span class="sl-track"><i class="sl-fill" style="width:' + v + '%;background:linear-gradient(90deg,#ff6b3d,#f5c451)"></i></span>' +
+              '<span class="sl-track"><i class="sl-fill" style="width:' + v + '%;background:linear-gradient(90deg,#f2d06b,#f2d06b)"></i></span>' +
               '<span class="sl-val">' + v + '</span></div>';
           }).join('') +
         '</div>' +
@@ -8423,8 +9018,8 @@ E.render = function(def, r){
 
       '<div class="section-label" style="margin:26px 0 10px">心态曲线</div>' +
       '<div class="chart-box">' +
-        U.lineChartSVG([{ data:moods, color:'#ff8fb2', fill:'#ff8fb2' }], { labels:chLabels }) +
-        '<div class="chart-legend"><span><i style="background:#ff8fb2"></i>心态（每学期末）</span></div>' +
+        U.lineChartSVG([{ data:moods, color:'#f0a6c0', fill:'#f0a6c0' }], { labels:chLabels }) +
+        '<div class="chart-legend"><span><i style="background:#f0a6c0"></i>心态（每学期末）</span></div>' +
       '</div>' +
 
       '<div class="section-label" style="margin:26px 0 10px">标签墙</div>' +
@@ -8439,7 +9034,7 @@ E.render = function(def, r){
           return '<div class="tl-item ' + (done ? 'done' : '') + (cur ? ' current' : '') + '">' +
             '<div class="tl-left"><div class="tl-ch">' + ch.num + '</div><div class="tl-name">' + ch.name + '</div></div>' +
             '<div class="tl-axis"><div class="tl-node"></div></div>' +
-            '<div class="tl-right"><div style="font-size:12px;color:#b9c3d3">' + ch.sub + '</div>' +
+            '<div class="tl-right"><div style="font-size:12px;color:#f2efe6">' + ch.sub + '</div>' +
               '<div class="tl-desc">' + (mood !== undefined ? '学期末心态 ' + mood : '') + '</div></div>' +
           '</div>';
         }).join('') +
@@ -8592,7 +9187,7 @@ function renderDetail(){
             return '<div class="stat-cell"><div class="sv">' + create.stats[st.key] + '</div><div class="sn">' + st.name + '</div></div>';
           }).join('') +
         '</div>' +
-        '<div class="family-note" style="margin-top:14px">' + m.desc.replace(/\n/g,'<br>') + '<br><span style="color:#8d99ad">' + m.jobNote + '</span></div>' +
+        '<div class="family-note" style="margin-top:14px">' + m.desc.replace(/\n/g,'<br>') + '<br><span style="color:#c9c4b8">' + m.jobNote + '</span></div>' +
       '</div>' +
     '</div>';
 
@@ -8627,7 +9222,7 @@ M.profile = function(){
           '<div class="kv"><div class="k">绩点</div><div class="v">' + s.gpa.toFixed(2) + '</div></div>' +
           '<div class="kv"><div class="k">简历分</div><div class="v">' + G.resumeScore() + '</div></div>' +
         '</div>' +
-        '<div style="margin-top:12px;font-size:11.5px;color:#8d99ad;line-height:2">' +
+        '<div style="margin-top:12px;font-size:11.5px;color:#c9c4b8;line-height:2">' +
           breakdown.map(function(b){ return b.k + ' ' + b.v; }).join(' · ') +
         '</div>' +
       '</div>' +
@@ -8684,7 +9279,7 @@ M.timeline = function(){
     return '<div class="tl-item ' + (done ? 'done' : '') + (cur ? ' current' : '') + '">' +
       '<div class="tl-left"><div class="tl-ch">' + ch.num + '</div><div class="tl-name">' + ch.name + '</div></div>' +
       '<div class="tl-axis"><div class="tl-node"></div></div>' +
-      '<div class="tl-right"><div style="font-size:12.5px;color:#b9c3d3">' + ch.sub + '</div>' +
+      '<div class="tl-right"><div style="font-size:12.5px;color:#f2efe6">' + ch.sub + '</div>' +
         '<div class="tl-desc">' +
           (done ? '已完成' + (mood !== undefined ? ' · 期末心态 ' + mood : '') :
            cur ? '进行中 · 第 ' + s.week + ' / 20 周 · 心态 ' + Math.round(s.res.mood) : '未开始') +
@@ -8750,7 +9345,7 @@ M.help = function(){
       '🎲 <b>跑团面试</b>：d20 + 六维加值 vs 难度 DC，三题过两题。<br>' +
       '🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。<br>' +
       '🚀 <b>创业</b>：8 个月，拿投资、招人、活下来。会吃掉大四秋招。</p>' +
-      '<p style="color:#8d99ad">提示：先把「专业能力」和「竞赛」拉起来，转学和秋招都吃这两项。人脉决定你能不能拿到情报。</p>',
+      '<p style="color:#c9c4b8">提示：先把「专业能力」和「竞赛」拉起来，转学和秋招都吃这两项。人脉决定你能不能拿到情报。</p>',
     size:'wide',
     closable:true,
     footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="help-back">回 到 游 戏</button></div>',
