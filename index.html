@@ -44,7 +44,13 @@
   --r-lg:20px;
   --shadow:0 16px 44px rgba(0,0,0,.45);
   --font: "PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
-  --serif: "Chalkboard SE","Caveat","Segoe Print","Kaiti SC","STKaiti","KaiTi","Noto Serif SC","Songti SC",cursive;
+  /* 手写小楷：霞鹜文楷（若已安装）→ 华文楷体 → 楷体 */
+  --serif: "LXGW WenKai","STKaiti","KaiTi","Kaiti SC","楷体","BiauKai",serif;
+  --font-kai: "LXGW WenKai","STKaiti","KaiTi","Kaiti SC","楷体","BiauKai",serif;
+  --font-xing: "STXingkai","Xingkai SC","华文行楷","LXGW WenKai","STKaiti","KaiTi","楷体",serif;
+  --font-fang: "STFangsong","FangSong","仿宋","华文仿宋","STKaiti","KaiTi",serif;
+  --font-song: "STSong","Songti SC","SimSun","宋体","Noto Serif SC",serif;
+  --font-round: "YouYuan","幼圆","Yuanti SC","Hannotate SC","PingFang SC","Microsoft YaHei",sans-serif;
   --mono: "SF Mono","Cascadia Mono","Consolas","Menlo",monospace;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -1545,6 +1551,148 @@ hr{border-color:rgba(242,239,230,.2);}
   .chip-goal{font-size:10.5px !important;}
   .app-panel{box-shadow:none !important;}
 }
+
+
+/* ============================================================
+   手写小楷 · 分板块字体 + 灵动微动效
+   ============================================================ */
+
+/* ---------- 大标题：行楷，带笔锋 ---------- */
+.title-main,.chapter-card .cc-name,.ending-title,.create-head h2,.mini-result .big,.pk-hint-lock h3{
+  font-family:var(--font-xing) !important;
+  letter-spacing:.06em;
+  font-weight:400;
+}
+
+/* ---------- 主界面：小楷 ---------- */
+.story-title,.modal-title,.brand-name,.mc-name,.side-card h4,.ac-name,.ac-section,
+.btn,.opt-btn .opt-label,.section-label,.story-eyebrow,.modal-eyebrow,
+.rules-head h3,.rules-h,.app-title,.ending-quote,.ending-card .v,
+.love-head,.rules-table td b,.kv .k,.tl-name{
+  font-family:var(--font-kai) !important;
+}
+.story-title{font-size:21px !important;letter-spacing:.04em;}
+.story-text{
+  font-family:var(--font-kai) !important;
+  font-size:16px !important;line-height:2;
+  letter-spacing:.01em;
+}
+.ac-name{font-size:15.5px !important;letter-spacing:.03em;display:inline-block;transform-origin:left center;}
+.btn{font-family:var(--font-kai) !important;letter-spacing:.12em;font-size:15px;}
+.opt-btn .opt-label{letter-spacing:.03em;}
+
+/* ---------- 规则 / 说明 / 长文：仿宋 ---------- */
+.modal-body,.rules-p,.rules-table td,.ob-lead,.ob-item,.rules-kv .v,.rules-note,
+.ac-desc,.opt-hint,.love-line,.love-note,.ending-sub,.tl-desc,.pz-q,.dice-q .qtext,.su-log{
+  font-family:var(--font-fang) !important;
+}
+.rules-table td,.rules-p{font-size:13px !important;line-height:1.95;}
+.modal-body{font-size:15.5px !important;line-height:2;}
+
+/* ---------- 股市 App：宋体 + 等宽数字 ---------- */
+.stock-tip,.stock-group-h,.stock-events,.trade-note,.st-name b,.st-sector,
+.trade-head,.ta-title{
+  font-family:var(--font-song) !important;
+}
+.st-name b{font-size:14.5px !important;letter-spacing:.02em;}
+.st-price,.st-chg,.st-hold,.st-code,.th-price,.th-chg{
+  font-family:var(--mono) !important;
+}
+.stock-group-h{letter-spacing:.08em;font-style:italic;}
+
+/* ---------- 恋爱 App：圆体，软一点 ---------- */
+.lo-title,.love-name,.lp-who,.love-tag,.love-match,.love-head,.lp-title{
+  font-family:var(--font-round) !important;
+}
+.love-name{font-size:17px !important;letter-spacing:.03em;}
+.love-line,.love-note,.lo-sub,.love-perk{font-family:var(--font);}
+.love-tag{letter-spacing:.02em;}
+
+/* ---------- 数值：统一等宽 ---------- */
+.meter-num,.ap-pill,.ms-val,.ac-ap,.fx-pill,.kv .v,.ending-rank,.stat-cell .sv,
+.dice-cube,.dice-sum,.pk-stat .v,.pz-timer,.pz-prog,.mc-mod,.card-tag,.title-version,
+.mini-result .nums .v,.su-res .v,.route-row b,.side-card h4 .cnt{
+  font-family:var(--mono) !important;
+}
+.kv .v{font-size:18px !important;}
+.meter-num{font-size:13px !important;}
+
+/* ---------- 行动卡：微歪，像手贴上去的 ---------- */
+.action-grid > .action-card:nth-child(4n+1){transform:rotate(-0.35deg);}
+.action-grid > .action-card:nth-child(4n+2){transform:rotate(0.3deg);}
+.action-grid > .action-card:nth-child(4n+3){transform:rotate(-0.15deg);}
+.action-grid > .action-card:nth-child(4n+4){transform:rotate(0.25deg);}
+.action-card:nth-child(2n) .ac-name{transform:rotate(-0.4deg);}
+
+/* 侧栏卡片一点点歪 */
+.side-card:nth-child(odd){transform:rotate(-0.2deg);}
+.side-card:nth-child(even){transform:rotate(0.25deg);}
+
+/* ---------- 灵动微动效 ---------- */
+@keyframes chalkFloat{
+  0%,100%{transform:rotate(-0.6deg) translateY(0);}
+  50%{transform:rotate(-0.25deg) translateY(-4px);}
+}
+@keyframes chalkLine{
+  from{transform:scaleX(0);}
+  to{transform:scaleX(1);}
+}
+@keyframes chalkWrite{
+  0%{opacity:0;letter-spacing:.35em;filter:blur(2px);}
+  100%{opacity:1;letter-spacing:.12em;filter:none;}
+}
+@keyframes wiggle{
+  0%,100%{transform:rotate(0);}
+  25%{transform:rotate(-4deg);}
+  75%{transform:rotate(4deg);}
+}
+@keyframes dustDrift{
+  0%,100%{transform:translate(0,0) scale(1);opacity:.16;}
+  50%{transform:translate(14px,-10px) scale(1.25);opacity:.28;}
+}
+@keyframes chalkIn{
+  from{opacity:0;transform:translateY(8px);}
+  to{opacity:1;transform:none;}
+}
+@keyframes dotPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(242,208,107,.4);}
+  50%{box-shadow:0 0 0 5px rgba(242,208,107,0);}
+}
+
+.title-main{
+  animation:fadeIn .9s .1s ease both, chalkFloat 7s 1.4s ease-in-out infinite;
+}
+.chapter-card .cc-name{animation:chalkWrite .8s ease both;}
+.chapter-card .cc-num{animation:chalkIn .5s .1s ease both;}
+.story-title{position:relative;display:inline-block;}
+.story-title::after{
+  content:"";display:block;width:48px;height:2px;margin-top:7px;border-radius:2px;
+  background:var(--yellow);opacity:.85;transform-origin:left center;
+  animation:chalkLine .6s ease both;
+}
+.modal-title{animation:chalkIn .42s ease both;}
+.story-eyebrow,.section-label{animation:chalkIn .35s ease both;}
+.section-label::after{transform-origin:left center;animation:chalkLine .5s ease both;}
+.btn-primary:hover{animation:wiggle .45s ease;}
+.app-icon:hover .ai,.brand-mark:hover{animation:wiggle .5s ease;}
+.ob-dot.on{animation:dotPulse 1.6s ease-in-out infinite;}
+
+.title-wrap{position:relative;}
+.title-wrap::before,.title-wrap::after{
+  content:"";position:absolute;width:7px;height:7px;border-radius:50%;
+  background:rgba(242,239,230,.55);filter:blur(1.2px);pointer-events:none;
+  animation:dustDrift 9s ease-in-out infinite;
+}
+.title-wrap::before{left:6%;top:18%;}
+.title-wrap::after{right:4%;bottom:16%;animation-delay:-4s;}
+
+/* 无障碍：减少动效 */
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+}
+
+/* 规则表首列不折行 */
+.rules-table th:first-child,.rules-table td:first-child{min-width:92px;white-space:nowrap;}
 
 </style>
 </head>
