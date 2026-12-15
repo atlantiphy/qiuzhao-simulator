@@ -1694,6 +1694,11 @@ hr{border-color:rgba(242,239,230,.2);}
 /* 规则表首列不折行 */
 .rules-table th:first-child,.rules-table td:first-child{min-width:92px;white-space:nowrap;}
 
+/* ============================================================
+   可读性修正：去掉所有文字阴影 / 发光重影
+   ============================================================ */
+*,*::before,*::after{text-shadow:none !important;}
+
 </style>
 </head>
 <body>
