@@ -4488,7 +4488,7 @@ U.rulesHTML = function(){
 
     '<div class="rules-h">学年目标</div>' +
     '<p class="rules-p">每到新学年（大一上 / 大二上 / 大三上 / 大四上）会让你选一个目标：<b>绩点 / 研究 / 实习 / 创业</b>。</p>' +
-    '<p class="rules-p">目标是<b>强绑定</b>的：当年只开放该目标相关的行动卡，外加「休息 / 摆烂 / 打工」三张通用卡，其他路线的卡今年看不到。</p>' +
+    '<p class="rules-p">目标只决定<b>推荐排序</b>：当年和目标相关的行动卡排进「推荐行动」，其余卡放在「其他行动」，<b>所有卡都仍然可以选</b>。</p>' +
     '<p class="rules-p">选「研究」或「创业」会额外开启隐藏线路<b>专利发明</b>：申请成功给项目经历 +20、补贴 7 万；集满 3 个专利获得保研资格，可在第四年末或第五年末换一个保底研究生名额。</p>' +
 
     '<div class="rules-h">账本与负债</div>' +
@@ -4989,7 +4989,7 @@ F.ONBOARD_PAGES = [
       html:
         '<p class="ob-lead">除了六维，你还有五项资源要管：</p>' + res +
         '<p class="ob-lead" style="margin-top:16px">另外，<b>每学年开始会让你选一个目标</b>：绩点 / 研究 / 实习 / 创业。</p>' +
-        '<p class="rules-p">目标是<b>强绑定</b>的：当年只开放和目标相关的行动卡，外加「休息 / 摆烂 / 打工」三张通用卡。</p>' +
+        '<p class="rules-p">目标是<b>推荐</b>的：当年和目标相关的行动卡会排在「推荐行动」，其余卡放在「其他行动」，<b>照样可以选</b>。</p>' +
         '<p class="rules-p">每月固定扣 1000 元零花钱，恋爱事件再扣 1500；<b>余额为负时只能打工</b>，直到补回 0 以上。</p>' +
         '<p class="rules-p">选研究或创业会开启隐藏线路「专利发明」，集满 3 个专利可以换来保研资格。</p>'
     };
@@ -6699,7 +6699,7 @@ S.openTrade = function(id){
 
   G.ui.modal({
     eyebrow:'交易', title:stk.name + ' · ' + stk.code,
-    body:body, size:'narrow'
+    body:body, size:'narrow', closable:true
   });
 };
 
@@ -9541,7 +9541,9 @@ M.menu = function(){
     ]
   });
 };
-M.menuCfg = function(){ return { eyebrow:'菜单', title:'已保存', body:'<p>进度已写入浏览器本地存储。</p>', size:'narrow' }; };
+M.menuCfg = function(){ return { eyebrow:'菜单', title:'已保存', body:'<p>进度已写入浏览器本地存储。</p>', size:'narrow', closable:true,
+  footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="saved-ok">回 到 游 戏</button></div>',
+  onMount:function(p){ var b=p.querySelector('#saved-ok'); if(b) b.addEventListener('click', function(){ U.closeModal(); }); } }; };
 
 /* ---------------- 说明 ---------------- */
 M.help = function(){
