@@ -1722,19 +1722,15 @@ hr{border-color:rgba(242,239,230,.2);}
   <section id="screen-title" class="screen active">
     <div class="title-bg"></div>
     <div class="title-wrap">
-      <div class="title-kicker">文字养成 · 选择叙事 · 四种小游戏</div>
       <h1 class="title-main">秋招模拟器</h1>
-      <p class="title-sub">用一个双非二本的开局，花五年时间，试图在秋招里赢一次。</p>
+      <p class="title-sub">大学生活，就此展开</p>
       <div class="title-quote">
-        <span>不是爽，是「还来得及吗」。</span>
+        <span>每个人都有无限可能。</span>
       </div>
       <div class="title-btns">
         <button class="btn btn-primary btn-lg" id="btn-new">开 始 新 的 一 局</button>
         <button class="btn btn-ghost btn-lg" id="btn-continue">继 续 存 档</button>
         <button class="btn btn-text" id="btn-help">玩法说明</button>
-      </div>
-      <div class="title-meta">
-        <span>180 回合</span><i></i><span>8 学期 + 毕业后一年</span><i></i><span>单局约 2.5 小时</span>
       </div>
     </div>
     <div class="title-version">v3.1</div>
@@ -1744,14 +1740,14 @@ hr{border-color:rgba(242,239,230,.2);}
   <section id="screen-create" class="screen">
     <div class="create-wrap">
       <div class="create-head">
-        <h2>先选一个身份</h2>
-        <p>学校已经定了。专业还能调，家底看运气。</p>
+        <h2>选择你的背景</h2>
+        <p>选择自己心仪的专业</p>
       </div>
       <div class="major-cards" id="major-cards"></div>
       <div class="create-detail" id="create-detail"></div>
       <div class="create-actions">
         <button class="btn btn-ghost" id="btn-create-back">返回</button>
-        <button class="btn btn-primary" id="btn-create-go" disabled>就这样，开学</button>
+        <button class="btn btn-primary" id="btn-create-go" disabled>开学！</button>
       </div>
     </div>
   </section>
@@ -1820,23 +1816,23 @@ window.G = window.G || {};
 /* ---------- 章节 ---------- */
 G.CHAPTERS = [
   { num:'序章',   name:'大一上', weeks:20, sub:'军训、社团、第一次期末考', min:12,
-    intro:'九月，你拖着一个箱子走进校门。\n校名不算响亮，但四年很长。' },
-  { num:'第一章', name:'大一下', weeks:20, sub:'转专业、学生会、四级', min:12,
-    intro:'第二个学期，宿舍楼下的花开了。\n你开始意识到，时间是有价格的。' },
-  { num:'第二章', name:'大二上', weeks:20, sub:'转学窗口、竞赛主力、六级', min:18,
-    intro:'大二是分水岭。\n有人开始拿奖，有人开始消失。' },
-  { num:'第三章', name:'大二下', weeks:20, sub:'转学考试、保研/就业初判', min:18,
-    intro:'一场考试，可以换掉你脚下的地板。\n代价会写在后来的每一年里。' },
-  { num:'第四章', name:'大三上', weeks:20, sub:'实习、论文、秋招预热', min:20,
-    intro:'简历上还能写什么，就看这一年了。' },
-  { num:'第五章', name:'大三下', weeks:20, sub:'暑期实习、简历定稿、提前批', min:20,
-    intro:'暑期实习是秋招的预演。\n没有这段，简历会空一块。' },
-  { num:'决战篇', name:'大四上', weeks:20, sub:'秋招全流程 · 跑酷 · 跑团', min:20,
-    intro:'九月一号，秋招正式开闸。\n你只有二十周。' },
-  { num:'余韵篇', name:'大四下', weeks:20, sub:'毕设答辩、春招、二次选择', min:10,
-    intro:'最后半年。\n该结的账，都会在这学期来。' },
+    intro:'逃离高中生活，如今我也是村里的大学生！' },
+  { num:'第一章', name:'大一下', weeks:20, sub:'今年开始考四级！', min:12,
+    intro:'第二个学期，宿舍楼下的花开了。\n比起上学，你更想面向大海，春暖花开。' },
+  { num:'第二章', name:'大二上', weeks:20, sub:'上次学长好像说起一个什么竞赛......', min:18,
+    intro:'听说张三拿奖了，听说李四跟老师搞课题了，\n那我咋办？' },
+  { num:'第三章', name:'大二下', weeks:20, sub:'转学、保研还是就业？', min:18,
+    intro:'世界日新月异，市场天翻地覆' },
+  { num:'第四章', name:'大三上', weeks:20, sub:'得为秋招准备起来了', min:20,
+    intro:'哎呀这个简历还得改改' },
+  { num:'第五章', name:'大三下', weeks:20, sub:'暑期实习怎么办', min:20,
+    intro:'实习是工作的敲门砖' },
+  { num:'决战篇', name:'大四上', weeks:20, sub:'秋招进行时', min:20,
+    intro:'实习年开始了。' },
+  { num:'余韵篇', name:'大四下', weeks:20, sub:'答辩、春招、敢问路在何方', min:10,
+    intro:'最后半年，时间就是金钱' },
   { num:'第二人生', name:'毕业后一年', weeks:20, sub:'秋招二战 / 春招 / 考公 / 考研二战', min:20,
-    intro:'毕业证拿到了，人生还没开始。\n这一年，是最后一次补考。' }
+    intro:'最后一搏。' }
 ];
 
 G.CHAPTER_COUNT = G.CHAPTERS.length;
@@ -1925,15 +1921,15 @@ G.TRANSFER = {
   req:{ gpa:3.4, major:45, money:1500 },
   tiers:[
     { min:85, key:'985',  edu:70, netMul:0.10, repTo:0, mood:-25, delay:2, socialWeeks:3, socialMul:0.3,
-      tag:'platform985', title:'转学成功 · 985', text:'系统里你的学籍变了。\n宿舍在山上，风很大，录取名单上你的名字排在最后一个。' },
+      tag:'platform985', title:'转学成功 · 985', text:'你的背景成为了你的加分项，而不是扣分项。' },
     { min:75, key:'211',  edu:55, netMul:0.20, repTo:0, mood:-20, delay:1, socialWeeks:2, socialMul:0.5,
-      tag:'platform211', title:'转学成功 · 211', text:'你从二本的群里退了出去，\n新同学讨论的东西，你有三分之一听不懂。' },
+      tag:'platform211', title:'转学成功 · 211', text:'新同学讨论的东西你有三分之一听不懂。' },
     { min:65, key:'一本', edu:40, netMul:0.30, repTo:0, mood:-15, delay:1, socialWeeks:2, socialMul:0.5,
-      tag:'platform1', title:'转学成功 · 一本', text:'只提升了一档。\n但至少，「双非」两个字从你的简历上挪开了一点。' },
+      tag:'platform1', title:'转学成功 · 一本', text:'总比“双非”好' },
     { min:55, key:'失败', edu:0,  netMul:1,    repTo:0, mood:-20, delay:0, socialWeeks:0, socialMul:1,
       tag:'transferfail', title:'转学失败', text:'名单上没有你。\n你回到原来的教室，辅导员看了你一眼，什么也没问。' },
     { min:0,  key:'落榜', edu:0,  netMul:1,    repTo:0, mood:-15, delay:0, socialWeeks:0, socialMul:1,
-      tag:'transferfail', title:'直接落榜', text:'笔试就挂了。\n你连面试都没进，报名费就这样变成了一个经验。' }
+      tag:'transferfail', title:'直接落榜', text:'泡汤' }
   ]
 };
 
@@ -2019,8 +2015,8 @@ G.ENERGY_LABELS = [
 G.YEAR_GOALS = [
   {
     id:'gpa', name:'绩点', icon:'📚',
-    desc:'把专业课和绩点拉起来。保研、转学、笔试、毕设答辩都吃这一项。',
-    match:['class','skill','library','cram','transfer']
+    desc:'把专业课和绩点拉起来。保研、笔试、毕设答辩必备。',
+    match:['class','skill','library','cram']
   },
   {
     id:'research', name:'研究', icon:'🔬',
@@ -2029,12 +2025,12 @@ G.YEAR_GOALS = [
   },
   {
     id:'intern', name:'实习', icon:'💼',
-    desc:'去公司。实习占简历分 20%，也是大厂和大四转正的敲门砖。',
+    desc:'实习占简历分的 20%，是大厂和大四转正的敲门砖。',
     match:['internship','social','club','cram','writing']
   },
   {
     id:'startup', name:'创业', icon:'🚀',
-    desc:'攒项目、攒人、攒比赛，为创业线做准备，也能走专利路线。',
+    desc:'项目、人脉、比赛得奖，实现创业梦。',
     match:['project','race','social','lab','writing','patent']
   }
 ];
@@ -2092,8 +2088,8 @@ G.MAJORS = {
     start:{ major:10, contest:5, comm:-5 },
     growth:{ major:1.3, project:1.2 },
     card:'lab',
-    desc:'代码能跑就行，板子能亮就行。\n课表密得像一张网，但手艺是实打实的。',
-    jobNote:'岗位多、门槛硬、面试爱考八股。'
+    desc:'代码能跑就行，板子能亮就行。',
+    jobNote:'据说工科好找工作。'
   },
   humanities:{
     key:'humanities',
@@ -2104,8 +2100,8 @@ G.MAJORS = {
     start:{ comm:10, network:5, major:-5 },
     growth:{ comm:1.3, network:1.2 },
     card:'writing',
-    desc:'课不难，难的是让别人相信你值这个价。\n表达是你的武器，也是你的短板。',
-    jobNote:'岗位泛、竞争大、面试看表达与实习。'
+    desc:'我有文青梦。',
+    jobNote:'hr姐姐和我说了，表达能力比什么都重要。'
   },
   science:{
     key:'science',
@@ -2116,17 +2112,17 @@ G.MAJORS = {
     start:{ major:8, project:5, network:-5 },
     growth:{ major:1.25, project:1.25 },
     card:'research',
-    desc:'公式不会骗人，人会在答辩时骗你。\n往上读是一条路，往出走是另一条。',
-    jobNote:'升学率高，就业看转码或读研。'
+    desc:'公式和老师都在为难我。',
+    jobNote:'天呐！我又有同学弃理从工了！'
   }
 };
 
 G.FAMILY_TIERS = [
-  { key:'tight',  name:'家底紧张', money:1200, desc:'父母在县城开了个小店，学费是借的。', mood:0,
+  { key:'tight',  name:'家底紧张', money:1200, desc:'贷款上学', mood:0,
     startCash:2400, allowance:1200 },
-  { key:'normal', name:'普通家庭', money:1800, desc:'爸妈都是工薪，不富裕也不缺你一双鞋。', mood:2,
+  { key:'normal', name:'普通家庭', money:1800, desc:'平平淡淡才是真', mood:2,
     startCash:3600, allowance:1800 },
-  { key:'ok',     name:'家底宽裕', money:2500, desc:'家里做点生意，说话时腰杆比同学直一点。', mood:4,
+  { key:'ok',     name:'家底宽裕', money:2500, desc:'爸爸妈妈，我毕业回家有公司继承吗？', mood:4,
     startCash:5000, allowance:2500 }
 ];
 
@@ -2148,17 +2144,17 @@ G.ACTIONS = [
   { id:'class', name:'上课 / 刷绩点', icon:'📚', ap:1,
     desc:'专业 +3 · 绩点 +0.05 · 记一条知识',
     fx:{ energy:-10, mood:-2, major:3, gpa:0.05, know:true },
-    text:'你在后排记了半页笔记，剩下半页是明天要交的实验报告。' },
+    text:'老师说坐第一排加分。' },
 
   { id:'skill', name:'自学技能', icon:'⌨️', ap:1,
     desc:'专业 +4 · 记一条知识',
     fx:{ energy:-12, mood:1, major:4, know:true },
-    text:'关掉聊天框，把教程跟着敲了一遍。手指比脑子先记住。' },
+    text:'天王老子来了也做不出这题呀！' },
 
   { id:'project', name:'做项目', icon:'🔧', ap:2,
     desc:'项目 +6',
     fx:{ energy:-20, mood:3, money:-100, project:6 },
-    text:'项目文件夹里多了 47 个 commit，其中 12 个叫「修一下」。' },
+    text:'一夜努力，bug从3个变成了30个。' },
 
   { id:'internship', name:'投实习', icon:'💼', ap:1,
     desc:'发起一次实习面试',
@@ -2184,50 +2180,51 @@ G.ACTIONS = [
   { id:'social', name:'社交', icon:'🤝', ap:1,
     desc:'人脉 +5',
     fx:{ energy:-8, mood:2, money:-80, network:5 },
-    text:'一顿饭、一场球、一次拼单。你在群里终于不再是那个只发「收到」的人。' },
+    text:'妈妈跟我说不要和狐朋狗友玩，我专门和狐朋狗友玩。' },
 
   { id:'club', name:'社团 / 学生会', icon:'🎭', ap:1,
     desc:'沟通 +3 · 声望 +10',
     fx:{ energy:-10, mood:4, comm:3, rep:10 },
-    text:'搬桌子、贴海报、给老师递水。你开始知道一场活动是怎么从零变成照片的。' },
+    text:'什么活动策划案？！没人和我说啊？什么？活动明天就开始了？！' },
 
   { id:'volunteer', name:'志愿服务', icon:'🕊', ap:1,
     desc:'沟通 +2 · 声望 +15',
     fx:{ energy:-12, mood:3, comm:2, rep:15 },
-    text:'签到、扫码、指路。四个小时过去，你说了一百遍「这边走」。' },
+    text:'为党为人民。' },
 
   { id:'parttime', name:'兼职 / 家教', icon:'💰', ap:1,
     desc:'生活费 +500',
     fx:{ energy:-15, mood:-2, money:500 },
-    text:'两个小时一百五。孩子问你这题为什么要这样解，你也不知道怎么解释。' },
+    text:'你们小学生的题怎么比我一个大学生的作业还难。' },
 
   { id:'library', name:'泡图书馆', icon:'🏛', ap:1,
     desc:'专业 +2 · 人脉 +1 · 记一条知识',
     fx:{ energy:-10, mood:1, major:2, network:1, know:true },
-    text:'闭馆音乐响起时你才发现，旁边坐的是同专业的另一个卷王。' },
+    text:'据说旁边坐的是同专业的卷王。' },
 
   { id:'cram', name:'背八股', icon:'🧾', ap:1,
     desc:'专业 +2 · 记一条知识',
     avail:function(s){ return s.chapter >= 4; },
     fx:{ energy:-9, mood:-2, major:2, know:true },
-    text:'面试题 PDF 第 87 页。「这个知识点我昨天见过」，你骗自己。' },
+    text:'等一下，我真学过这个？' },
 
   { id:'transfer', name:'准备转学', icon:'🚪', ap:2,
     desc:'材料 +15% · 专业 +3（仅大二）',
-    avail:function(s){ return (s.chapter === 2 || s.chapter === 3) && !s.transfer.done; },
+    hidden:function(s){ return !s.transfer.inquired; },
+    avail:function(s){ return (s.chapter === 2 || s.chapter === 3) && s.transfer.inquired && !s.transfer.done; },
     fx:{ energy:-15, mood:-5, money:-500, major:3 },
     special:'transfer' },
 
   { id:'rest', name:'休息', icon:'🛌', ap:0,
     desc:'精力 +25 · 心态 +8',
     fx:{ energy:25, mood:8 },
-    text:'睡到中午，点了外卖，看了两集剧。什么都没发生，这很好。' },
+    text:'事已至此，先休息吧。' },
 
   { id:'slack', name:'摆烂', icon:'🫠', ap:0,
     desc:'精力 +15 · 心态 +10 · 错过事件',
     fx:{ energy:15, mood:10 },
     special:'slack',
-    text:'一天很短，刷一下就没了。你甚至不记得刷了什么。' }
+    text:'欸？今天就这么过去了？' }
 ];
 
 /* 专业专属卡 */
@@ -2236,19 +2233,19 @@ G.MAJOR_ACTIONS = {
     id:'lab', name:'进实验室 / 焊板子', icon:'🔌', ap:1,
     desc:'项目 +4 · 专业 +2',
     fx:{ energy:-15, mood:2, money:-80, project:4, major:2 },
-    text:'示波器的波形终于不抖了。凌晨一点，你对着板子笑了一下。'
+    text:'要不毕业就去当电工吧。'
   },
   writing:{
     id:'writing', name:'写稿 / 做账号', icon:'✍️', ap:1,
     desc:'沟通 +4 · 项目 +2',
     fx:{ energy:-10, mood:2, comm:4, project:2 },
-    text:'一篇推文写完，阅读量 213。其中 8 个是同学，剩下的不知道是谁。'
+    text:'好像涨了3个粉丝...等一下，好像是室友。'
   },
   research:{
     id:'research', name:'啃论文 / 进课题组', icon:'📄', ap:2,
     desc:'项目 +5 · 专业 +2 · 记一条知识',
     fx:{ energy:-18, mood:1, project:5, major:2, know:true },
-    text:'公式推导到第三页，你发现自己卡在了大一的线代上。翻开课本，从头再来。'
+    text:'等等...不是大一线代的知识吗。'
   }
 };
 
@@ -2469,898 +2466,478 @@ G.LOVE_COLORS = [
 </script>
 <script>
 /* ===== js/data/events.js ===== */
-/* ============================================================
-   events.js —— 90 个随机事件（80 常规 + 10 隐藏/连锁）
-   ch: 0 大一上 / 1 大一下 / 2 大二上 / 3 大二下
-       4 大三上 / 5 大三下 / 6 大四上 / 7 大四下 / 8 毕业后一年
-   ============================================================ */
 window.G = window.G || {};
 
+/* 90 个随机事件（80 常规 + 10 隐藏/连锁）
+   ch: 0 大一上 / 1 大一下 / 2 大二上 / 3 大二下
+       4 大三上 / 5 大三下 / 6 大四上 / 7 大四下 / 8 毕业后一年 */
 G.events = [
-
-/* ============================================================
-   A. 校园生活 R01–R20
-   ============================================================ */
-{ id:'R01', cat:'校园生活', title:'室友通宵打游戏', ch:[0,1,2,3,4,5,6,7],
-  desc:'凌晨两点，下铺的屏幕还亮着。耳机漏音，像有人在被窝里开演唱会。',
-  opts:[
-    { label:'一起开黑', hint:'心态 +8 · 精力 −15', fx:{ mood:8, energy:-15 },
-      text:'你们打到四点半。第二天早八，你像一条被晒干的鱼。' },
-    { label:'戴上降噪耳机', hint:'心态 −3', fx:{ mood:-3 },
-      text:'耳机是借的，隔音一般。你数到第四百只羊的时候，天亮了。' },
-    { label:'申请换宿舍', hint:'声望 −5 · 人脉 −2', fx:{ rep:-5, network:-2 },
-      text:'新宿舍很安静，也很冷。没人问你为什么搬过来。' }
-  ]},
-
-{ id:'R02', cat:'校园生活', title:'老师点名', ch:[0,1,2,3,4,5,6,7],
-  desc:'点名的声音从讲台传过来，正好停在你名字上。你人不在教室。',
-  opts:[
-    { label:'自己答到，从后门溜进去', hint:'专业 +2', fx:{ major:2, mood:-2 },
-      text:'你猫着腰从后门进去，坐下的瞬间，老师正好抬头看了你一眼。' },
-    { label:'让室友替你喊', hint:'70% 蒙混过关', roll:{ p:0.7,
-        ok:{ fx:{ mood:2, network:1 }, text:'室友捏着嗓子喊了一声「到」。老师没抬头。' },
-        no:{ fx:{ gpa:-0.1, mood:-5, weak:'课堂出勤' }, text:'他喊得太大声，全班都笑了。老师记住了你的名字。' } } }
-  ]},
-
-{ id:'R03', cat:'校园生活', title:'学长分享会', ch:[0,1,2,3,4,5], cond:function(s){ return s.stats.network >= 30; },
-  desc:'海报上写着「保研与就业经验分享」。主讲人是你认识的一个学长。',
-  opts:[
-    { label:'去听，顺便加个微信', hint:'人脉 +5 · 记一条知识', fx:{ network:5, energy:-5, know:true },
-      text:'学长讲了一小时，最后十分钟才说重点：大二一定要进一次实验室。' },
-    { label:'不去了，宿舍里躺着', hint:'精力 +5', fx:{ energy:5 },
-      text:'你在宿舍刷到了一个更长的分享帖，但只看了标题。' }
-  ]},
-
-{ id:'R04', cat:'校园生活', title:'图书馆遇贵人', ch:[0,1,2,3,4,5], weight:0.6,
-  desc:'闭馆前十分钟，你旁边坐下一个人，翻开一本你看不懂的书。',
-  opts:[
-    { label:'搭话，问问这是什么方向', hint:'人脉 +15', fx:{ network:15, mood:3 },
-      text:'他是隔壁课题组的博士，聊完加了微信。他说以后缺人做数据可以找你。' },
-    { label:'继续看自己的书', hint:'专业 +2', fx:{ major:2 },
-      text:'你写完了两页题，他在你旁边写满了一整张草稿纸。' }
-  ]},
-
-{ id:'R05', cat:'校园生活', title:'兼职被骗', ch:[0,1,2,3,4,5,6], weight:0.65,
-  desc:'群里发的兼职：一天两百，先交三百押金。「做满一周退」。',
-  opts:[
-    { label:'报警，把聊天记录交上去', hint:'生活费 −300 · 心态 −6', fx:{ money:-300, mood:-6, comm:2 },
-      text:'警察说金额太小，登记一下。你回宿舍把那个群退了，顺手举报。' },
-    { label:'算了，当交学费', hint:'生活费 −300 · 心态 −10', fx:{ money:-300, mood:-10 },
-      text:'你没告诉任何人。第二天群里换了头像，还在发同样的活。' }
-  ]},
-
-{ id:'R06', cat:'校园生活', title:'期末通宵', ch:[0,1,2,3,4,5,6,7], cond:function(s){ return s.week >= 16; },
-  desc:'复习资料还剩 43 页，现在是凌晨一点，考试在八点半。',
-  opts:[
-    { label:'通宵刷完', hint:'精力 −40 · 专业 +5', fx:{ energy:-40, major:5, mood:-3, know:true },
-      text:'你喝了两罐速溶咖啡，考完走出考场，手还在抖。' },
-    { label:'睡觉，明天赌一把', hint:'精力 +10 · 绩点 −0.1', fx:{ energy:10, gpa:-0.1, mood:2 },
-      text:'你睡得很沉。醒来后翻到的那道大题，刚好没看。' }
-  ]},
-
-{ id:'R07', cat:'校园生活', title:'挂科预警', ch:[0,1,2,3,4,5,6,7], cond:function(s){ return s.week >= 16; },
-  desc:'教务系统里，那门课的成绩栏是空的。辅导员在群里发了补考安排。',
-  opts:[
-    { label:'找老师问问还有没有补救', hint:'需人脉 40', req:{ network:40 }, fx:{ money:-100, gpa:0.05, comm:2 },
-      text:'老师翻了翻你的平时分，说「卷面再差一点就麻烦了」。你连说了三声谢谢。' },
-    { label:'认命，准备补考', hint:'挂科标签', fx:{ tag:'挂科', tagType:'negative', mood:-12, weak:'专业基础课' },
-      text:'成绩出来了，52。你在宿舍坐了很久，然后开始查补考时间。' }
-  ]},
-
-{ id:'R08', cat:'校园生活', title:'舍友矛盾', ch:[0,1,2,3,4,5,6,7],
-  desc:'你的毛巾被拿去擦桌子了。这不是第一次。',
-  opts:[
-    { label:'当面说清楚', hint:'沟通 +5', fx:{ comm:5, mood:2 },
-      text:'你说得不算客气，但他听懂了。第二天，你的毛巾挂在原来的位置。' },
-    { label:'冷战，各过各的', hint:'心态 −5', fx:{ mood:-5 },
-      text:'宿舍安静了半个月。没人再借东西，也没人再说话。' },
-    { label:'搬出去住', hint:'生活费 −500 · 心态 +4', fx:{ money:-500, mood:4, energy:6 },
-      text:'租的房子很小，但门一关，整个世界都是你的。' }
-  ]},
-
-{ id:'R09', cat:'校园生活', title:'体测', ch:[0,1,2,3,4],
-  desc:'一千米，四分零五秒及格。你上一次跑步是上学期。',
-  opts:[
-    { label:'硬跑', hint:'精力 −20 · 声望 +5', fx:{ energy:-20, rep:5, mood:-2 },
-      text:'最后一百米你几乎是走完的。过线那一刻，肺部在烧。' },
-    { label:'找人代跑', hint:'30% 被抓', roll:{ p:0.7,
-        ok:{ fx:{ money:-100, mood:2 }, text:'一个体育生替你跑完，成绩还不错。' },
-        no:{ fx:{ rep:-10, gpa:-0.1, mood:-8 }, text:'刷脸识别没通过。辅导员在班会上点了你的名。' } } }
-  ]},
-
-{ id:'R10', cat:'校园生活', title:'电动车被偷', ch:[0,1,2,3,4,5],
-  desc:'车棚里那个位置空了。锁还在，只是车没了。',
-  opts:[
-    { label:'认栽，再买一辆二手的', hint:'生活费 −800', fx:{ money:-800, mood:-6 },
-      text:'二手市场里你挑了最便宜的一辆。骑回宿舍的路上，你一直回头看。' },
-    { label:'报警、调监控，耗掉一个下午', hint:'行动点 −1 · 心态 −3', fx:{ ap:-1, mood:-3, comm:2 },
-      text:'监控拍到一个人推走了它，脸很模糊。警察说等消息，你知道不会有了。' },
-    { label:'借室友的车骑', hint:'人脉 −3', fx:{ network:-3, mood:1, money:-100 },
-      text:'骑了三天，室友开始说「今天我也要用」。你把车还了。' }
-  ]},
-
-{ id:'R11', cat:'校园生活', title:'食堂涨价', ch:[0,1,2,3,4,5,6,7],
-  desc:'一荤一素从九块涨到十二。窗口上贴了张 A4 纸，字很小。',
-  opts:[
-    { label:'忍着，少吃一个菜', hint:'生活费 −100 · 心态 −2', fx:{ money:-100, mood:-2, energy:-3 },
-      text:'你开始研究哪家的米饭给得多。这个技能以后会用上。' },
-    { label:'在意见箱投诉', hint:'声望 +5 · 沟通 +2', fx:{ rep:5, comm:2, mood:1 },
-      text:'一周后价格没变，但多了一个「学生套餐」，便宜两块。' }
-  ]},
-
-{ id:'R12', cat:'校园生活', title:'宿舍断电', ch:[0,1,2,3,4,5,6],
-  desc:'晚上十点半，整层楼黑了。有人喊了一嗓子，然后是一阵笑。',
-  opts:[
-    { label:'去交电费', hint:'行动点 −1 · 精力 −5', fx:{ ap:-1, energy:-5, mood:1 },
-      text:'充值机在三号楼。回来的时候，室友已经点好了蜡烛，像在过生日。' },
-    { label:'摸黑洗漱，早点睡', hint:'精力 −10 · 心态 −3', fx:{ energy:-10, mood:-3 },
-      text:'你在黑暗里撞到了床脚。疼得说不出话。' }
-  ]},
-
-{ id:'R13', cat:'校园生活', title:'抢课失败', ch:[0,1,2,3,4,5,6], cond:function(s){ return s.week <= 3; },
-  desc:'选课系统在开放的第一秒就卡住了。刷新之后，好课全没了。',
-  opts:[
-    { label:'蹲点捡漏，守了三个小时', hint:'行动点 −1 · 专业 +2', fx:{ ap:-1, major:2, mood:-2 },
-      text:'有人退课，你抢到了一个还行的老师。三个小时换来一学期。' },
-    { label:'算了，剩下哪门选哪门', hint:'专业 −2 · 心态 +2', fx:{ major:-2, mood:2 },
-      text:'你选到了一门 8 点的早课。整个学期你都在迟到。' }
-  ]},
-
-{ id:'R14', cat:'校园生活', title:'社团招新被拉', ch:[0],
-  desc:'百团大战，学长把传单塞到你手里，说「来我们这儿，包你学到东西」。',
-  opts:[
-    { label:'加一个', hint:'声望 +10 · 沟通 +2', fx:{ rep:10, comm:2, energy:-8 },
-      text:'第一次例会在教学楼 404。二十个人，两张桌子，聊到十点。' },
-    { label:'礼貌拒绝', hint:'精力 +5', fx:{ energy:5 },
-      text:'你说最近有点忙。学长说没事，加了微信，后来再没说过话。' }
-  ]},
-
-{ id:'R15', cat:'校园生活', title:'军训标兵', ch:[0], cond:function(s){ return s.week <= 4; },
-  desc:'教官问：谁想当标兵。队列里没人出声，风把旗子吹得很响。',
-  opts:[
-    { label:'举手', hint:'声望 +20 · 精力 −20', fx:{ rep:20, energy:-20, comm:3 },
-      text:'你在太阳底下多站了两个小时。照片贴在公告栏上，你妈看到了。' },
-    { label:'混在队伍里', hint:'心态 +3 · 精力 +5', fx:{ mood:3, energy:5 },
-      text:'你站在第三排，动作不算标准，但也没人看你。' }
-  ]},
-
-{ id:'R16', cat:'校园生活', title:'校园歌手赛', ch:[0,1],
-  desc:'报名表贴在食堂门口。你高中时在 KTV 被夸过。',
-  opts:[
-    { label:'报名', hint:'沟通 +5 · 1% 出圈', roll:{ p:0.35,
-        ok:{ fx:{ comm:6, rep:12, mood:10 }, text:'你进了复赛。室友在台下举着手机，喊得比你还大声。' },
-        no:{ fx:{ comm:5, mood:3 }, text:'你唱到副歌破了音。下台后，有人说「挺有勇气的」。' } } },
-    { label:'当观众', hint:'心态 +3', fx:{ mood:3 },
-      text:'你在最后一排看完全场。散场时你哼着冠军唱的那首歌。' }
-  ]},
-
-{ id:'R17', cat:'校园生活', title:'运动会', ch:[0,1,2,3,4],
-  desc:'班里报不满项目，班长在群里连发了三条「还差一个人」。',
-  opts:[
-    { label:'报个 4×100', hint:'精力 −25 · 声望 +20', fx:{ energy:-25, rep:20, mood:4 },
-      text:'你们跑了第三名。冲线时你摔了一跤，膝盖上留了块疤。' },
-    { label:'去后勤搬水', hint:'人脉 +5', fx:{ network:5, energy:-8 },
-      text:'一天搬了四十箱水。运动员都记住了你的名字。' },
-    { label:'请假', hint:'心态 +2', fx:{ mood:2 },
-      text:'你在宿舍睡了一整天。楼下的广播隔着窗子传进来，很热闹。' }
-  ]},
-
-{ id:'R18', cat:'校园生活', title:'旧书摊淘到宝', ch:[0,1,2,3,4,5],
-  desc:'跳蚤市场，一本专业书只要五十。扉页上有前主人的笔记。',
-  opts:[
-    { label:'买下', hint:'生活费 −50 · 专业 +3 · 记一条知识', fx:{ money:-50, major:3, know:true },
-      text:'笔记写得比书本身好。你顺着他的批注，看懂了两章。' },
-    { label:'翻完放下', hint:'心态 +1', fx:{ mood:1 },
-      text:'你记住了那本书的样子，以后在图书馆又借了一次。' }
-  ]},
-
-{ id:'R19', cat:'校园生活', title:'同学借笔记', ch:[0,1,2,3,4,5],
-  desc:'「你上课记的笔记能借我拍一下吗？就几页。」',
-  opts:[
-    { label:'借', hint:'人脉 +5', fx:{ network:5 },
-      text:'他拍完，第二天给你带了杯奶茶。笔记在班里传了一圈。' },
-    { label:'不借', hint:'人脉 −3 · 心态 +2', fx:{ network:-3, mood:2 },
-      text:'他说「哦，算了」。之后小组作业分组时，你没有和他一组。' }
-  ]},
-
-{ id:'R20', cat:'校园生活', title:'宿舍停电夜聊', ch:[0,1,2,3,4,5],
-  desc:'没有网，四个人躺在床上，聊起以后想干什么。',
-  opts:[
-    { label:'说点真心话', hint:'心态 +8 · 人脉 +3 · 精力 −10', fx:{ mood:8, network:3, energy:-10 },
-      text:'你说你想去大厂。上铺说他想考公。下铺说他想回家开店。\n你们都没笑。' },
-    { label:'说两句场面话，早点睡', hint:'精力 +5', fx:{ energy:5, mood:1 },
-      text:'你说「以后再说吧」。上铺「嗯」了一声。\n十分钟后，宿舍安静了。' }
-  ]},
-
-/* ============================================================
-   B. 学业与考试 R21–R35
-   ============================================================ */
-{ id:'R21', cat:'学业考试', title:'小组作业被拖累', ch:[0,1,2,3,4,5],
-  desc:'明天交，文档里只有你的名字和你写的两段。',
-  opts:[
-    { label:'一个人全包', hint:'精力 −20 · 专业 +4', fx:{ energy:-20, major:4, mood:-4 },
-      text:'你写到凌晨三点。作业拿了 A，组员在群里发了个「辛苦了」。' },
-    { label:'群里撕破脸', hint:'人脉 −5 · 心态 +3', fx:{ network:-5, mood:3, comm:1 },
-      text:'你把截图发了出来。老师看到了，组员也看到了。分数没变。' },
-    { label:'摆烂，交半成品', hint:'绩点 −0.1 · 心态 +4', fx:{ gpa:-0.1, mood:4 },
-      text:'你们组拿了 C。你心里居然有点轻松。' }
-  ]},
-
-{ id:'R22', cat:'学业考试', title:'老师给划重点', ch:[0,1,2,3,4,5],
-  desc:'「这节课很重要，来的人有福了。」后排的椅子在响。',
-  opts:[
-    { label:'去听', hint:'专业 +3 · 记一条知识', fx:{ major:3, energy:-5, know:true },
-      text:'他划了整整一章。你记了下来，考场上发现真的只有这些。' },
-    { label:'不去，自己复习', hint:'精力 +3 · 心态 +2', fx:{ energy:3, mood:2 },
-      text:'你按自己的节奏看完了教材。有两道大题，恰好避开了。' }
-  ]},
-
-{ id:'R23', cat:'学业考试', title:'论文查重', ch:[0,1,2,3,4,5,6,7], cond:function(s){ return s.chapter >= 6; },
-  desc:'知网一次 100 块。室友说他查了四次才过。',
-  opts:[
-    { label:'提前查，一次改到位', hint:'生活费 −100 · 安全', fx:{ money:-100, major:2 },
-      text:'重复率 12%。你熬了一个通宵把它压到 8%，心里踏实了。' },
-    { label:'赌一把，直接交', hint:'20% 延毕风险', roll:{ p:0.8,
-        ok:{ fx:{ money:100, mood:3 }, text:'重复率压线过了。你请自己吃了顿好的。' },
-        no:{ fx:{ tag:'延毕', tagType:'negative', mood:-20, delay:1 }, text:'重复率 31%。导师的电话打过来时，你正在食堂排队。' } } }
-  ]},
-
-{ id:'R24', cat:'学业考试', title:'转专业机会', ch:[1], cond:function(s){ return s.gpa >= 3.0; },
-  desc:'教务处发了通知：本周内提交转专业申请，绩点 3.0 以上可报。',
-  opts:[
-    { label:'申请，换个专业', hint:'专业 +3 · 心态 −4', fx:{ major:3, mood:-4, comm:2 },
-      text:'面试问了三个问题，你答得一般。名单出来那天，你在上面。' },
-    { label:'不转了，读下去', hint:'心态 +5', fx:{ mood:5 },
-      text:'你把通知截图存了下来，然后关掉。三年后再看，也没什么感觉。' }
-  ]},
-
-{ id:'R25', cat:'学业考试', title:'四级成绩出来了', ch:[1,2],
-  desc:'查分页面加载了很久。宿舍里四个人挤在一个屏幕前。',
-  opts:[
-    { label:'查分', hint:'约 62% 通过', roll:{ p:0.62,
-        ok:{ fx:{ tag:'四级已过', tagType:'normal', mood:8, know:'四级词汇' }, text:'436。过了，虽然不高，但过了。你在阳台上给家里打了个电话。' },
-        no:{ fx:{ mood:-6, weak:'英语听力' }, text:'423。差两分。你把页面刷新了三次，数字没变。' } } },
-    { label:'不看，等别人告诉我', hint:'心态 −2', fx:{ mood:-2 },
-      text:'室友念了你的分数。你「哦」了一声，去洗了个脸。' }
-  ]},
-
-{ id:'R26', cat:'学业考试', title:'六级成绩', ch:[2], cond:function(s){ return s.chapter === 2; },
-  desc:'六级报名费 30，考场在东区。听力开始前，你发现没带耳机。',
-  opts:[
-    { label:'硬着头皮考完', hint:'约 42% 通过', roll:{ p:0.42,
-        ok:{ fx:{ tag:'六级已过', tagType:'normal', mood:8 }, text:'452。低空飞过。你截图发了朋友圈，配文只有一个句号。' },
-        no:{ fx:{ tag:'六级未过', tagType:'negative', mood:-6 }, text:'398。你决定大三再考一次，后来没考。' } } },
-    { label:'跟监考老师借', hint:'沟通 +3 · 通过率略降', roll:{ p:0.3,
-        ok:{ fx:{ tag:'六级已过', tagType:'normal', mood:6, comm:3 }, text:'老师翻出一台备用机，你考了 431。' },
-        no:{ fx:{ mood:-8, comm:2 }, text:'老师说没有多的，你只能靠猜。成绩出来，差了 20 分。' } } }
-  ]},
-
-{ id:'R27', cat:'学业考试', title:'计算机二级', ch:[2,3],
-  desc:'报名费 90，考试费 120，教材 45。辅导班的人说「不报班很难过」。',
-  opts:[
-    { label:'自己刷题考', hint:'行动点 −1 · 约 65% 通过', fx:{ ap:-1, mood:-2 }, roll:{ p:0.65,
-        ok:{ fx:{ tag:'计算机二级', tagType:'normal', major:2 }, text:'及格线上多两分。证书下来那天，你差点没认出来自己的名字。' },
-        no:{ fx:{ money:-90, mood:-5 }, text:'差四分。考场外有人在卖「保过班」，你看了很久。' } } },
-    { label:'不考了', hint:'心态 +2', fx:{ mood:2 },
-      text:'你把报名页面关了。这件事在你心里挂了三年。' }
-  ]},
-
-{ id:'R28', cat:'学业考试', title:'奖学金公示', ch:[2,3], cond:function(s){ return s.gpa >= 3.3; },
-  desc:'公示栏上贴了一张红纸，从一等奖到三等奖，一共三十七个名字。',
-  opts:[
-    { label:'去看', hint:'约 40% 获奖', roll:{ p:0.4,
-        ok:{ fx:{ tag:'奖学金', tagType:'soft', money:2000, mood:10, rep:8 }, text:'三等奖，两千。你妈让你把证书拍给她，她拿去给亲戚看。' },
-        no:{ fx:{ mood:-10 }, text:'名单上没有你。你算了算绩点，差了 0.03。' } } },
-    { label:'不看了', hint:'心态 +2', fx:{ mood:2 },
-      text:'室友回来说他拿了二等。你说厉害，然后翻了个身。' }
-  ]},
-
-{ id:'R29', cat:'学业考试', title:'入党申请', ch:[1,2],
-  desc:'班里只有一个名额。辅导员说，想交申请书的这周内交。',
-  opts:[
-    { label:'提交申请', hint:'开启四学期流程', fx:{ flag:'partyApply', mood:3, comm:1 },
-      text:'你写了三千字。写到「为人民服务」的时候，笔停了一下。' },
-    { label:'不提交', hint:'心态 +2', fx:{ mood:2 },
-      text:'你觉得这件事离你很远。三年后，考公岗位表上的「党员优先」让你愣了一下。' }
-  ]},
-
-{ id:'R30', cat:'学业考试', title:'入党推优', ch:[2,3], cond:function(s){ return s.flags.partyApply; },
-  desc:'推优投票在下周。班长的意思是，希望「大家多支持」。',
-  opts:[
-    { label:'挨个拉票', hint:'人脉 −2 · 成功率高', fx:{ network:-2, comm:3 }, roll:{ p:0.8,
-        ok:{ fx:{ tag:'入党积极分子', tagType:'soft', mood:6, rep:5 }, text:'你高票通过。有人在背后说你会来事，你听见了。' },
-        no:{ fx:{ mood:-6, rep:-3 }, text:'票数第二。班长安慰你，说下次还有机会。' } } },
-    { label:'公平竞争，不拉票', hint:'约 50% 通过', roll:{ p:0.5,
-        ok:{ fx:{ tag:'入党积极分子', tagType:'soft', mood:8 }, text:'你靠平时表现过了。这次你没欠任何人。' },
-        no:{ fx:{ mood:-5 }, text:'差三票。你把这件事记在了本子上。' } } }
-  ]},
-
-{ id:'R31', cat:'学业考试', title:'老师推荐信', ch:[4,5], cond:function(s){ return s.stats.network >= 50; },
-  desc:'保研、出国、实习都要推荐信。你想到了那位给过你高分的老师。',
-  opts:[
-    { label:'当面去求', hint:'沟通 +3 · 人脉 −2', fx:{ comm:3, network:-2, mood:2 },
-      text:'他问了你的规划，然后说「可以写，但你要自己想清楚」。' },
-    { label:'自己写，拿去让他签字', hint:'风险 · 约 60% 顺利', roll:{ p:0.6,
-        ok:{ fx:{ comm:4, mood:4 }, text:'他扫了一眼，签了。说下次别写得这么满。' },
-        no:{ fx:{ mood:-8, rep:-4 }, text:'他看完，把纸推回来说：「这不是我了解的你。」' } } }
-  ]},
-
-{ id:'R32', cat:'学业考试', title:'延毕通知', ch:[4,5,6,7], cond:function(s){
-      return s.tags.some(function(t){ return t.name === '挂科'; }) && s.delaySemesters === 0; },
-  desc:'教务处的电话打来时，你正在食堂。对方说：你的学分不够，可能延毕。',
-  opts:[
-    { label:'去求情，看看能不能补', hint:'沟通 +3 · 心态 −15', fx:{ comm:3, mood:-15, tag:'延毕', tagType:'negative', delay:1,
-        text:'老师说这学期补修一门，能赶上。你松了一口气，又没完全松。' } },
-    { label:'接受，多读一年', hint:'延毕 · 心态 −10', fx:{ tag:'延毕', tagType:'negative', mood:-10, delay:1 },
-      text:'你给家里打电话，说你晚一年毕业。你妈沉默了一会儿，说：那就多读一年。' }
-  ]},
-
-{ id:'R33', cat:'学业考试', title:'补考', ch:[2,3,4,5,6,7], cond:function(s){
-      return s.tags.some(function(t){ return t.name === '挂科'; }); },
-  desc:'补考安排在下周三晚上。复习资料是去年的，题型可能变了。',
-  opts:[
-    { label:'认真复习一周', hint:'行动点 −1 · 80% 通过', fx:{ ap:-1, energy:-10 }, roll:{ p:0.8,
-        ok:{ fx:{ mood:6, major:2 }, text:'六十二分。你把成绩单看了三遍，然后去吃了一碗面。' },
-        no:{ fx:{ mood:-12, weak:'专业基础课' }, text:'五十八。老师说他也帮不了你。' } } },
-    { label:'交钱重修', hint:'生活费 −500', fx:{ money:-500, mood:-4 },
-      text:'重修班在周六早上八点。你去了三次，剩下五次签到是室友帮的。' }
-  ]},
-
-{ id:'R34', cat:'学业考试', title:'转学谣言', ch:[2], cond:function(s){ return s.stats.network >= 25 && !s.transfer.done; },
-  desc:'群里有人说，今年转学名额只给「有关系的人」。发消息的人自己也没报名。',
-  opts:[
-    { label:'信了，不折腾', hint:'行动点 −1 · 心态 −5', fx:{ ap:-1, mood:-5 },
-      text:'你把准备好的材料塞回抽屉。两周后，你听说隔壁班有人转成了。' },
-    { label:'去查证，找学长问清楚', hint:'人脉 −2 · 拿到真情报', fx:{ network:-2, mood:2, flag:'transferIntel' },
-      text:'学长把去年的名额表发给你。你发现群里那个人，连报名系统都没打开过。' }
-  ]},
-
-{ id:'R35', cat:'学业考试', title:'新室友是学霸', ch:[2,3,4,5,6,7], cond:function(s){
-      return s.transfer.done && s.transfer.result && s.transfer.result !== '失败' && s.transfer.result !== '落榜'; },
-  desc:'新宿舍的室友，书架上摆着三本英文原版教材，作息精确到分钟。',
-  opts:[
-    { label:'抱大腿，跟着他的节奏走', hint:'专业 +5 · 精力 −8', fx:{ major:5, energy:-8, network:3 },
-      text:'他给你列了书单。你只看完了第一本，但已经比过去一年学得多。' },
-    { label:'独来独往', hint:'心态 −3', fx:{ mood:-3 },
-      text:'你们保持礼貌的距离。他早出晚归，你也早出晚归，只是去的地方不一样。' }
-  ]},
-
-/* ============================================================
-   C. 社团与活动 R36–R47
-   ============================================================ */
-{ id:'R36', cat:'社团活动', title:'社团换届', ch:[3,4],
-  desc:'社长毕业了。群里在讨论谁来接班，没人说话。',
-  opts:[
-    { label:'竞选社长', hint:'声望 +30 · 精力 −15', fx:{ rep:30, energy:-15, comm:4, mood:4 },
-      text:'你成了社长。第一次例会上，你发现预算表是空的，人也是。' },
-    { label:'退社', hint:'精力 +10 · 心态 +3', fx:{ energy:10, mood:3 },
-      text:'你把社服洗干净叠好，还给了社长。他说留着吧，你也没再穿过。' }
-  ]},
-
-{ id:'R37', cat:'社团活动', title:'学生会官僚气', ch:[0,1,2,3,4,5],
-  desc:'一份活动的审批单要盖五个章。你去第四个办公室时，对方说「领导不在」。',
-  opts:[
-    { label:'忍着，继续跑', hint:'沟通 +2 · 精力 −8', fx:{ comm:2, energy:-8 },
-      text:'第五个章盖下来的时候，天已经黑了。活动还是办了。' },
-    { label:'当场怼回去', hint:'声望 −5 · 心态 +5', fx:{ rep:-5, mood:5, comm:1 },
-      text:'你把单子拍在桌上，说「那我就不办了」。对方愣住了，章还是盖了。' }
-  ]},
-
-{ id:'R38', cat:'社团活动', title:'活动拉赞助', ch:[1,2,3,4],
-  desc:'活动预算差了三千。部长说：你去商业街跑一跑。',
-  opts:[
-    { label:'一家一家跑', hint:'人脉 +6 · 精力 −15 · 生活费 +150', fx:{ network:6, energy:-15, money:150, comm:2 },
-      text:'你被拒绝了十一次。第十二家给了八百，条件是横幅上印他们的名字。' },
-    { label:'算了，让活动缩水', hint:'声望 −3', fx:{ rep:-3, mood:1 },
-      text:'活动从三小时缩到一小时。来的人比预想的少，也没人抱怨。' }
-  ]},
-
-{ id:'R39', cat:'社团活动', title:'十佳歌手决赛', ch:[1,2],
-  desc:'决赛在体育馆，门票免费，但要提前排队。',
-  opts:[
-    { label:'去排队看', hint:'心态 +5 · 精力 −5', fx:{ mood:5, energy:-5 },
-      text:'你挤在人群里，跟着唱完了整首。散场时嗓子哑了。' },
-    { label:'不去，回去干活', hint:'专业 +2', fx:{ major:2 },
-      text:'你在自习室听见远处的音响。十点半，声音停了。' }
-  ]},
-
-{ id:'R40', cat:'社团活动', title:'志愿时长不够', ch:[1,2,3,4,5,6],
-  desc:'系统显示你还差 12 个小时。评优和保研都要看这个。',
-  opts:[
-    { label:'周末补满', hint:'行动点 −1 · 声望 +10', fx:{ ap:-1, rep:10, energy:-10, comm:2 },
-      text:'你在社区中心搬了两天物资。盖章的时候，阿姨说「小伙子不错」。' },
-    { label:'不补了', hint:'保研扣分', fx:{ mood:3, flag:'volunteerShort' },
-      text:'你把这件事拖到了毕业。后来保研资格审核，卡在了这一栏。' }
-  ]},
-
-{ id:'R41', cat:'社团活动', title:'支教招募', ch:[4], cond:function(s){ return s.chapter === 4; },
-  desc:'「西部计划」的宣讲会，海报上一句话：用一年时间，做一件记得很久的事。',
-  opts:[
-    { label:'报名', hint:'延毕一年 · 硬软标签', fx:{ tag:'支教', tagType:'soft', delay:1, mood:10, comm:6, rep:15, flag:'volunteerTeach' },
-      text:'名单公示那天，你妈问你去一年图什么。你说不出理由，但你没改主意。' },
-    { label:'不报，专心秋招', hint:'心态 +2', fx:{ mood:2 },
-      text:'你听完宣讲会就出来了。海报在公告栏上贴了整个学期。' }
-  ]},
-
-{ id:'R42', cat:'社团活动', title:'社团经费被贪', ch:[1,2,3,4],
-  desc:'账本上买了一百支笔，仓库里只有十二支。',
-  opts:[
-    { label:'举报', hint:'声望 +5 · 人脉 −5', fx:{ rep:5, network:-5, mood:3 },
-      text:'调查组来了。社长被撤了，社团也因此被盯上了一个学期。' },
-    { label:'沉默', hint:'心态 −3', fx:{ mood:-3, money:100 },
-      text:'你什么都没说，但从此不再碰账本。有人请你喝了杯奶茶。' }
-  ]},
-
-{ id:'R43', cat:'社团活动', title:'活动彩排冲突', ch:[1,2,3,4,5],
-  desc:'彩排定在周四下午，正好是你唯一不点名的专业课。',
-  opts:[
-    { label:'跟部长请假', hint:'声望 −3', fx:{ rep:-3, mood:2 },
-      text:'部长说「行吧」。彩排那天你缺席，走位乱了一次。' },
-    { label:'翘课去彩排', hint:'专业 −2 · 沟通 +2', fx:{ major:-2, comm:2, rep:5 },
-      text:'演出很顺利。那节课的老师点了名，你被记了一次旷课。' }
-  ]},
-
-{ id:'R44', cat:'社团活动', title:'迎新晚会', ch:[2,3],
-  desc:'学院迎新晚会，缺一个能上台的人。',
-  opts:[
-    { label:'上台表演', hint:'沟通 +5 · 声望 +10', fx:{ comm:5, rep:10, energy:-12, mood:6 },
-      text:'灯打在你脸上的时候，你脑子里一片空白。但你开口了，下面有人鼓掌。' },
-    { label:'当观众', hint:'心态 +3', fx:{ mood:3 },
-      text:'你坐在第七排，看别人发光。手里的荧光棒举了一半。' }
-  ]},
-
-{ id:'R45', cat:'社团活动', title:'校友返校分享', ch:[4,5],
-  desc:'一位毕业十年的学长回来讲座。PPT 第一页写着：我现在在做招聘。',
-  opts:[
-    { label:'去听，散场后追出去', hint:'人脉 +6 · 内推线索', fx:{ network:6, know:true, mood:3 },
-      text:'他给了你一张名片，说「到时候把简历发我」。名片在钱包里放了两年。' },
-    { label:'不去', hint:'精力 +4', fx:{ energy:4 },
-      text:'你觉得十年后的事太远了。两年后你想起这场讲座，有点后悔。' }
-  ]},
-
-{ id:'R46', cat:'社团活动', title:'创业社团招人', ch:[2,3],
-  desc:'一个叫「创客空间」的社团在招人，宣传语是「在这里，你会遇到未来的合伙人」。',
-  opts:[
-    { label:'加入', hint:'项目 +3 · 人脉 +3 · 创业线前置', fx:{ project:3, network:3, flag:'startupClub', mood:3 },
-      text:'第一次活动是分组做商业计划书。你们组的项目，最后只活了三周。' },
-    { label:'不加入', hint:'精力 +3', fx:{ energy:3 },
-      text:'你觉得这些人说话太像 PPT 了。' }
-  ]},
-
-{ id:'R47', cat:'社团活动', title:'社团被解散', ch:[2,3,4,5,6],
-  desc:'因为连续两年没交活动材料，社团被注销了。群公告写着「感谢相遇」。',
-  opts:[
-    { label:'在群里说点什么', hint:'心态 +2 · 人脉 +2', fx:{ mood:2, network:2, rep:-10 },
-      text:'你发了一段很长的话。有人回了个「抱抱」，然后群就静音了。' },
-    { label:'退群', hint:'心态 −5 · 声望 −10', fx:{ mood:-5, rep:-10 },
-      text:'你点开群设置，滑到最下面，点了「删除并退出」。' }
-  ]},
-
-/* ============================================================
-   D. 情感与家庭 R48–R57
-   ============================================================ */
-{ id:'R48', cat:'情感家庭', title:'表白 / 被表白', ch:[0,1,2,3,4,5], love:true, cond:function(s){ return !s.romance; },
-  desc:'晚上十点，一条消息：在吗？我有话想跟你说。',
-  opts:[
-    { label:'接受', hint:'心态 +15 · 每周少一点时间', fx:{ mood:15, energy:-5, flag:'romance' },
-      text:'你们在一起了。回宿舍的路上你一直在笑，室友问你笑什么。' },
-    { label:'拒绝', hint:'心态 −5', fx:{ mood:-5 },
-      text:'你说了抱歉。对方回了个「没事」，之后再没找过你。' },
-    { label:'装傻，岔开话题', hint:'心态 +2 · 人脉 −2', fx:{ mood:2, network:-2 },
-      text:'你们聊了一晚上别的。第二天见面，都当什么都没发生。' }
-  ]},
-
-{ id:'R49', cat:'情感家庭', title:'恋爱脑', ch:[1,2,3,4,5], love:true, cond:function(s){ return s.romance; },
-  desc:'「周六陪我去看展嘛。」周六你本来约了组会。',
-  opts:[
-    { label:'陪对象', hint:'心态 +5 · 项目 −2', fx:{ mood:5, project:-2, money:-150 },
-      text:'展很好看。组会你请了假，队友在群里发了三个问号。' },
-    { label:'搞事业', hint:'心态 −5 · 项目 +2', fx:{ mood:-5, project:2 },
-      text:'你去了组会。晚上收到一条消息：「你好像很忙。」' }
-  ]},
-
-{ id:'R50', cat:'情感家庭', title:'分手', ch:[1,2,3,4,5,6], love:true, cond:function(s){ return s.romance; },
-  desc:'「我们好像不太合适。」这句话你其实早有预感。',
-  opts:[
-    { label:'挽回', hint:'生活费 −200 · 心态 +5', fx:{ money:-200, mood:5, flag:'romance' },
-      text:'你买了花，在楼下站了一个小时。她下来了，你们又撑了三个月。' },
-    { label:'接受，各走各路', hint:'心态 −20', fx:{ mood:-20, romance:false, tag:'失恋', tagType:'normal', energy:-10 },
-      text:'你把她送的东西收进一个纸箱，塞到床底。很久以后才扔。' }
-  ]},
-
-{ id:'R51', cat:'情感家庭', title:'异地恋', ch:[2,3,4,5], love:true, cond:function(s){ return s.romance; },
-  desc:'她在另一个城市实习。一个月见一次，来回高铁四百八。',
-  opts:[
-    { label:'继续跑', hint:'生活费 −500 · 心态 −3', fx:{ money:-500, mood:-3, energy:-8 },
-      text:'你在高铁上改完了简历。到站时天已经黑了，她在出口等你。' },
-    { label:'减少见面，先顾自己', hint:'心态 −6 · 项目 +2', fx:{ mood:-6, project:2 },
-      text:'你们从每天聊天变成每周。电话里的沉默越来越长。' }
-  ]},
-
-{ id:'R52', cat:'情感家庭', title:'家里打钱', ch:[0,1,2,3,4,5,6,7], weight:0.7,
-  desc:'手机震了一下。转账 1000，附言：天冷了，买件衣服。',
-  opts:[
-    { label:'收下，回个电话', hint:'生活费 +1000 · 心态 +5', fx:{ money:1000, mood:5 },
-      text:'你妈问你钱够不够，你说够。她说不够就说，别硬撑。' },
-    { label:'退回去', hint:'心态 +3 · 声望 +2', fx:{ mood:3, rep:2, money:200 },
-      text:'你说你兼职攒了钱。她回了句「那也别省着」，然后还是转了 200。' }
-  ]},
-
-{ id:'R53', cat:'情感家庭', title:'家里催考公', ch:[4,5,6], cond:function(s){ return s.chapter >= 4; },
-  desc:'饭桌上，你爸把电视声音调小：「你表哥今年考上了，你要不要也试试？」',
-  opts:[
-    { label:'答应，先准备着', hint:'考公复习 +10% · 心态 −2', fx:{ kaogong:10, mood:-2, flag:'familyCivil' },
-      text:'你说好。他立刻开始讲哪个岗位好考，讲了四十分钟。' },
-    { label:'明确拒绝', hint:'心态 −10 · 沟通 +2', fx:{ mood:-10, comm:2 },
-      text:'你说你想去做技术。他把碗放下，说「你自己想清楚」。' },
-    { label:'敷衍过去', hint:'心态 −3', fx:{ mood:-3 },
-      text:'你说再说吧，还早。这顿饭剩下的时间，没人提起这件事。' }
-  ]},
-
-{ id:'R54', cat:'情感家庭', title:'亲戚问工作', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'过年。三姑问你一个月挣多少，二舅问你什么时候结婚。',
-  opts:[
-    { label:'敷衍：还在看机会', hint:'心态 −3', fx:{ mood:-3 },
-      text:'你说还在挑。他们交换了一个眼神，开始聊别人家的孩子。' },
-    { label:'说实话', hint:'心态 −10 · 家人支持', fx:{ mood:-10, flag:'familySupport', comm:3 },
-      text:'你说你还没找到。桌上安静了两秒。你妈给你夹了一筷子菜。' }
-  ]},
-
-{ id:'R55', cat:'情感家庭', title:'父母生病', ch:[0,1,2,3,4,5,6,7], weight:0.6,
-  desc:'凌晨的电话。你妈说你爸住院了，不严重，让你别回来。',
-  opts:[
-    { label:'立刻回家', hint:'行动点 −1 · 心态 +10 · 项目 −3', fx:{ ap:-1, mood:10, project:-3, money:-400 },
-      text:'你在医院陪了三天。他精神好的时候，问你学校的事，你说了很多。' },
-    { label:'不回去，赶进度', hint:'心态 −15', fx:{ mood:-15, project:1 },
-      text:'你每天打电话。他说没事，你听着背景里的仪器声，一个字也写不下去。' }
-  ]},
-
-{ id:'R56', cat:'情感家庭', title:'同学保研上岸', ch:[4,5], cond:function(s){ return s.chapter === 4 || s.chapter === 5; },
-  desc:'朋友圈：一张拟录取截图，配文「三年，谢谢自己」。',
-  opts:[
-    { label:'评论一句恭喜', hint:'心态 −8', fx:{ mood:-8 },
-      text:'你打了「恭喜」两个字，删掉，又打上，最后加了个表情。' },
-    { label:'屏蔽他的动态', hint:'心态 +3', fx:{ mood:3, network:-2 },
-      text:'你点开设置，选了「不看他的动态」。世界清净了三天。' },
-    { label:'私聊取经', hint:'人脉 +5 · 记一条知识', fx:{ network:5, know:true, mood:2 },
-      text:'他跟你讲了两个小时的保研流程。你发现，你差的不只是成绩。' }
-  ]},
-
-{ id:'R57', cat:'情感家庭', title:'室友恋爱了', ch:[0,1,2,3,4,5],
-  desc:'宿舍里多了一个人。洗衣液、拖鞋、外卖单，都是双份的。',
-  opts:[
-    { label:'识趣地多去图书馆', hint:'心态 −5 · 人脉 +3 · 专业 +2', fx:{ mood:-5, network:3, major:2 },
-      text:'你在图书馆待到了闭馆。回宿舍时，他们正在看电影。' },
-    { label:'开玩笑抱怨两句', hint:'沟通 +2 · 人脉 +2', fx:{ comm:2, network:2, mood:1 },
-      text:'你说「能不能小点声」，他们笑了。之后确实小了点声。' }
-  ]},
-
-/* ============================================================
-   E. 竞赛与项目 R58–R67
-   ============================================================ */
-{ id:'R58', cat:'竞赛项目', title:'数模组队', ch:[2,3],
-  desc:'国赛报名截止还有三天。队里还缺一个能写论文的人。',
-  opts:[
-    { label:'找大神组队', hint:'需人脉 40 · 竞赛 +5', req:{ network:40 }, fx:{ contest:5, network:2, energy:-10 },
-      text:'你拉到了年级第一。比赛那三天，你主要负责买饭和排版。' },
-    { label:'自己带两个人', hint:'竞赛 +5 · 精力 −15', fx:{ contest:5, energy:-15, comm:3 },
-      text:'两个学弟什么都不会。你手把手教，最后居然赶上了提交。' },
-    { label:'不参加', hint:'精力 +5', fx:{ energy:5 },
-      text:'三天假期你睡了两天半。醒来看到群里在发通宵的照片。' }
-  ]},
-
-{ id:'R59', cat:'竞赛项目', title:'数模通宵', ch:[2,3], cond:function(s){ return s.week >= 8 && s.week <= 16; },
-  desc:'第二天早上八点截止。模型的参数还在跳，论文只写了三分之一。',
-  opts:[
-    { label:'通宵干完', hint:'精力 −40 · 竞赛 +10', fx:{ energy:-40, contest:10, mood:-5, know:true },
-      text:'你们在打印店门口等到六点。论文装订好的时候，天亮了。' },
-    { label:'睡两小时再战', hint:'精力 −15 · 竞赛 +5', fx:{ energy:-15, contest:5, mood:2 },
-      text:'你趴了四十分钟。醒来发现队友也睡着了，模型倒是跑完了。' }
-  ]},
-
-{ id:'R60', cat:'竞赛项目', title:'论文被拒', ch:[4,5,6],
-  desc:'审稿意见一共七条，第一条写着「创新性不足」。',
-  opts:[
-    { label:'改投，按意见重写', hint:'行动点 −2 · 项目 +4', fx:{ ap:-2, project:4, mood:-4, know:true },
-      text:'你改了一个月。第二家给了「大修」。至少不是拒稿。' },
-    { label:'放弃，转向找工作', hint:'项目 −5 · 心态 +3', fx:{ project:-5, mood:3 },
-      text:'你把稿子存进一个叫「以后再说」的文件夹。它再没被打开过。' }
-  ]},
-
-{ id:'R61', cat:'竞赛项目', title:'挑战杯答辩', ch:[3],
-  desc:'答辩现场，评委第三排，五个人，七分钟，一张 PPT 都不能多。',
-  opts:[
-    { label:'认真准备三稿', hint:'沟通 +5 · 声望 +8', fx:{ comm:5, rep:8, energy:-12, mood:4 },
-      text:'你练了十二遍。答辩时评委问的问题，你正好准备过。' },
-    { label:'裸答辩，靠临场', hint:'成败看专业与竞赛', roll:{ p:function(s){
-        return G.clamp(0.16 + (s.stats.major + s.stats.contest)/320, 0.12, 0.8); },
-        ok:{ fx:{ comm:3, rep:6, mood:5 }, text:'你临场编了一个还算圆的故事。评委点了点头。' },
-        no:{ fx:{ mood:-10, rep:-5, comm:-2 }, text:'第二个问题你就卡住了。台下有人开始看手机。' } } }
-  ]},
-
-{ id:'R62', cat:'竞赛项目', title:'创业比赛奖金', ch:[3,4],
-  desc:'颁奖典礼在行政楼。一等奖三万，你的项目在候选名单里。',
-  opts:[
-    { label:'上台领奖', hint:'获奖看专业与竞赛', roll:{ p:function(s){
-        return G.clamp(0.10 + (s.stats.major*0.6 + s.stats.contest)/300, 0.08, 0.7); },
-        ok:{ fx:{ contest:5, money:2000, mood:12, flag:'startupAward' }, text:'二等奖，两万。你们队在食堂开了瓶可乐庆祝。' },
-        no:{ fx:{ mood:-10, project:2 }, text:'优秀奖，没有奖金。你拿了个证书，回宿舍继续改 BP。' } } },
-    { label:'提前离场，去赶面试', hint:'心态 −2 · 精力 +5', fx:{ mood:-2, energy:5 },
-      text:'你走出行政楼时，里面正在念三等奖。你没回头。' }
-  ]},
-
-{ id:'R63', cat:'竞赛项目', title:'实验室缺人', ch:[2,3],
-  desc:'导师在群里问：谁愿意进组做数据标注，一周十小时，没有补贴。',
-  opts:[
-    { label:'进组', hint:'项目 +5 · 人脉 +4', fx:{ project:5, network:4, energy:-12 },
-      text:'第一个月你标了两万张图。第二个月，老师让你试着自己跑模型。' },
-    { label:'不进，时间留给自己', hint:'精力 +5', fx:{ energy:5 },
-      text:'你把时间给了自己的项目。半年后，进组的人已经有了一篇二作。' }
-  ]},
-
-{ id:'R64', cat:'竞赛项目', title:'专利被抢注', ch:[4,5],
-  desc:'你半年前想的一个小装置，出现在别人的专利公示里，发明人不是你。',
-  opts:[
-    { label:'去找对方理论', hint:'心态 −10 · 沟通 +2', fx:{ mood:-10, comm:2, project:-3 },
-      text:'对方说「想法不算成果」。你想反驳，但你说不出更硬的话。' },
-    { label:'认了，继续做下一个', hint:'心态 −6 · 项目 +2', fx:{ mood:-6, project:2 },
-      text:'你把这个教训写进了笔记：先申请，再说话。' }
-  ]},
-
-{ id:'R65', cat:'竞赛项目', title:'开源项目被 star', ch:[1,2,3,4,5,6],
-  desc:'早上醒来，GitHub 多了 214 个 star，issue 里有 9 条待回复。',
-  opts:[
-    { label:'认真回复每一条', hint:'项目 +5 · 人脉 +5 · 精力 −10', fx:{ project:5, network:5, energy:-10, comm:2 },
-      text:'你回了一整天 issue。有个外国开发者提了 PR，你第一次用英文 code review。' },
-    { label:'先放着，等有空再说', hint:'项目 +2', fx:{ project:2, mood:2 },
-      text:'三天后，热度过去了。issue 还开着，你也没再点开。' }
-  ]},
-
-{ id:'R66', cat:'竞赛项目', title:'比赛队友跑路', ch:[2,3,4], cond:function(s){ return s.week >= 9 && s.week <= 18; },
-  desc:'比赛前一周，队里最核心的那个人说：他要去实习了，退赛。',
-  opts:[
-    { label:'自己扛下来', hint:'精力 −30 · 竞赛 +3', fx:{ energy:-30, contest:3, mood:-6, project:2 },
-      text:'你重写了三分之二的代码。交上去那天，你在工位上睡着了。' },
-    { label:'弃赛', hint:'竞赛 −5 · 心态 +2', fx:{ contest:-5, mood:2 },
-      text:'你给主办方发了退赛邮件。队友说抱歉，你说没事。' }
-  ]},
-
-{ id:'R67', cat:'竞赛项目', title:'竞赛拿国奖', ch:[2,3,4,5], weight:0.5,
-  cond:function(s){ return s.stats.major >= 45 && s.stats.contest >= 50; },
-  desc:'名单公示。你在国家级一等奖的第三个位置看到了自己的名字。',
-  opts:[
-    { label:'截图，发给爸妈', hint:'竞赛 +10 · 硬标签「数模国奖」', fx:{ contest:10, tag:'数模国奖', tagType:'hard', mood:15, rep:10 },
-      text:'你妈把图转发到了家族群。你爸只回了两个字：不错。' },
-    { label:'不发，先把下一个比赛报了', hint:'竞赛 +6 · 精力 −5', fx:{ contest:6, energy:-5, mood:4 },
-      text:'你把证书塞进抽屉。列表上还有三个比赛，报名截止都在下个月。' }
-  ]},
-
-/* ============================================================
-   F. 实习与秋招 R68–R77
-   ============================================================ */
-{ id:'R68', cat:'实习秋招', title:'实习被 PUA', ch:[3,4,5,6], cond:function(s){ return s.stats.intern > 5; },
-  desc:'「你这个水平，能来我们这儿实习是运气。」说这话的人比你大两届。',
-  opts:[
-    { label:'忍着，把活干完', hint:'实习 +5 · 心态 −10', fx:{ intern:5, mood:-10, energy:-10 },
-      text:'你留了下来。转正答辩那天，说这话的人已经离职了。' },
-    { label:'直接走人', hint:'实习 −3 · 心态 +5', fx:{ intern:-3, mood:5, comm:2 },
-      text:'你交了离职申请。走出写字楼，风很大，你忽然觉得很轻。' }
-  ]},
-
-{ id:'R69', cat:'实习秋招', title:'实习转正', ch:[5,6], cond:function(s){ return s.stats.intern >= 20; },
-  desc:'HR 把你叫进小会议室，桌上放着一份转正意向书。',
-  opts:[
-    { label:'争取转正', hint:'约 55% 成功 · offer 保底', roll:{ p:0.55,
-        ok:{ fx:{ flag:'returnOffer', intern:6, mood:15 }, text:'「我们这边给你留一个名额。」你走出会议室，手心里全是汗。' },
-        no:{ fx:{ mood:-15, intern:2 }, text:'「今年 HC 冻结了。」HR 说得很客气，你听懂了。' } } },
-    { label:'不转正，去冲更好的', hint:'心态 +2 · 实习 +2', fx:{ mood:2, intern:2, flag:'noReturn' },
-      text:'你说想再看看。HR 笑了笑，说年轻人有想法是好事。' }
-  ]},
-
-{ id:'R70', cat:'实习秋招', title:'简历被 HR 已读不回', ch:[5,6,7,8], cond:function(s){ return s.chapter >= 5; },
-  desc:'投出去第二十三份简历。状态栏还是「已投递」。',
-  opts:[
-    { label:'换个岗位再投', hint:'心态 −2 · 行动点 −0', fx:{ mood:-2 },
-      text:'你把简历里的「精通」改成了「熟悉」，又投了一次。' },
-    { label:'找学长内推', hint:'行动点 −1 · 人脉 −1 · 内推机会', fx:{ ap:-1, network:-1, flag:'referral', mood:3 },
-      text:'学长说帮我递一下。三天后，状态变成了「简历评估中」。' },
-    { label:'拉黑这家公司', hint:'心态 +3', fx:{ mood:3 },
-      text:'你点了「不再关注」。世界清净了一点点。' }
-  ]},
-
-{ id:'R71', cat:'实习秋招', title:'面试撞车', ch:[6], cond:function(s){ return s.chapter === 6; },
-  desc:'同一天下午，两家公司都要你去面试。一家在城东，一家在城西。',
-  opts:[
-    { label:'两家都接，打车横穿城市', hint:'精力 −30 · 心态 −5', fx:{ energy:-30, mood:-5, flag:'twoInterviews' },
-      text:'第一家面完你冲下楼。第二家迟到了十二分钟，面试官脸色不太好。' },
-    { label:'拒掉一家', hint:'口碑 −1', fx:{ mood:-3, rep:-2 },
-      text:'你打电话说明情况。对方说理解，然后挂得很快。' },
-    { label:'装病改期', hint:'约 70% 成功', roll:{ p:0.7,
-        ok:{ fx:{ mood:3, comm:2 }, text:'HR 说没问题，改到下周三。你多了一周准备时间。' },
-        no:{ fx:{ mood:-8, rep:-4 }, text:'HR 说「我们这边流程比较紧」，然后把你的名字划掉了。' } } }
-  ]},
-
-{ id:'R72', cat:'实习秋招', title:'大厂开奖日', ch:[6], cond:function(s){ return s.chapter === 6; },
-  desc:'群里从早上八点开始刷屏。有人发了 offer 截图，有人发了「感谢信」。',
-  opts:[
-    { label:'一直刷群，等消息', hint:'心态 −8 · 信息', fx:{ mood:-8, flag:'knowsMarket' },
-      text:'你刷到凌晨一点。看到一个同专业的名字，他的学历和你一样。' },
-    { label:'不看，去跑步', hint:'心态 +3', fx:{ mood:3, energy:-5 },
-      text:'你跑了五公里，回来洗了个澡。手机上有两条未读，都不是 HR。' }
-  ]},
-
-{ id:'R73', cat:'实习秋招', title:'面试官全程不抬头', ch:[5,6,7,8], cond:function(s){ return s.chapter >= 5; },
-  desc:'你讲了八分钟项目。对方一直在看电脑，偶尔「嗯」一声。',
-  opts:[
-    { label:'硬着头皮讲完', hint:'沟通 −2 · 心态 −4', fx:{ comm:-2, mood:-4 },
-      text:'你讲到第九分钟，他抬头问了一个问题。你答完，他说「好，下一个」。' },
-    { label:'停下来，反问他', hint:'沟通 +3 · 心态 +5', fx:{ comm:3, mood:5, flag:'braveAsk' },
-      text:'你说：「您是不是对我的项目不太感兴趣？」他愣了一下，然后合上了电脑。' }
-  ]},
-
-{ id:'R74', cat:'实习秋招', title:'群面被抢话', ch:[6], cond:function(s){ return s.chapter === 6; },
-  desc:'无领导小组讨论。你刚说到一半，对面的人接过了话头。',
-  opts:[
-    { label:'抢回来，把观点说完', hint:'通过率 +10% · 口碑 −1', fx:{ flag:'groupWin', comm:3, mood:3 },
-      text:'你说「不好意思，我还没说完」。主持人看了你一眼，在表上写了点什么。' },
-    { label:'让他说，后面再补', hint:'通过率 −10%', fx:{ flag:'groupLose', mood:-5 },
-      text:'你等到了最后，总结环节已经没有你的位置了。' }
-  ]},
-
-{ id:'R75', cat:'实习秋招', title:'offer 被毁约', ch:[6,7,8], cond:function(s){ return s.offers.length > 0 || s.signed; },
-  desc:'签约一个月后，HR 打来电话：「业务调整，这个岗位暂时不招了。」',
-  opts:[
-    { label:'据理力争，要违约金', hint:'沟通 +4 · 心态 −20', fx:{ comm:4, mood:-20, money:3000, flag:'offerRevoked' },
-      text:'你翻出三方协议，一条一条地念。最后拿到三千块，和一句「抱歉」。' },
-    { label:'接受，重新投简历', hint:'心态 −25', fx:{ mood:-25, flag:'offerRevoked' },
-      text:'你把签好的三方放进抽屉。第二天早上，你重新打开了招聘软件。' }
-  ]},
-
-{ id:'R76', cat:'实习秋招', title:'春招名额突然放出', ch:[7], cond:function(s){ return s.chapter === 7; },
-  desc:'凌晨，群里有人发：某大厂春招补录，只开两天。',
-  opts:[
-    { label:'立刻投', hint:'行动点 −1 · 机会', fx:{ ap:-1, mood:4, flag:'springShot' },
-      text:'你半小时内改完简历投了出去。天亮时，状态变成了「已查看」。' },
-    { label:'观望两天再说', hint:'心态 −5', fx:{ mood:-5 },
-      text:'第二天下午，链接失效了。群里说名额半小时就满了。' }
-  ]},
-
-{ id:'R77', cat:'实习秋招', title:'公司要求提前入职', ch:[6,7,8], cond:function(s){ return s.offers.length > 0 || s.signed; },
-  desc:'「能不能下周一就来？项目比较急。」你的毕业旅行机票已经买好了。',
-  opts:[
-    { label:'答应，退掉机票', hint:'心态 −8 · 实习 +4', fx:{ mood:-8, intern:4, flag:'earlyStart' },
-      text:'你退了机票，手续费三百。周一早上九点，你站在工位前，没有人来接你。' },
-    { label:'拒绝，按原计划毕业', hint:'约 75% 不会被撤销', roll:{ p:0.75,
-        ok:{ fx:{ mood:6, energy:10 }, text:'HR 说没关系，那就按毕业时间来。你去了那趟旅行。' },
-        no:{ fx:{ mood:-12, flag:'offerRevoked' }, text:'HR 沉默了一会儿，说「那我们再评估一下」。第二天，岗位关闭了。' } } }
-  ]},
-
-/* ============================================================
-   G. 第二人生 R78–R86
-   ============================================================ */
-{ id:'R78', cat:'第二人生', title:'二战自习室遇到前同事', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'自习室第三排，一张熟悉的脸。他去年和你一起实习，后来没留下。',
-  opts:[
-    { label:'聊两句', hint:'心态 +5 · 人脉 +5', fx:{ mood:5, network:5 },
-      text:'你们聊了半小时。他说他这次报了三个岗位，语气比去年稳。' },
-    { label:'点头，继续看书', hint:'专业 +2', fx:{ major:2, mood:-2 },
-      text:'你不想说话。你们之间隔着一个专业书立，谁也没再抬头。' }
-  ]},
-
-{ id:'R79', cat:'第二人生', title:'考公上岸的室友', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'宿舍群里，他发了张工作证的照片。下面一排「恭喜」。',
-  opts:[
-    { label:'羡慕，回个红包', hint:'心态 −8 · 人脉 +2', fx:{ mood:-8, money:-100, network:2 },
-      text:'你发了 66 块。他收下，说等你上岸请客。' },
-    { label:'找他取经', hint:'沟通 +5 · 考公复习 +5%', fx:{ comm:5, kaogong:5, mood:3 },
-      text:'他给你发了一份资料，说「申论别背模板，容易被看出来」。' }
-  ]},
-
-{ id:'R80', cat:'第二人生', title:'家里最后通牒', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'「年底之前还定不下来，就回来。」你爸的语气没有商量的余地。',
-  opts:[
-    { label:'答应，给自己定个期限', hint:'心态 −5 · 时间压力', fx:{ mood:-5, flag:'deadline' },
-      text:'你算了算，还有四个月。你把日历上的最后一天圈了起来。' },
-    { label:'拒绝，再给我一年', hint:'心态 −3 · 沟通 +3', fx:{ mood:-3, comm:3, flag:'refuseHome' },
-      text:'你说再给你一年。他挂了电话。第二天，你妈转来两千块。' }
-  ]},
-
-{ id:'R81', cat:'第二人生', title:'前公司回头捞人', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'你拒过的那个 offer，HR 又发来消息：「岗位又开了，还考虑吗？」',
-  opts:[
-    { label:'接受，先上岸', hint:'获得 offer', fx:{ flag:'secondChanceOffer', mood:10 },
-      text:'你说考虑。第二天签了意向书。薪水比去年低，但你签了。' },
-    { label:'拒绝，我还想再试一次', hint:'心态 −5 · 韧性', fx:{ mood:-5, flag:'refuseRechance' },
-      text:'你回了「谢谢，不用了」。发送之后，你在窗边站了很久。' }
-  ]},
-
-{ id:'R82', cat:'第二人生', title:'考公上岸 vs offer', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'同一个月，两条路都通了。你必须扔掉一个。',
-  opts:[
-    { label:'选编制', hint:'锁定考公结局', fx:{ flag:'chooseCivil', mood:8 },
-      text:'你把 offer 邮件归档，打开政审材料清单。手有点抖。' },
-    { label:'选 offer', hint:'锁定就业结局', fx:{ flag:'chooseJob', mood:8 },
-      text:'你给单位打电话说不去了。对方说「想好了？」你说想好了。' }
-  ]},
-
-{ id:'R83', cat:'第二人生', title:'春招最后一家', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'招聘会最后一天，最后一个展位。HR 正在收易拉宝。',
-  opts:[
-    { label:'冲上去递简历', hint:'±20% 通过率 · 单场定生死', roll:{ p:0.55,
-        ok:{ fx:{ flag:'springWin', mood:15 }, text:'他放下易拉宝，接过简历，问了三个问题。你答得比任何一次都好。' },
-        no:{ fx:{ mood:-15, flag:'springFail' }, text:'他说岗位招满了。你站在原地，看着他把易拉宝卷起来。' } } },
-    { label:'算了，回头再说', hint:'心态 −8', fx:{ mood:-8 },
-      text:'你在门口站了一会儿，然后走了。那天风很大。' }
-  ]},
-
-{ id:'R84', cat:'第二人生', title:'同学都上岸了', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'朋友圈像一场集体报喜。你数了一下，有四个人在同一周入职。',
-  opts:[
-    { label:'把朋友圈关了', hint:'心态 −10 · 专注', fx:{ mood:-10, major:2 },
-      text:'你关了朋友圈，把手机扣在桌上。那一天你学了八个小时。' },
-    { label:'问自己要不要将就', hint:'心态 −6 · 想清楚', fx:{ mood:-6, comm:2, flag:'considerCompromise' },
-      text:'你列了一张表：想要什么、能接受什么、不能接受什么。写到第三行，你停住了。' }
-  ]},
-
-{ id:'R85', cat:'第二人生', title:'考研复试被刷', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'复试成绩出来，你排在录取名额后面两位。',
-  opts:[
-    { label:'立刻转春招', hint:'心态 −20 · 转线', fx:{ mood:-20, flag:'turnSpring', comm:2 },
-      text:'你在自习室坐到晚上。第二天，你把专业课资料换成了简历模板。' },
-    { label:'准备调剂', hint:'心态 −12 · 机会', fx:{ mood:-12, kaoyan:5, flag:'adjust' },
-      text:'你打了二十七个电话。有三个学校说可以试试。' }
-  ]},
-
-{ id:'R86', cat:'第二人生', title:'家里生意需要人', ch:[8], cond:function(s){ return s.chapter === 8; },
-  desc:'你爸的店要扩一个门面，缺一个能管账、能跑货的人。他说：你要是没找到，就回来。',
-  opts:[
-    { label:'回家', hint:'隐藏结局「回家」', fx:{ flag:'hometown', mood:6 },
-      text:'你回去那天，店里刚进了一批货。你脱下外套，帮着搬了一下午。' },
-    { label:'拒绝，再撑一年', hint:'心态 −5', fx:{ mood:-5, flag:'refuseHome' },
-      text:'你说再等等。他没再劝，只是把店门的钥匙放在了桌上。' }
-  ]},
-
-/* ============================================================
-   H. 隐藏线 R87–R90
-   ============================================================ */
-{ id:'R87', cat:'隐藏线', title:'天使投资人', ch:[3,4,5,6], hidden:true, weight:0.35,
-  cond:function(s){ return s.stats.project >= 70 && s.flags.startupClub; },
-  desc:'路演结束，一个穿灰夹克的人拦住你：「你这个东西，我可以投一点。」',
-  opts:[
-    { label:'坐下来聊', hint:'开启创业线', fx:{ flag:'startupPath', mood:10, network:5 },
-      text:'你们在咖啡馆聊了三个小时。他说第一笔给五十万，占 10%。' },
-    { label:'婉拒，先把毕业搞定', hint:'心态 −3', fx:{ mood:-3, flag:'refuseInvest' },
-      text:'你说现在不是时候。他留了张名片，说想清楚了再联系。' }
-  ]},
-
-{ id:'R88', cat:'隐藏线', title:'创业伙伴邀约', ch:[4,5,6], hidden:true, weight:0.35,
-  cond:function(s){ return s.stats.contest >= 60 && s.stats.network >= 60; },
-  desc:'一起打比赛的队友找你：「我们出来干吧，我已经找到两个客户了。」',
-  opts:[
-    { label:'一起干', hint:'开启创业线', fx:{ flag:'startupPath', mood:8, network:3, energy:-10 },
-      text:'你们在奶茶店开了第一次股东会。四个人，三杯奶茶，一张餐巾纸。' },
-    { label:'拒绝', hint:'心态 −3', fx:{ mood:-3 },
-      text:'你说你想先去大厂看看。他说理解，然后自己注册了公司。' }
-  ]},
-
-{ id:'R89', cat:'隐藏线', title:'毕业论文选题', ch:[6], hidden:true,
-  desc:'导师给了两个方向：一个是他手上的课题，稳；一个是你自己想做的，没人做过。',
-  opts:[
-    { label:'选导师的课题', hint:'稳 · 项目 +5', fx:{ project:5, mood:3, flag:'safeThesis' },
-      text:'数据是现成的。你按部就班地做，进展顺利得有点无聊。' },
-    { label:'选自己的方向', hint:'约 50% 出彩', roll:{ p:0.5,
-        ok:{ fx:{ project:10, major:4, mood:10, flag:'boldThesis' }, text:'你做出了点东西。导师看了半天，说「这个可以往下做」。' },
-        no:{ fx:{ project:-3, mood:-10, weak:'研究方法' }, text:'做到一半发现数据拿不到。你不得不换题，只剩三个月。' } } }
-  ]},
-
-{ id:'R90', cat:'隐藏线', title:'毕设答辩追问', ch:[7], hidden:true,
-  desc:'答辩席上，老师翻到你的第三章，问：「这里的方法，你自己真的懂吗？」',
-  opts:[
-    { label:'如实回答，讲清楚边界', hint:'沟通 +4 · 心态 +5', fx:{ comm:4, mood:5, project:2 },
-      text:'你说这部分你只做到能复现，原理还在学。老师点了点头，说这很正常。' },
-    { label:'硬撑，编一个解释', hint:'薄弱点', fx:{ weak:'研究方法', mood:-8 },
-      text:'你编了两句，老师的笔停了一下。他没有再问，但你知道了。' }
-  ]}
+  {id:"R01", cat:"校园生活", title:"室友通宵打游戏", ch:[0, 1, 2, 3, 4, 5, 6, 7], desc:"凌晨两点还要拿漏音破耳机打游戏，深井冰吧。",
+    opts:[
+    {label:"一起开黑", hint:"心态 +8 · 精力 −15", fx:{mood:8, energy:-15}, text:"打到四点半，第二天早八像一条晒干的鱼。"},
+    {label:"戴上降噪耳机", hint:"心态 −3", fx:{mood:-3}, text:"数到第四百只羊时天亮了。"},
+    {label:"申请换宿舍", hint:"声望 −5 · 人脉 −2", fx:{rep:-5, network:-2}, text:"感谢导员。"}
+    ]},
+  {id:"R02", cat:"校园生活", title:"老师点名", ch:[0, 1, 2, 3, 4, 5, 6, 7], desc:"点名的声音正好停在你名字上，你人不在教室。",
+    opts:[
+    {label:"自己答到，从后门溜进去", hint:"专业 +2", fx:{major:2, mood:-2}, text:"猫腰进后门，坐下的瞬间老师正好抬头。"},
+    {label:"让室友替你喊", hint:"70% 蒙混过关", roll:{p:0.7, ok:{fx:{mood:2, network:1}, text:"室友捏嗓喊「到」，老师没抬头。"}, no:{fx:{gpa:-0.1, mood:-5, weak:"课堂出勤"}, text:"老师认出人来，把室友叫到了前排。"}}}
+    ]},
+  {id:"R03", cat:"校园生活", title:"学长分享会", ch:[0, 1, 2, 3, 4, 5], cond:function(s){ return s.stats.network >= 30; }, desc:"海报写着「保研与就业经验分享」，主讲人是你认识的学长。",
+    opts:[
+    {label:"去听，顺便加个微信", hint:"人脉 +5 · 记一条知识", fx:{network:5, energy:-5, know:true}, text:"学长最后十分钟才说重点：大二一定要进一次实验室。"},
+    {label:"不去了，宿舍里躺着", hint:"精力 +5", fx:{energy:5}, text:"刷到一个更长的分享帖，但只看了标题。"}
+    ]},
+  {id:"R04", cat:"校园生活", title:"图书馆遇贵人", ch:[0, 1, 2, 3, 4, 5], weight:0.6, desc:"闭馆前十分钟，旁边坐下一个人，翻开一本你看不懂的书。",
+    opts:[
+    {label:"搭话，问问这是什么方向", hint:"人脉 +15", fx:{network:15, mood:3}, text:"他是隔壁课题组博士，加了微信，你说以后缺人做数据可以找你。"},
+    {label:"继续看自己的书", hint:"专业 +2", fx:{major:2}, text:"你写完两页题，他论文都快写好了。"}
+    ]},
+  {id:"R05", cat:"校园生活", title:"兼职被骗", ch:[0, 1, 2, 3, 4, 5, 6], weight:0.65, desc:"群里招兼职，一天两百，先交三百押金，「做满一周退」。",
+    opts:[
+    {label:"报警，把聊天记录交上去", hint:"生活费 −300 · 心态 −6", fx:{money:-300, mood:-6, comm:2}, text:"退群举报。"},
+    {label:"算了，当交学费", hint:"生活费 −300 · 心态 −10", fx:{money:-300, mood:-10}, text:"真有傻子会上当？"}
+    ]},
+  {id:"R06", cat:"校园生活", title:"期末通宵", ch:[0, 1, 2, 3, 4, 5, 6, 7], cond:function(s){ return s.week >= 16; }, desc:"凌晨一点，书只看了一半。然而考试在今天八点半。",
+    opts:[
+    {label:"通宵刷完", hint:"精力 −40 · 专业 +5", fx:{energy:-40, major:5, mood:-3, know:true}, text:"两罐速溶下肚，心跳飙升180。"},
+    {label:"睡觉，明天赌一把", hint:"精力 +10 · 绩点 −0.1", fx:{energy:10, gpa:-0.1, mood:2}, text:"卷子上写的是人话吗？"}
+    ]},
+  {id:"R07", cat:"校园生活", title:"挂科预警", ch:[0, 1, 2, 3, 4, 5, 6, 7], cond:function(s){ return s.week >= 16; }, desc:"教务系统有一门课的成绩栏是空的，辅导员在群里发了补考安排。",
+    opts:[
+    {label:"找老师问问还有没有补救", hint:"需人脉 40", req:{network:40}, fx:{money:-100, gpa:0.05, comm:2}, text:"老师翻了翻平时分：「卷面再差一点就麻烦了」，你连说三声谢谢。"},
+    {label:"认命，准备补考", hint:"挂科标签", fx:{tag:"挂科", tagType:"negative", mood:-12, weak:"专业基础课"}, text:"52，可恶，就差一点，准备补考吧。"}
+    ]},
+  {id:"R08", cat:"校园生活", title:"舍友矛盾", ch:[0, 1, 2, 3, 4, 5, 6, 7], desc:"你的毛巾被拿去擦桌子了，这不是第一次。",
+    opts:[
+    {label:"当面说清楚", hint:"沟通 +5", fx:{comm:5, mood:2}, text:"他向你道歉，说只是不小心拿错。"},
+    {label:"冷战，各过各的", hint:"心态 −5", fx:{mood:-5}, text:"你的毛巾过两天又出现在了他的桌上。"},
+    {label:"搬出去住", hint:"生活费 −500 · 心态 +4", fx:{money:-500, mood:4, energy:6}, text:"门一关，整个世界都是你的。"}
+    ]},
+  {id:"R09", cat:"校园生活", title:"体测", ch:[0, 1, 2, 3, 4], desc:"一千米四分零五秒及格。",
+    opts:[
+    {label:"硬跑", hint:"精力 −20 · 声望 +5", fx:{energy:-20, rep:5, mood:-2}, text:"最后一百米几乎是爬完的。"},
+    {label:"找人代跑", hint:"30% 被抓", roll:{p:0.7, ok:{fx:{money:-100, mood:2}, text:"体育生代跑成绩不错。"}, no:{fx:{rep:-10, gpa:-0.1, mood:-8}, text:"被导员发现了。"}}}
+    ]},
+  {id:"R10", cat:"校园生活", title:"电动车被偷", ch:[0, 1, 2, 3, 4, 5], desc:"车棚里的车呢？！",
+    opts:[
+    {label:"认栽，再买一辆二手的", hint:"生活费 −800", fx:{money:-800, mood:-6}, text:"挑了最便宜的一辆，算了，认命。"},
+    {label:"报警、调监控，耗掉一个下午", hint:"行动点 −1 · 心态 −3", fx:{ap:-1, mood:-3, comm:2}, text:"监控拍到模糊的脸，警察说等消息，估计是没戏了。"},
+    {label:"借室友的车骑", hint:"人脉 −3", fx:{network:-3, mood:1, money:-100}, text:"骑了三天，室友说「可以还了」。"}
+    ]},
+  {id:"R11", cat:"校园生活", title:"食堂涨价", ch:[0, 1, 2, 3, 4, 5, 6, 7], desc:"一荤一素从九块涨到十二。",
+    opts:[
+    {label:"忍着，少吃一个菜", hint:"生活费 −100 · 心态 −2", fx:{money:-100, mood:-2, energy:-3}, text:"天将降大任于斯人也，必先苦其心志、劳其体肤、空乏其身。"},
+    {label:"在意见箱投诉", hint:"声望 +5 · 沟通 +2", fx:{rep:5, comm:2, mood:1}, text:"多了「学生套餐」，便宜两块。"}
+    ]},
+  {id:"R12", cat:"校园生活", title:"宿舍断电", ch:[0, 1, 2, 3, 4, 5, 6], desc:"晚上十点半整层楼黑了，有人喊谁去看看。",
+    opts:[
+    {label:"去交电费", hint:"行动点 −1 · 精力 −5", fx:{ap:-1, energy:-5, mood:1}, text:"充值机在三号楼；回来时室友已点好蜡烛，还挺温馨。"},
+    {label:"摸黑洗漱，早点睡", hint:"精力 −10 · 心态 −3", fx:{energy:-10, mood:-3}, text:"在黑暗里撞到床脚，疼得说不出话。"}
+    ]},
+  {id:"R13", cat:"校园生活", title:"抢课失败", ch:[0, 1, 2, 3, 4, 5, 6], cond:function(s){ return s.week <= 3; }, desc:"选课系统开放第一秒就卡住，刷新后好课全没了。",
+    opts:[
+    {label:"蹲点捡漏，守了三个小时", hint:"行动点 −1 · 专业 +2", fx:{ap:-1, major:2, mood:-2}, text:"有人退课，抢到一位还行的老师。"},
+    {label:"算了，剩下哪门选哪门", hint:"专业 −2 · 心态 +2", fx:{major:-2, mood:2}, text:"选到一门 8 点的早课，整个学期都在迟到。"}
+    ]},
+  {id:"R14", cat:"校园生活", title:"社团招新被拉", ch:[0], desc:"百团大战，学长把传单塞到你手里：「来我们这儿，给你充实大学生活」。",
+    opts:[
+    {label:"加一个", hint:"声望 +10 · 沟通 +2", fx:{rep:10, comm:2, energy:-8}, text:"第一次例会来了二十个人、两张桌子，听学长学姐吹牛到十点。"},
+    {label:"礼貌拒绝", hint:"精力 +5", fx:{energy:5}, text:"你说最近有点忙；学长加了你微信，后来再没说过话。"}
+    ]},
+  {id:"R15", cat:"校园生活", title:"军训标兵", ch:[0], cond:function(s){ return s.week <= 4; }, desc:"教官问谁想当标兵；队列里没人出声。",
+    opts:[
+    {label:"举手", hint:"声望 +20 · 精力 −20", fx:{rep:20, energy:-20, comm:3}, text:"在太阳下多站两小时，照片贴到公告栏，除了妈妈无人在意。"},
+    {label:"混在队伍里", hint:"心态 +3 · 精力 +5", fx:{mood:3, energy:5}, text:"耍起！"}
+    ]},
+  {id:"R16", cat:"校园生活", title:"校园歌手赛", ch:[0, 1], desc:"报名表贴在食堂门口；你高中时唱 KTV 被夸过。",
+    opts:[
+    {label:"报名", hint:"沟通 +5 · 1% 出圈", roll:{p:0.35, ok:{fx:{comm:6, rep:12, mood:10}, text:"进复赛，室友在台下举手机，喊得比你还大声。"}, no:{fx:{comm:5, mood:3}, text:"副歌破音，室友说「挺有勇气」。"}}},
+    {label:"当观众", hint:"心态 +3", fx:{mood:3}, text:"感觉我上我也行。"}
+    ]},
+  {id:"R17", cat:"校园生活", title:"运动会", ch:[0, 1, 2, 3, 4], desc:"班里报不满项目，班长在群里连发三条「还差一个人」。",
+    opts:[
+    {label:"报个 4×100", hint:"精力 −25 · 声望 +20", fx:{energy:-25, rep:20, mood:4}, text:"被抓壮丁真是背啊。"},
+    {label:"去后勤搬水", hint:"人脉 +5", fx:{network:5, energy:-8}, text:"一天搬四十箱水，你是后勤传奇。"},
+    {label:"请假", hint:"心态 +2", fx:{mood:2}, text:"你在宿舍睡了一整天，楼下广播隔着窗传进来，很热闹。"}
+    ]},
+  {id:"R18", cat:"校园生活", title:"旧书摊淘到宝", ch:[0, 1, 2, 3, 4, 5], desc:"跳蚤市场，打折出售。",
+    opts:[
+    {label:"买下", hint:"生活费 −50 · 专业 +3 · 记一条知识", fx:{money:-50, major:3, know:true}, text:"笔记写得比书还好，捡到宝了。"},
+    {label:"翻完放下", hint:"心态 +1", fx:{mood:1}, text:"图书馆借书立减50。"}
+    ]},
+  {id:"R19", cat:"校园生活", title:"同学借笔记", ch:[0, 1, 2, 3, 4, 5], desc:"「你上课记的笔记能借我拍一下吗？就几页。」",
+    opts:[
+    {label:"借", hint:"人脉 +5", fx:{network:5}, text:"他拍完，第二天带了杯奶茶给你。"},
+    {label:"不借", hint:"人脉 −3 · 心态 +2", fx:{network:-3, mood:2}, text:"他说「哦，算了」；再也没说过话。"}
+    ]},
+  {id:"R20", cat:"校园生活", title:"宿舍停电夜聊", ch:[0, 1, 2, 3, 4, 5], desc:"没有网，四个人躺在床上聊以后想干什么。",
+    opts:[
+    {label:"说点真心话", hint:"心态 +8 · 人脉 +3 · 精力 −10", fx:{mood:8, network:3, energy:-10}, text:"你说想去大厂，上铺说考公，下铺说回家开店。"},
+    {label:"说两句场面话，早点睡", hint:"精力 +5", fx:{energy:5, mood:1}, text:"你说「以后再说吧」，上铺「嗯」了一声，十分钟后宿舍传来呼噜声。"}
+    ]},
+  {id:"R21", cat:"学业考试", title:"小组作业被拖累", ch:[0, 1, 2, 3, 4, 5], desc:"明天就要交，文档里只有你的名字和你写的两段材料。",
+    opts:[
+    {label:"一个人全包", hint:"精力 −20 · 专业 +4", fx:{energy:-20, major:4, mood:-4}, text:"写到凌晨三点，作业拿了 A，组员纷纷失踪。"},
+    {label:"群里撕破脸", hint:"人脉 −5 · 心态 +3", fx:{network:-5, mood:3, comm:1}, text:"你把截图发给老师，无人在意。"},
+    {label:"摆烂，交半成品", hint:"绩点 −0.1 · 心态 +4", fx:{gpa:-0.1, mood:4}, text:"小组拿了 C，他们没占到便宜就行。"}
+    ]},
+  {id:"R22", cat:"学业考试", title:"老师给划重点", ch:[0, 1, 2, 3, 4, 5], desc:"「这节课很重要，来的人有福了。」后排的椅子在响。",
+    opts:[
+    {label:"去听", hint:"专业 +3 · 记一条知识", fx:{major:3, energy:-5, know:true}, text:"他划了整整一章；考场上你发现真的只有这些。"},
+    {label:"不去，自己复习", hint:"精力 +3 · 心态 +2", fx:{energy:3, mood:2}, text:"按自己的节奏看完教材，果然还是有疏漏。"}
+    ]},
+  {id:"R23", cat:"学业考试", title:"论文查重", ch:[0, 1, 2, 3, 4, 5, 6, 7], cond:function(s){ return s.chapter >= 6; }, desc:"知网一次 100 块；室友说他查了四次才过。",
+    opts:[
+    {label:"提前查，一次改到位", hint:"生活费 −100 · 安全", fx:{money:-100, major:2}, text:"重复率 12%，你熬通宵压到 8%，终于过线。"},
+    {label:"赌一把，直接交", hint:"20% 延毕风险", roll:{p:0.8, ok:{fx:{money:100, mood:3}, text:"重复率压线，你请自己吃了顿好的。"}, no:{fx:{tag:"延毕", tagType:"negative", mood:-20, delay:1}, text:"重复率 31%，导师来电时你正在食堂排队。"}}}
+    ]},
+  {id:"R24", cat:"学业考试", title:"转专业机会", ch:[1], cond:function(s){ return s.gpa >= 3.0; }, desc:"教务处通知本周内提交转专业申请，绩点 3.0 以上可报。",
+    opts:[
+    {label:"申请，换个专业", hint:"专业 +3 · 心态 −4", fx:{major:3, mood:-4, comm:2}, text:"你在名单上面。"},
+    {label:"不转了，读下去", hint:"心态 +5", fx:{mood:5}, text:"你关掉手机，既然选择了这条路，就走下去。"}
+    ]},
+  {id:"R25", cat:"学业考试", title:"四级成绩出来了", ch:[1, 2], desc:"查分页面加载很久，宿舍四个人挤在一个屏幕前。",
+    opts:[
+    {label:"查分", hint:"约 62% 通过", roll:{p:0.62, ok:{fx:{tag:"四级已过", tagType:"normal", mood:8, know:"四级词汇"}, text:"436 分，你在阳台给家里打电话。"}, no:{fx:{mood:-6, weak:"英语听力"}, text:"423 分差两分，心态爆炸。"}}},
+    {label:"不看，等别人告诉我", hint:"心态 −2", fx:{mood:-2}, text:"室友念了你的分数，你装作云淡风轻。"}
+    ]},
+  {id:"R26", cat:"学业考试", title:"六级成绩", ch:[2], cond:function(s){ return s.chapter === 2; }, desc:"报名费 30，考场在东区；听力开始前你发现没带耳机。",
+    opts:[
+    {label:"硬着头皮考完", hint:"约 42% 通过", roll:{p:0.42, ok:{fx:{tag:"六级已过", tagType:"normal", mood:8}, text:"452 低空飞过，朋友圈只配一个句号。"}, no:{fx:{tag:"六级未过", tagType:"negative", mood:-6}, text:"398，你决定大三再考。"}}},
+    {label:"跟监考老师借", hint:"沟通 +3 · 通过率略降", roll:{p:0.3, ok:{fx:{tag:"六级已过", tagType:"normal", mood:6, comm:3}, text:"老师翻出备用机，你考了 431。"}, no:{fx:{mood:-8, comm:2}, text:"没有多的只能靠猜，差 20 分。"}}}
+    ]},
+  {id:"R27", cat:"学业考试", title:"计算机二级", ch:[2, 3], desc:"报名费 90、考试费 120、教材 45；辅导班说「不报班很难过」。",
+    opts:[
+    {label:"自己刷题考", hint:"行动点 −1 · 约 65% 通过", fx:{ap:-1, mood:-2}, roll:{p:0.65, ok:{fx:{tag:"计算机二级", tagType:"normal", major:2}, text:"低空飞过，拿到证书。"}, no:{fx:{money:-90, mood:-5}, text:"差四分，还是报班吧。"}}},
+    {label:"不考了", hint:"心态 +2", fx:{mood:2}, text:"关掉报名页面；未来的某天，会不会后悔呢。"}
+    ]},
+  {id:"R28", cat:"学业考试", title:"奖学金公示", ch:[2, 3], cond:function(s){ return s.gpa >= 3.3; }, desc:"公示栏贴了红纸，从一等奖到三等奖共三十七个名字。",
+    opts:[
+    {label:"去看", hint:"约 40% 获奖", roll:{p:0.4, ok:{fx:{tag:"奖学金", tagType:"soft", money:2000, mood:10, rep:8}, text:"三等奖两千，你妈让你把证书拍给她拿去给亲戚看。"}, no:{fx:{mood:-10}, text:"名单上没有你，绩点差了 0.03。"}}},
+    {label:"不看了", hint:"心态 +2", fx:{mood:2}, text:"室友回来说拿了二等，你没说话。"}
+    ]},
+  {id:"R29", cat:"学业考试", title:"入党申请", ch:[1, 2], desc:"班里只有一个名额；辅导员说想交申请书的这周内交。",
+    opts:[
+    {label:"提交申请", hint:"开启四学期流程", fx:{flag:"partyApply", mood:3, comm:1}, text:"写了三千字，写到「为人民服务」时笔停了一下。"},
+    {label:"不提交", hint:"心态 +2", fx:{mood:2}, text:"不考公的话也没关系。"}
+    ]},
+  {id:"R30", cat:"学业考试", title:"入党推优", ch:[2, 3], cond:function(s){ return s.flags.partyApply; }, desc:"推优投票在下周，班长希望大家「多支持」。",
+    opts:[
+    {label:"挨个拉票", hint:"人脉 −2 · 成功率高", fx:{network:-2, comm:3}, roll:{p:0.8, ok:{fx:{tag:"入党积极分子", tagType:"soft", mood:6, rep:5}, text:"高票通过，背后有人说你会来事。"}, no:{fx:{mood:-6, rep:-3}, text:"票数第二，班长安慰你下次还有机会。"}}},
+    {label:"公平竞争，不拉票", hint:"约 50% 通过", roll:{p:0.5, ok:{fx:{tag:"入党积极分子", tagType:"soft", mood:8}, text:"靠平时表现通过，自在人心。"}, no:{fx:{mood:-5}, text:"差三票，叫你如何忘怀。"}}}
+    ]},
+  {id:"R31", cat:"学业考试", title:"老师推荐信", ch:[4, 5], cond:function(s){ return s.stats.network >= 50; }, desc:"保研、出国、实习都要推荐信；你想到了那位给过你高分的老师。",
+    opts:[
+    {label:"当面去求", hint:"沟通 +3 · 人脉 −2", fx:{comm:3, network:-2, mood:2}, text:"他问了你的规划，说「可以写，你要申请什么专业？」。"},
+    {label:"自己写，拿去让他签字", hint:"风险 · 约 60% 顺利", roll:{p:0.6, ok:{fx:{comm:4, mood:4}, text:"他扫一眼签了，说内容似乎有点夸大成分。"}, no:{fx:{mood:-8, rep:-4}, text:"他把纸推回来说「这不是我了解的你」。"}}}
+    ]},
+  {id:"R32", cat:"学业考试", title:"延毕通知", ch:[4, 5, 6, 7], cond:function(s){
+      return s.tags.some(function(t){ return t.name === '挂科'; }) && s.delaySemesters === 0; }, desc:"教务处的电话打来时你正在食堂，对方说你的学分不够，可能延毕。",
+    opts:[
+    {label:"去求情，看看能不能补", hint:"沟通 +3 · 心态 −15", fx:{comm:3, mood:-15, tag:"延毕", tagType:"negative", delay:1, text:"老师说这学期补修一门能赶上，你松了口气。"}},
+    {label:"接受，多读一年", hint:"延毕 · 心态 −10", fx:{tag:"延毕", tagType:"negative", mood:-10, delay:1}, text:"你给家里打电话；你妈沉默一会儿，说那就多读一年。"}
+    ]},
+  {id:"R33", cat:"学业考试", title:"补考", ch:[2, 3, 4, 5, 6, 7], cond:function(s){
+      return s.tags.some(function(t){ return t.name === '挂科'; }); }, desc:"补考在下周三晚上，复习资料是去年的，题型可能变了。",
+    opts:[
+    {label:"认真复习一周", hint:"行动点 −1 · 80% 通过", fx:{ap:-1, energy:-10}, roll:{p:0.8, ok:{fx:{mood:6, major:2}, text:"62 分，你看了三遍成绩单，决定吃顿好的。"}, no:{fx:{mood:-12, weak:"专业基础课"}, text:"58 分，老师说他也帮不了。"}}},
+    {label:"交钱重修", hint:"生活费 −500", fx:{money:-500, mood:-4}, text:"重修班在周六早八，你去了三次，剩下五次签到是室友帮签的。"}
+    ]},
+  {id:"R34", cat:"学业考试", title:"转学谣言", ch:[2], cond:function(s){ return s.stats.network >= 25 && !s.transfer.done; }, desc:"群里有人说今年转学名额只给「有关系的人」，发消息的人自己也没报名。",
+    opts:[
+    {label:"信了，不折腾", hint:"行动点 −1 · 心态 −5", fx:{ap:-1, mood:-5}, text:"你把材料塞回抽屉；两周后听说隔壁班有人转校了。"},
+    {label:"去查证，找学长问清楚", hint:"人脉 −2 · 拿到真情报", fx:{network:-2, mood:2, flag:"transferIntel"}, text:"学长发来去年名额表；你发现发消息的人连报名系统都没打开过。"}
+    ]},
+  {id:"R35", cat:"学业考试", title:"新室友是学霸", ch:[2, 3, 4, 5, 6, 7], cond:function(s){
+      return s.transfer.done && s.transfer.result && s.transfer.result !== '失败' && s.transfer.result !== '落榜'; }, desc:"新宿舍室友的书架摆着三本英文原版教材，作息精确到分钟。",
+    opts:[
+    {label:"抱大腿，跟着他的节奏走", hint:"专业 +5 · 精力 −8", fx:{major:5, energy:-8, network:3}, text:"他学习，你也学习，但他真的学到凌晨三点啊！"},
+    {label:"独来独往", hint:"心态 −3", fx:{mood:-3}, text:"你们保持礼貌距离，保持自己的节奏。"}
+    ]},
+  {id:"R36", cat:"社团活动", title:"社团换届", ch:[3, 4], desc:"社长毕业了，群里在讨论谁来接班，没人说话。",
+    opts:[
+    {label:"竞选社长", hint:"声望 +30 · 精力 −15", fx:{rep:30, energy:-15, comm:4, mood:4}, text:"你成了社长；才发现原来部门根本没有经费。"},
+    {label:"退社", hint:"精力 +10 · 心态 +3", fx:{energy:10, mood:3}, text:"朋友来劝说了一次，你还是决定要走。"}
+    ]},
+  {id:"R37", cat:"社团活动", title:"学生会官僚气", ch:[0, 1, 2, 3, 4, 5], desc:"一份审批单要盖五个章；去第四个办公室时，对方说「领导不在」。",
+    opts:[
+    {label:"忍着，继续跑", hint:"沟通 +2 · 精力 −8", fx:{comm:2, energy:-8}, text:"第五个章盖下来时天已经黑了，最终还是成功了。"},
+    {label:"当场怼回去", hint:"声望 −5 · 心态 +5", fx:{rep:-5, mood:5, comm:1}, text:"你把单子拍在桌上说「你们工作效率这么低？」；对方愣住，章还是盖了。"}
+    ]},
+  {id:"R38", cat:"社团活动", title:"活动拉赞助", ch:[1, 2, 3, 4], desc:"活动预算差三千，部长说：你去拉赞助。",
+    opts:[
+    {label:"一家一家跑", hint:"人脉 +6 · 精力 −15 · 生活费 +150", fx:{network:6, energy:-15, money:150, comm:2}, text:"被拒十一次；第十二家给了八百，条件是横幅印上他们的名字。"},
+    {label:"算了，让活动缩水", hint:"声望 −3", fx:{rep:-3, mood:1}, text:"活动从三小时缩到一小时；来的人比预想更少。"}
+    ]},
+  {id:"R39", cat:"社团活动", title:"十佳歌手决赛", ch:[1, 2], desc:"决赛在体育馆，门票免费，但要提前排队。",
+    opts:[
+    {label:"去排队看", hint:"心态 +5 · 精力 −5", fx:{mood:5, energy:-5}, text:"你挤在人群里跟着唱完整首。"},
+    {label:"不去，回去干活", hint:"专业 +2", fx:{major:2}, text:"你在自习室听见远处的音响，心想还不如去看。"}
+    ]},
+  {id:"R40", cat:"社团活动", title:"志愿时长不够", ch:[1, 2, 3, 4, 5, 6], desc:"系统显示还差 12 个小时；评优和保研都要看这个。",
+    opts:[
+    {label:"周末补满", hint:"行动点 −1 · 声望 +10", fx:{ap:-1, rep:10, energy:-10, comm:2}, text:"在社区中心搬了两天物资，领导们都很喜欢你。"},
+    {label:"不补了", hint:"保研扣分", fx:{mood:3, flag:"volunteerShort"}, text:"你把这件事拖到毕业；保研资格审核就差那么一点。"}
+    ]},
+  {id:"R41", cat:"社团活动", title:"支教招募", ch:[4], cond:function(s){ return s.chapter === 4; }, desc:"「西部计划」宣讲会，海报上写：体验真正的充实。",
+    opts:[
+    {label:"报名", hint:"延毕一年 · 硬软标签", fx:{tag:"支教", tagType:"soft", delay:1, mood:10, comm:6, rep:15, flag:"volunteerTeach"}, text:"名单公示时你妈问你去一年图什么，你说为党为国为人民。"},
+    {label:"不报，专心秋招", hint:"心态 +2", fx:{mood:2}, text:"你听完宣讲会就出来了。"}
+    ]},
+  {id:"R42", cat:"社团活动", title:"社团经费被贪", ch:[1, 2, 3, 4], desc:"账本上买了一百支笔，仓库里只有十二支。",
+    opts:[
+    {label:"举报", hint:"声望 +5 · 人脉 −5", fx:{rep:5, network:-5, mood:3}, text:"这么点钱也贪呐。"},
+    {label:"沉默", hint:"心态 −3", fx:{mood:-3, money:100}, text:"社长隔天请你吃了顿饭，你们都没直说。"}
+    ]},
+  {id:"R43", cat:"社团活动", title:"活动彩排冲突", ch:[1, 2, 3, 4, 5], desc:"彩排定在周四下午，正好是你唯一不点名的专业课。",
+    opts:[
+    {label:"跟部长请假", hint:"声望 −3", fx:{rep:-3, mood:2}, text:"部长有些为难，也不好说什么。"},
+    {label:"翘课去彩排", hint:"专业 −2 · 沟通 +2", fx:{major:-2, comm:2, rep:5}, text:"演出很顺利；就是那天画的重点没听到。"}
+    ]},
+  {id:"R44", cat:"社团活动", title:"迎新晚会", ch:[2, 3], desc:"学院迎新晚会缺一个能上台的人。",
+    opts:[
+    {label:"上台表演", hint:"沟通 +5 · 声望 +10", fx:{comm:5, rep:10, energy:-12, mood:6}, text:"开口即胜利。"},
+    {label:"当观众", hint:"心态 +3", fx:{mood:3}, text:"如果上台说不定还能刷个脸呢。"}
+    ]},
+  {id:"R45", cat:"社团活动", title:"校友返校分享", ch:[4, 5], desc:"毕业十年的学长回来做校招。",
+    opts:[
+    {label:"去听，散场后追出去", hint:"人脉 +6 · 内推线索", fx:{network:6, know:true, mood:3}, text:"他给了你一张名片，说「到时候把简历发我」。"},
+    {label:"不去", hint:"精力 +4", fx:{energy:4}, text:"你觉得这里的人脉帮不上忙，还不如自己努力努力。"}
+    ]},
+  {id:"R46", cat:"社团活动", title:"创业社团招人", ch:[2, 3], desc:"「创客空间」招人，宣传语是「在这里，你会遇到未来的合伙人」。",
+    opts:[
+    {label:"加入", hint:"项目 +3 · 人脉 +3 · 创业线前置", fx:{project:3, network:3, flag:"startupClub", mood:3}, text:"第一次活动是分组做商业计划书；最后一个投资都没为项目驻足。"},
+    {label:"不加入", hint:"精力 +3", fx:{energy:3}, text:"这群人说话好装啊。"}
+    ]},
+  {id:"R47", cat:"社团活动", title:"社团被解散", ch:[2, 3, 4, 5, 6], desc:"连续两年没交活动材料，社团被注销。",
+    opts:[
+    {label:"在群里说点什么", hint:"心态 +2 · 人脉 +2", fx:{mood:2, network:2, rep:-10}, text:"你发了一段很长的话，有人回「抱抱」，然后群就静音了。"},
+    {label:"退群", hint:"心态 −5 · 声望 −10", fx:{mood:-5, rep:-10}, text:"你点开群设置，滑到最下面，点了「删除并退出」。"}
+    ]},
+  {id:"R48", cat:"情感家庭", title:"表白 / 被表白", ch:[0, 1, 2, 3, 4, 5], love:true, cond:function(s){ return !s.romance; }, desc:"晚上十点一条消息：在吗？我有话想跟你说。",
+    opts:[
+    {label:"接受", hint:"心态 +15 · 每周少一点时间", fx:{mood:15, energy:-5, flag:"romance"}, text:"你们在一起了；回宿舍路上你一直在笑。"},
+    {label:"拒绝", hint:"心态 −5", fx:{mood:-5}, text:"你说了抱歉；对方回「没事」，之后对方删除了你的好友。"},
+    {label:"装傻，岔开话题", hint:"心态 +2 · 人脉 −2", fx:{mood:2, network:-2}, text:"你们聊了一晚上别的；第二天见面都当没发生。"}
+    ]},
+  {id:"R49", cat:"情感家庭", title:"恋爱脑", ch:[1, 2, 3, 4, 5], love:true, cond:function(s){ return s.romance; }, desc:"「周六陪我去看展嘛。」周六你本来约了组会。",
+    opts:[
+    {label:"陪对象", hint:"心态 +5 · 项目 −2", fx:{mood:5, project:-2, money:-150}, text:"抱歉...对象优先。"},
+    {label:"搞事业", hint:"心态 −5 · 项目 +2", fx:{mood:-5, project:2}, text:"你去了组会；晚上收到消息：「你好像很忙。」"}
+    ]},
+  {id:"R50", cat:"情感家庭", title:"分手", ch:[1, 2, 3, 4, 5, 6], love:true, cond:function(s){ return s.romance; }, desc:"「我们好像不太合适。」这句话你其实早有预感。",
+    opts:[
+    {label:"挽回", hint:"生活费 −200 · 心态 +5", fx:{money:-200, mood:5, flag:"romance"}, text:"你买花在楼下站了一小时；你们又谈了三个月。"},
+    {label:"接受，各走各路", hint:"心态 −20", fx:{mood:-20, romance:false, tag:"失恋", tagType:"normal", energy:-10}, text:"你把前任送的东西收进纸箱塞到床底，很久以后才扔。"}
+    ]},
+  {id:"R51", cat:"情感家庭", title:"异地恋", ch:[2, 3, 4, 5], love:true, cond:function(s){ return s.romance; }, desc:"对象在另一个城市实习，一个月见一次，来回高铁四百八。",
+    opts:[
+    {label:"继续跑", hint:"生活费 −500 · 心态 −3", fx:{money:-500, mood:-3, energy:-8}, text:"你们对高铁的熟悉程度高于对对方的熟悉程度。"},
+    {label:"减少见面，先顾自己", hint:"心态 −6 · 项目 +2", fx:{mood:-6, project:2}, text:"你们从每天聊天变成每周，电话里越发沉默。"}
+    ]},
+  {id:"R52", cat:"情感家庭", title:"家里打钱", ch:[0, 1, 2, 3, 4, 5, 6, 7], weight:0.7, desc:"手机一震，转账 1000，附言：天冷了，买件衣服。",
+    opts:[
+    {label:"收下，回个电话", hint:"生活费 +1000 · 心态 +5", fx:{money:1000, mood:5}, text:"你妈问钱够不够，你说够；她说不够就说，别硬撑。"},
+    {label:"退回去", hint:"心态 +3 · 声望 +2", fx:{mood:3, rep:2, money:200}, text:"你说兼职攒了钱；她回「那也别省着」，还是转了 200。"}
+    ]},
+  {id:"R53", cat:"情感家庭", title:"家里催考公", ch:[4, 5, 6], cond:function(s){ return s.chapter >= 4; }, desc:"饭桌上你爸把电视声音调小：「你表哥今年考上了，你要不要也试试？」",
+    opts:[
+    {label:"答应，先准备着", hint:"考公复习 +10% · 心态 −2", fx:{kaogong:10, mood:-2, flag:"familyCivil"}, text:"你说好；他立刻开始讲哪个岗位好考，讲了四十分钟。"},
+    {label:"明确拒绝", hint:"心态 −10 · 沟通 +2", fx:{mood:-10, comm:2}, text:"你说想去做技术；他放下碗说「你自己想清楚」。"},
+    {label:"敷衍过去", hint:"心态 −3", fx:{mood:-3}, text:"你说再说吧，还早。"}
+    ]},
+  {id:"R54", cat:"情感家庭", title:"亲戚问工作", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"过年，三姑问你一个月挣多少，二舅问你什么时候结婚。",
+    opts:[
+    {label:"敷衍：还在看机会", hint:"心态 −3", fx:{mood:-3}, text:"你说太早了；他们交换一个眼神，开始聊别人家的孩子。"},
+    {label:"说实话", hint:"心态 −10 · 家人支持", fx:{mood:-10, flag:"familySupport", comm:3}, text:"你说还没找到；桌上安静两秒，你妈给你夹了一筷子菜。"}
+    ]},
+  {id:"R55", cat:"情感家庭", title:"父母生病", ch:[0, 1, 2, 3, 4, 5, 6, 7], weight:0.6, desc:"凌晨的电话，你妈说你爸住院了，不严重，让你别回来。",
+    opts:[
+    {label:"立刻回家", hint:"行动点 −1 · 心态 +10 · 项目 −3", fx:{ap:-1, mood:10, project:-3, money:-400}, text:"你在医院陪了三天；他精神好时问你学校的事，你说了很多。"},
+    {label:"不回去，赶进度", hint:"心态 −15", fx:{mood:-15, project:1}, text:"你每天打电话；听着背景里的仪器声，一个字也写不下去。"}
+    ]},
+  {id:"R56", cat:"情感家庭", title:"同学保研上岸", ch:[4, 5], cond:function(s){ return s.chapter === 4 || s.chapter === 5; }, desc:"朋友圈一张拟录取截图，配文「三年，谢谢自己」。",
+    opts:[
+    {label:"评论一句恭喜", hint:"心态 −8", fx:{mood:-8}, text:"如果发这条朋友圈的是你就好了。"},
+    {label:"屏蔽他的动态", hint:"心态 +3", fx:{mood:3, network:-2}, text:"你选了「不看他的动态」，世界清净了三天。"},
+    {label:"私聊取经", hint:"人脉 +5 · 记一条知识", fx:{network:5, know:true, mood:2}, text:"他讲了两小时保研流程；你感叹优秀的人果然不一样。"}
+    ]},
+  {id:"R57", cat:"情感家庭", title:"室友恋爱了", ch:[0, 1, 2, 3, 4, 5], desc:"室友一直在宿舍打电话，无法安心学习。",
+    opts:[
+    {label:"识趣地多去图书馆", hint:"心态 −5 · 人脉 +3 · 专业 +2", fx:{mood:-5, network:3, major:2}, text:"你在图书馆待到闭馆；回宿舍时他们正在连麦看电影。"},
+    {label:"开玩笑抱怨两句", hint:"沟通 +2 · 人脉 +2", fx:{comm:2, network:2, mood:1}, text:"你说「能不能小点声」，他捂住电话，「抱歉，马上结束」。"}
+    ]},
+  {id:"R58", cat:"竞赛项目", title:"数模组队", ch:[2, 3], desc:"国赛报名截止还有三天，队里还缺一个能写论文的人。",
+    opts:[
+    {label:"找大神组队", hint:"需人脉 40 · 竞赛 +5", req:{network:40}, fx:{contest:5, network:2, energy:-10}, text:"你加到年级第一；比赛三天，你主要负责大神的后勤保障和排版。"},
+    {label:"自己带两个人", hint:"竞赛 +5 · 精力 −15", fx:{contest:5, energy:-15, comm:3}, text:"两个学弟什么都不会；你手把手教，最后才赶上提交。"},
+    {label:"不参加", hint:"精力 +5", fx:{energy:5}, text:"三天假期睡了两天半；醒来看到群里在发比赛感言。"}
+    ]},
+  {id:"R59", cat:"竞赛项目", title:"数模通宵", ch:[2, 3], cond:function(s){ return s.week >= 8 && s.week <= 16; }, desc:"第二天早八截止，模型参数还不稳定，论文只写了三分之一。",
+    opts:[
+    {label:"通宵干完", hint:"精力 −40 · 竞赛 +10", fx:{energy:-40, contest:10, mood:-5, know:true}, text:"你熬夜写到早上六点打印店开门。"},
+    {label:"睡两小时再战", hint:"精力 −15 · 竞赛 +5", fx:{energy:-15, contest:5, mood:2}, text:"你趴了四十分钟；醒来发现队友也睡着了，模型勉强能用。"}
+    ]},
+  {id:"R60", cat:"竞赛项目", title:"论文被拒", ch:[4, 5, 6], desc:"审稿意见共七条，第一条写着「创新性不足」。",
+    opts:[
+    {label:"改投，按意见重写", hint:"行动点 −2 · 项目 +4", fx:{ap:-2, project:4, mood:-4, know:true}, text:"你改了一个月，导师评价「狗屁不通」，至少没让你重写。"},
+    {label:"放弃，转向找工作", hint:"项目 −5 · 心态 +3", fx:{project:-5, mood:3}, text:"可能还是工作适合我一些。"}
+    ]},
+  {id:"R61", cat:"竞赛项目", title:"挑战杯答辩", ch:[3], desc:"答辩现场，五个评委，七分钟，手心直冒汗。",
+    opts:[
+    {label:"认真准备", hint:"沟通 +5 · 声望 +8", fx:{comm:5, rep:8, energy:-12, mood:4}, text:"评委问的问题都准备过，lucky！"},
+    {label:"临场发挥", hint:"成败看专业与竞赛", roll:{p:function(s){
+        return G.clamp(0.16 + (s.stats.major + s.stats.contest)/320, 0.12, 0.8); }, ok:{fx:{comm:3, rep:6, mood:5}, text:"临场圆了回来，评委点头。"}, no:{fx:{mood:-10, rep:-5, comm:-2}, text:"第二问就卡住，导师席传来叹息。"}}}
+    ]},
+  {id:"R62", cat:"竞赛项目", title:"创业比赛奖金", ch:[3, 4], desc:"你的项目在候选名单里。",
+    opts:[
+    {label:"上台领奖", hint:"获奖看专业与竞赛", roll:{p:function(s){
+        return G.clamp(0.10 + (s.stats.major*0.6 + s.stats.contest)/300, 0.08, 0.7); }, ok:{fx:{contest:5, money:2000, mood:12, flag:"startupAward"}, text:"二等奖两万，你们队出校下了顿馆子。"}, no:{fx:{mood:-10, project:2}, text:"优秀奖没有奖金，你拿证书回宿舍继续改策划案。"}}},
+    {label:"提前离场，去赶面试", hint:"心态 −2 · 精力 +5", fx:{mood:-2, energy:5}, text:"你走出行政楼时，没有留恋。"}
+    ]},
+  {id:"R63", cat:"竞赛项目", title:"实验室缺人", ch:[2, 3], desc:"导师在群里问：谁愿意进组做数据标注，一周十小时，没有补贴。",
+    opts:[
+    {label:"进组", hint:"项目 +5 · 人脉 +4", fx:{project:5, network:4, energy:-12}, text:"第一个月干成了队伍内第一牛马；第二个月老师让你试着自己跑模型。"},
+    {label:"时间留给自己", hint:"精力 +5", fx:{energy:5}, text:"你把时间给了自己的项目；半年后，进组的人已经有了一篇SCI二作。"}
+    ]},
+  {id:"R64", cat:"竞赛项目", title:"专利被抢注", ch:[4, 5], desc:"你半年前想的小装置出现在别人的专利公示里。",
+    opts:[
+    {label:"去找对方理论", hint:"心态 −10 · 沟通 +2", fx:{mood:-10, comm:2, project:-3}, text:"对方说「报告是我先写出来的」。"},
+    {label:"认了，继续做下一个", hint:"心态 −6 · 项目 +2", fx:{mood:-6, project:2}, text:"你把这个教训写进今天的日记：不管如何，先申请。"}
+    ]},
+  {id:"R65", cat:"竞赛项目", title:"开源项目被 star", ch:[1, 2, 3, 4, 5, 6], desc:"早上醒来，GitHub 多了 214 个 star，issue 里有 9 条待回复。",
+    opts:[
+    {label:"认真回复每一条", hint:"项目 +5 · 人脉 +5 · 精力 −10", fx:{project:5, network:5, energy:-10, comm:2}, text:"你回了一整天 issue；有个外国开发者提了 PR，你第一次用英文 code review。"},
+    {label:"先放着，等有空再说", hint:"项目 +2", fx:{project:2, mood:2}, text:"明日复明日，明日何其多，修不玩了啦！"}
+    ]},
+  {id:"R66", cat:"竞赛项目", title:"比赛队友跑路", ch:[2, 3, 4], cond:function(s){ return s.week >= 9 && s.week <= 18; }, desc:"比赛前一周，队里最核心的人说要去实习，退赛。",
+    opts:[
+    {label:"自己扛下来", hint:"精力 −30 · 竞赛 +3", fx:{energy:-30, contest:3, mood:-6, project:2}, text:"你化身ai，牺牲一整周的睡眠时间力挽狂澜。"},
+    {label:"弃赛", hint:"竞赛 −5 · 心态 +2", fx:{contest:-5, mood:2}, text:"你给主办方发了退赛邮件；或许这就是命。"}
+    ]},
+  {id:"R67", cat:"竞赛项目", title:"竞赛拿国奖", ch:[2, 3, 4, 5], weight:0.5, cond:function(s){ return s.stats.major >= 45 && s.stats.contest >= 50; }, desc:"名单公示，你在国家级一等奖的第三个位置看到了自己的名字。",
+    opts:[
+    {label:"截图，发给爸妈", hint:"竞赛 +10 · 硬标签「数模国奖」", fx:{contest:10, tag:"数模国奖", tagType:"hard", mood:15, rep:10}, text:"你妈发到家族群炫耀；你爸只回两个字：不错。"},
+    {label:"把下一个比赛报了", hint:"竞赛 +6 · 精力 −5", fx:{contest:6, energy:-5, mood:4}, text:"你把证书塞进抽屉；列表上还有三个比赛，你有自信拿下他们。"}
+    ]},
+  {id:"R68", cat:"实习秋招", title:"实习被 PUA", ch:[3, 4, 5, 6], cond:function(s){ return s.stats.intern > 5; }, desc:"「你这个水平，能来我们这儿实习是运气。」",
+    opts:[
+    {label:"忍着，把活干完", hint:"实习 +5 · 心态 −10", fx:{intern:5, mood:-10, energy:-10}, text:"你留了下来；转正那天，据说之前那人被投诉了。"},
+    {label:"直接走人", hint:"实习 −3 · 心态 +5", fx:{intern:-3, mood:5, comm:2}, text:"你交了离职申请；不为五斗米折腰。"}
+    ]},
+  {id:"R69", cat:"实习秋招", title:"实习转正", ch:[5, 6], cond:function(s){ return s.stats.intern >= 20; }, desc:"HR 把你叫进小会议室，桌上放着一份转正意向书。",
+    opts:[
+    {label:"争取转正", hint:"约 55% 成功 · offer 保底", roll:{p:0.55, ok:{fx:{flag:"returnOffer", intern:6, mood:15}, text:"「我们给你留一个名额」。"}, no:{fx:{mood:-15, intern:2}, text:"「今年没 HC」。"}}},
+    {label:"想试试大厂", hint:"心态 +2 · 实习 +2", fx:{mood:2, intern:2, flag:"noReturn"}, text:"你说想再看看；HR 笑笑，说年轻人有想法是好事。"}
+    ]},
+  {id:"R70", cat:"实习秋招", title:"简历被 HR 已读不回", ch:[5, 6, 7, 8], cond:function(s){ return s.chapter >= 5; }, desc:"投出第二十三份简历，状态栏还是「已投递」。",
+    opts:[
+    {label:"换个岗位再投", hint:"心态 −2 · 行动点 −0", fx:{mood:-2}, text:"你更改了简历方向。"},
+    {label:"找学长内推", hint:"行动点 −1 · 人脉 −1 · 内推机会", fx:{ap:-1, network:-1, flag:"referral", mood:3}, text:"学长给了内推渠道；三天后状态变成「简历评估中」。"},
+    {label:"拉黑这家公司", hint:"心态 +3", fx:{mood:3}, text:"你点了「不再关注」，世界清净了一点点。"}
+    ]},
+  {id:"R71", cat:"实习秋招", title:"面试撞车", ch:[6], cond:function(s){ return s.chapter === 6; }, desc:"同一天下午两家公司都要面试，一家在城东，一家在城西。",
+    opts:[
+    {label:"两家都接，打车横穿城市", hint:"精力 −30 · 心态 −5", fx:{energy:-30, mood:-5, flag:"twoInterviews"}, text:"第一家面完冲下楼；第二家迟到十二分钟，HR说我们再评估一下。"},
+    {label:"拒掉一家", hint:"口碑 −1", fx:{mood:-3, rep:-2}, text:"你打电话说明情况；对方说理解，然后不再联系。"},
+    {label:"装病改期", hint:"约 70% 成功", roll:{p:0.7, ok:{fx:{mood:3, comm:2}, text:"第二家HR 改到下周三。"}, no:{fx:{mood:-8, rep:-4}, text:"「我们这边比较着急」，你被刷掉。"}}}
+    ]},
+  {id:"R72", cat:"实习秋招", title:"大厂开奖日", ch:[6], cond:function(s){ return s.chapter === 6; }, desc:"群里从早上八点开始刷屏，有人晒 offer，有人晒录取证书。",
+    opts:[
+    {label:"水群", hint:"心态 −8 · 信息", fx:{mood:-8, flag:"knowsMarket"}, text:"什么？室友比我先上岸了?"},
+    {label:"不看，去跑步", hint:"心态 +3", fx:{mood:3, energy:-5}, text:"你跑了五公里回来洗澡；手机没有一条消息。"}
+    ]},
+  {id:"R73", cat:"实习秋招", title:"面试官全程不抬头", ch:[5, 6, 7, 8], cond:function(s){ return s.chapter >= 5; }, desc:"你讲了八分钟项目，对方一直看电脑，偶尔「嗯」一声。",
+    opts:[
+    {label:"硬着头皮讲完", hint:"沟通 −2 · 心态 −4", fx:{comm:-2, mood:-4}, text:"第九分钟他兴致缺缺地问了一个问题；你答完，他说「嗯，那今天就这样吧」。"},
+    {label:"停下来，反问他", hint:"沟通 +3 · 心态 +5", fx:{comm:3, mood:5, flag:"braveAsk"}, text:"你问：「您是不是对我的项目不太感兴趣？」他愣了一下，合上电脑，专心听你讲解。"}
+    ]},
+  {id:"R74", cat:"实习秋招", title:"群面被抢话", ch:[6], cond:function(s){ return s.chapter === 6; }, desc:"无领导小组讨论，你刚说到一半，对面的人打断了你的思路。",
+    opts:[
+    {label:"把观点说完", hint:"通过率 +10% · 口碑 −1", fx:{flag:"groupWin", comm:3, mood:3}, text:"你说「不好意思，我还没说完」。"},
+    {label:"让他说，后面再补充", hint:"通过率 −10%", fx:{flag:"groupLose", mood:-5}, text:"你等到最后，显示讨论结束也没找到开口机会。"}
+    ]},
+  {id:"R75", cat:"实习秋招", title:"offer 被毁约", ch:[6, 7, 8], cond:function(s){ return s.offers.length > 0 || s.signed; }, desc:"签约一个月后 HR 来电：「业务调整，这个岗位暂时不招了。」",
+    opts:[
+    {label:"据理力争，要违约金", hint:"沟通 +4 · 心态 −20", fx:{comm:4, mood:-20, money:3000, flag:"offerRevoked"}, text:"你说你熟知劳动法；最后拿到三千块和一句「抱歉」。"},
+    {label:"接受，重新投简历", hint:"心态 −25", fx:{mood:-25, flag:"offerRevoked"}, text:"你在第二天早上重新打开招聘软件。"}
+    ]},
+  {id:"R76", cat:"实习秋招", title:"春招名额突然放出", ch:[7], cond:function(s){ return s.chapter === 7; }, desc:"凌晨群里有人发：某大厂春招补录，只开两天。",
+    opts:[
+    {label:"立刻投", hint:"行动点 −1 · 机会", fx:{ap:-1, mood:4, flag:"springShot"}, text:"你半小时改完简历投出去；天亮时状态变成「已查看」。"},
+    {label:"观望两天再说", hint:"心态 −5", fx:{mood:-5}, text:"群里说名额半小时就满了。"}
+    ]},
+  {id:"R77", cat:"实习秋招", title:"公司要求提前入职", ch:[6, 7, 8], cond:function(s){ return s.offers.length > 0 || s.signed; }, desc:"「能不能下周一就来？项目比较急。」你的毕业旅行机票已买好。",
+    opts:[
+    {label:"答应，退掉机票", hint:"心态 −8 · 实习 +4", fx:{mood:-8, intern:4, flag:"earlyStart"}, text:"退票只退一半；周一早上九点你站在公司楼下，大风呼呼地吹。"},
+    {label:"拒绝，按原计划毕业", hint:"约 75% 不会被撤销", roll:{p:0.75, ok:{fx:{mood:6, energy:10}, text:"HR 说那就按原定时间来。"}, no:{fx:{mood:-12, flag:"offerRevoked"}, text:"HR 说「再评估一下」，第二天说了抱歉。"}}}
+    ]},
+  {id:"R78", cat:"第二人生", title:"二战自习室遇到前同事", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"自习室第三排一张熟悉的脸；他去年和你一起实习，后来没留下。",
+    opts:[
+    {label:"聊两句", hint:"心态 +5 · 人脉 +5", fx:{mood:5, network:5}, text:"聊了半小时；他说这次报了三个岗位，希望能中。"},
+    {label:"点头，继续看书", hint:"专业 +2", fx:{major:2, mood:-2}, text:"本来也不熟，当初就他最爱卷。"}
+    ]},
+  {id:"R79", cat:"第二人生", title:"考公上岸的室友", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"宿舍群里他发了张工作证照片，下面一排「恭喜」。",
+    opts:[
+    {label:"羡慕，回个红包", hint:"心态 −8 · 人脉 +2", fx:{mood:-8, money:-100, network:2}, text:"你发了 100 块；说沾沾喜气。"},
+    {label:"找他取经", hint:"沟通 +5 · 考公复习 +5%", fx:{comm:5, kaogong:5, mood:3}, text:"他发来一份资料：「申论很看运气，祝你好运。」"}
+    ]},
+  {id:"R80", cat:"第二人生", title:"家里最后通牒", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"「年底之前还定不下来，回来算来。」你爸的语气没有商量余地。",
+    opts:[
+    {label:"答应，给自己定个期限", hint:"心态 −5 · 时间压力", fx:{mood:-5, flag:"deadline"}, text:"你算了算还有四个月，最后一搏。"},
+    {label:"拒绝，再给我一年", hint:"心态 −3 · 沟通 +3", fx:{mood:-3, comm:3, flag:"refuseHome"}, text:"你说再给一年吧，爸爸一周没再主动和你说过话，最后妈妈转来了2000元，叫你注意身体。"}
+    ]},
+  {id:"R81", cat:"第二人生", title:"前公司回头捞人", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"你拒过的那个 offer，HR 又发来消息：「岗位又开了，还考虑吗？」",
+    opts:[
+    {label:"接受，先上岸", hint:"获得 offer", fx:{flag:"secondChanceOffer", mood:10}, text:"你说考虑；第二天签了意向书，薪水比去年低，但你还是低头了。"},
+    {label:"拒绝，我还想再试一次", hint:"心态 −5 · 韧性", fx:{mood:-5, flag:"refuseRechance"}, text:"你回「谢谢，不用了」。"}
+    ]},
+  {id:"R82", cat:"第二人生", title:"考公上岸 vs offer", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"二选一难题。",
+    opts:[
+    {label:"选编制", hint:"锁定考公结局", fx:{flag:"chooseCivil", mood:8}, text:"你略过 offer ，打开政审材料清单。"},
+    {label:"选 offer", hint:"锁定就业结局", fx:{flag:"chooseJob", mood:8}, text:"你给单位打电话说不去了；对方问「想好了？」你说想好了。"}
+    ]},
+  {id:"R83", cat:"第二人生", title:"春招最后一家", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"招聘会最后一天、最后一个展位，HR 正在收易拉宝。",
+    opts:[
+    {label:"冲上去递简历", hint:"±20% 通过率 · 单场定生死", roll:{p:0.55, ok:{fx:{flag:"springWin", mood:15}, text:"他放下易拉宝接过简历问三个问题，你答得比任何一次都好。"}, no:{fx:{mood:-15, flag:"springFail"}, text:"他说岗位招满了。"}}},
+    {label:"算了，回头再说", hint:"心态 −8", fx:{mood:-8}, text:"你在门口站了一会儿然后走了；那天风很大。"}
+    ]},
+  {id:"R84", cat:"第二人生", title:"同学都上岸了", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"朋友圈像集体报喜，只有你，无声无息。",
+    opts:[
+    {label:"把朋友圈关了", hint:"心态 −10 · 专注", fx:{mood:-10, major:2}, text:"你关了朋友圈，把手机扣在桌上。"},
+    {label:"问自己要不要将就", hint:"心态 −6 · 想清楚", fx:{mood:-6, comm:2, flag:"considerCompromise"}, text:"你列了张表：想要什么、能接受什么、不能接受什么；果然还是想试试更好的可能。"}
+    ]},
+  {id:"R85", cat:"第二人生", title:"考研复试被刷", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"复试成绩出来，你排在录取名额后面两位。",
+    opts:[
+    {label:"立刻转春招", hint:"心态 −20 · 转线", fx:{mood:-20, flag:"turnSpring", comm:2}, text:"你在自习室坐到晚上；第二天早上打开电脑开始写简历。"},
+    {label:"准备调剂", hint:"心态 −12 · 机会", fx:{mood:-12, kaoyan:5, flag:"adjust"}, text:"你查了分数线，还有3个学校有录取的可能。"}
+    ]},
+  {id:"R86", cat:"第二人生", title:"家里生意需要人", ch:[8], cond:function(s){ return s.chapter === 8; }, desc:"你爸决定扩一个门面，缺一个小老板；他说：你要是没找到，就回来好了。",
+    opts:[
+    {label:"回家", hint:"隐藏结局「回家」", fx:{flag:"hometown", mood:6}, text:"或许这样的人生，才是你一直想追寻的幸福。"},
+    {label:"拒绝，再撑一年", hint:"心态 −5", fx:{mood:-5, flag:"refuseHome"}, text:"人，要克服很多孤独的时刻。"}
+    ]},
+  {id:"R87", cat:"隐藏线", title:"天使投资人", ch:[3, 4, 5, 6], hidden:true, weight:0.35, cond:function(s){ return s.stats.project >= 70 && s.flags.startupClub; }, desc:"路演结束，一个穿灰夹克的人拦住你：「我可以投资你。」",
+    opts:[
+    {label:"坐下来聊", hint:"开启创业线", fx:{flag:"startupPath", mood:10, network:5}, text:"咖啡馆聊了三小时；他说第一笔给五十万，要10%股份。"},
+    {label:"婉拒，先把毕业搞定", hint:"心态 −3", fx:{mood:-3, flag:"refuseInvest"}, text:"你说现在不是时候；他留了张名片，说想清楚再联系。"}
+    ]},
+  {id:"R88", cat:"隐藏线", title:"创业伙伴邀约", ch:[4, 5, 6], hidden:true, weight:0.35, cond:function(s){ return s.stats.contest >= 60 && s.stats.network >= 60; }, desc:"一起打比赛的队友找你：「我们出来干吧，我已经找到两个客户了。」",
+    opts:[
+    {label:"一起干", hint:"开启创业线", fx:{flag:"startupPath", mood:8, network:3, energy:-10}, text:"咖啡店四个人拼了一杯奶茶，公司就这么建立了。"},
+    {label:"拒绝", hint:"心态 −3", fx:{mood:-3}, text:"你说想先去大厂看看；他表示理解。"}
+    ]},
+  {id:"R89", cat:"隐藏线", title:"毕业论文选题", ch:[6], hidden:true, desc:"导师给两个方向：他手上的课题好毕业，你自己想做的没人做过。",
+    opts:[
+    {label:"选导师的课题", hint:"稳 · 项目 +5", fx:{project:5, mood:3, flag:"safeThesis"}, text:"数据现成，按部就班，顺利得有点无聊。"},
+    {label:"选自己的方向", hint:"约 50% 出彩", roll:{p:0.5, ok:{fx:{project:10, major:4, mood:10, flag:"boldThesis"}, text:"做出点数据，导师说「这个可以往下做」。"}, no:{fx:{project:-3, mood:-10, weak:"研究方法"}, text:"数据拿不到只能换题，只给自己剩了三个月。"}}}
+    ]},
+  {id:"R90", cat:"隐藏线", title:"毕设答辩追问", ch:[7], hidden:true, desc:"答辩席上老师翻到第三章，问：「你自己真的懂你在写什么吗？」",
+    opts:[
+    {label:"如实回答", hint:"沟通 +4 · 心态 +5", fx:{comm:4, mood:5, project:2}, text:"你说只做到能复现，但是不是很稳定；老师点头说这很正常。"},
+    {label:"编一个解释", hint:"薄弱点", fx:{weak:"研究方法", mood:-8}, text:"你编了两句，老师皱起了眉。"}
+    ]}
 ];
 
 </script>
@@ -3737,31 +3314,31 @@ window.G = window.G || {};
 G.ENDINGS = [
   {
     id:'dropout', name:'休学', tone:'bad',
-    quote:'先治病吧。学位可以等，人不能等。',
+    quote:'先治病吧。活着要紧。',
     pred:function(r){ return r.grad === '休学'; },
     text:'你在教务处填了一张表，理由栏写了「身体原因」。\n辅导员说，休学一年，随时可以回来。\n\n你回到老家，每天早上七点自然醒。\n有一天你路过高中，看见穿校服的孩子在跑操，忽然想不起自己大四在忙什么。\n\n秋招还在进行，只是和你没关系了。'
   },
   {
     id:'home', name:'回家', tone:'warm',
-    quote:'另一种活法，也是活法。',
+    quote:'常回家看看。',
     pred:function(r){ return r.hometown; },
     text:'家里的生意缺人，你回去接了。\n仓库、账本、送货、和供货商吵架，一样都不比面试轻松。\n\n过年时亲戚问你做什么工作，你说「在家帮忙」。\n他们「哦」了一声，转头去问考上公务员的表哥。\n\n你爸在厨房里把最后一个菜端出来，说：回来就好。'
   },
   {
     id:'jobless2', name:'家里蹲', tone:'bad',
-    quote:'两次秋招，两次春招，都没有你的名字。',
+    quote:'孩子，爸妈养你。',
     pred:function(r){ return r.job === 'D' && r.secondRun === false && !r.spring; },
     text:'第二年六月，你还在投简历。\n招聘软件上的「已读」两个字，你数过大概三百多次。\n\n同学群里开始有人发工位照片。\n你把群消息设成免打扰，然后一个人在出租屋里煮了包面。\n\n你妈打电话来，说没事，慢慢找。\n你说嗯，然后把电话挂了，坐了很久。'
   },
   {
     id:'ipo', name:'自己当老板', tone:'gold',
-    quote:'你没有进大厂。你自己造了一个。',
+    quote:'大厂有什么了不起，你是创立大厂的人。',
     pred:function(r){ return r.startup === '上市'; },
     text:'敲钟那天，你穿了一身不太合身的西装。\n台下坐着最早那三个人，其中两个已经不在公司了。\n\n记者问你，当年为什么不去大厂。\n你想了想，说：因为没人要我。\n\n全场笑了，只有你知道这不是玩笑。\n那年秋招的你，投了三十七家，收到三个感谢信。'
   },
   {
     id:'acquired', name:'被收购', tone:'gold',
-    quote:'没有上市，但也没有输。',
+    quote:'没有上市，小赚一笔。',
     pred:function(r){ return r.startup === '被收购'; },
     text:'收购合同签完，你在会议室坐了很久。\n数字不小，但和你想象的「成功」不太一样。\n\n对方给的 title 是「产品总监」，工位在总部 17 楼。\n你忽然又变成了一名员工，只不过这次，简历上多了一行别人抄不走的东西。'
   },
@@ -3773,7 +3350,7 @@ G.ENDINGS = [
   },
   {
     id:'burned', name:'烧光', tone:'bad',
-    quote:'钱花完了，故事还没讲完。',
+    quote:'燃烧的是梦想。',
     pred:function(r){ return r.startup === '烧光' || r.startup === '跑路'; },
     text:'最后一个月，办公室的空调停了。\n你把电脑搬回家，坐在客厅地板上，看着账上剩下的 1834 块钱。\n\n合伙人说他要结婚了，不能再这样。\n你说理解，然后把他送到电梯口。\n\n那年秋招已经结束。你打开招聘软件，简历还是两年前那一版。'
   },
@@ -3785,13 +3362,13 @@ G.ENDINGS = [
   },
   {
     id:'newhand', name:'换牌成功', tone:'gold',
-    quote:'换了学校，也换了人生。',
+    quote:'你命由你不由天。',
     pred:function(r){ return (r.transfer === '985' || r.transfer === '211') && r.job !== 'D' && r.job !== 'C'; },
     text:'大二那场考试，你赢了一次。\n新学校的图书馆要刷卡，你第一次进去时，紧张得像个外人。\n\n两年后，秋招面试官翻到你的本科经历，说：\n「你们学校不错啊。」\n\n你笑了笑，没说这中间隔着一整年。'
   },
   {
     id:'gradschool', name:'再给自己三年', tone:'warm',
-    quote:'学历洗白，代价是又三年。',
+    quote:'我有一颗学习的心。',
     pred:function(r){ return r.kaoyan === '上岸'; },
     text:'拟录取名单出来那天，你在自习室坐了半小时，什么都没做。\n\n你给家里打电话，你妈第一句是「考上了？」\n第二句是「那是不是还要读三年」。\n\n你说对。她沉默了一下，说：家里给你打点钱。'
   },
@@ -3803,25 +3380,25 @@ G.ENDINGS = [
   },
   {
     id:'jobless', name:'毕业即失业', tone:'bad',
-    quote:'回家，明年再来。',
+    quote:'回家，明年再说。',
     pred:function(r){ return r.job === 'D'; },
     text:'毕业照拍完，你把学士服还了。\n宿舍楼里只剩下拖箱子的声音。\n\n你妈来接你，路上没问你工作的事，只说家里炖了汤。\n\n车开出校门时，你回头看了一眼。\n四年就这样结束了，像一局没打赢的游戏。'
   },
   {
     id:'saved', name:'兜底成功', tone:'normal',
-    quote:'先活下来，别的以后再说。',
+    quote:'先别饿死。',
     pred:function(r){ return r.job !== 'D' && r.job !== 'SS' && r.job !== 'S' && r.spring; },
     text:'春招最后一家，薪资比同学低了两千。\n签约的时候，HR 问你有没有别的 offer，你说没有。\n\n她说：那我们这边给你尽快安排入职。\n\n你走出写字楼，天已经黑了。你给自己买了一瓶可乐，站在路边喝完。\n至少，明天不用再刷招聘软件了。'
   },
   {
     id:'oneyearmore', name:'多读一年', tone:'bad',
-    quote:'钱和时间都花了。',
+    quote:'颗粒无收。',
     pred:function(r){ return r.transfer === '失败' && r.grad === '延毕'; },
     text:'转学没成，课又落下了一堆。\n大五那年，宿舍只剩你一个人，楼下的食堂换了承包商。\n\n你学会了在图书馆闭馆后从侧门溜出去。\n也学会了不问「值不值」这个问题。'
   },
   {
     id:'steady', name:'稳稳当当', tone:'normal',
-    quote:'不算赢，但没输。',
+    quote:'平平淡淡才是真。',
     pred:function(r){ return r.job === 'A'; },
     text:'一家中厂，十七薪，双休，通勤四十分钟。\n\n同学聚会上，去了大厂的人聊股票，去了国企的人聊编制。\n你说我挺好的，然后低头把最后一块肉夹走。\n\n第一年过年回家，你给爸妈各买了一件羽绒服。\n他们嘴上说贵，第二天就穿上了。'
   },
@@ -3926,7 +3503,7 @@ G.newState = function(majorKey, majorName, familyKey){
     totalEvents:0,
     lastEventWeek:-99,
 
-    transfer:{ known:false, trueIntel:false, prep:0, applied:false, done:false, result:null },
+    transfer:{ known:false, trueIntel:false, inquired:false, prep:0, applied:false, done:false, result:null },
     routes:{ kaoyan:0, kaogong:0 },
     yearGoal:null,
     yearGoalChapter:null,
@@ -4253,6 +3830,10 @@ G.load = function(){
     G.state.tags = G.state.tags || [];
     G.state.knows = G.state.knows || [];
     G.state.flags = G.state.flags || {};
+    if(G.state.transfer && G.state.transfer.inquired === undefined){
+      var reachedAsk = G.state.chapter > 2 || (G.state.chapter === 2 && (G.state.week || 1) >= 5);
+      G.state.transfer.inquired = !!(G.state.transfer.known && reachedAsk);
+    }
     return G.state;
   }catch(e){ console.warn('load failed', e); return null; }
 };
@@ -4874,11 +4455,11 @@ var U = G.ui;
 /* ---------------- 每周场景文案 ---------------- */
 F.SCENES = [
   [ /* 大一上 */
-    { t:'开学第一周', d:'行李箱轮子在水泥地上响。宿舍六楼，没有电梯。' },
-    { t:'军训', d:'太阳很毒，迷彩服第二天就馊了。教官说坚持一下，还有十三天。' },
-    { t:'百团大战', d:'主干道两边全是摊位，传单塞满了你的书包。' },
+    { t:'开学第一周', d:'什么！6层楼都没电梯？！' },
+    { t:'军训', d:'教官，我不是装晕，我是真晕倒了。' },
+    { t:'百团大战', d:'哎呀~我好热门啊。' },
     { t:'第一堂专业课', d:'老师在黑板上写了三行公式，说「这些高中都学过吧」。' },
-    { t:'期中', d:'图书馆的位置开始难抢。你发现有人早上六点就来占座。' },
+    { t:'期中', d:'图书馆！我来了！' },
     { t:'冬天来了', d:'暖气不热，你在被子里背单词。手机屏幕照得脸发白。' }
   ],
   [ /* 大一下 */
@@ -4896,25 +4477,25 @@ F.SCENES = [
     { t:'冬至', d:'宿舍楼下有人卖汤圆。你买了一碗，坐在台阶上吃完。' }
   ],
   [ /* 大二下 */
-    { t:'转学考试', d:'如果报名了，这学期有一场考试，能改变你简历的第一行。' },
+    { t:'转学考试', d:'我需要学历这个敲门砖。' },
     { t:'保研名单', d:'学长学姐的保研结果在群里传。你算了算自己的绩点。' },
     { t:'挑战杯', d:'赛程过半，队友开始消失。你一个人改 PPT 到凌晨。' },
     { t:'春天很短', d:'你忽然意识到，大学已经过去一半了。' },
-    { t:'期末', d:'这次你没有通宵。因为你知道通宵也补不回来了。' }
+    { t:'期末', d:'老师，你的重点怎么有一整本书啊？' }
   ],
   [ /* 大三上 */
     { t:'实习季', d:'招聘软件上第一次出现了「大三优先」。你把简历传了上去。' },
-    { t:'开题', d:'导师说，题目不要选太大。你选了第三个，因为他没有反对。' },
-    { t:'同辈压力', d:'朋友圈有人在晒大厂实习的工牌。你点了个赞。' },
+    { t:'开题', d:'导师说，别选难毕业的。你选了第三个，因为他没有反对。' },
+    { t:'同辈压力', d:'这家伙竟然能去大厂实习？' },
     { t:'秋招预热', d:'上一届的秋招结果陆续出来。有人在群里发「上岸了」。' },
     { t:'冬天', d:'你算了一下，距离毕业还有 20 个月。' }
   ],
   [ /* 大三下 */
-    { t:'暑期实习', d:'这是秋招前最后一次能往简历上加东西的机会。' },
+    { t:'暑期实习', d:'这是秋招前最后的机会。' },
     { t:'提前批', d:'有些公司已经开始提前批了，比正式秋招早三个月。' },
     { t:'简历定稿', d:'你把简历改了十一版。第一版和第十一版几乎没有区别。' },
-    { t:'六月', d:'校园里全是拍毕业照的人。明年就轮到你了。' },
-    { t:'暑假前', d:'你在宿舍收拾东西，忽然有点不想走。' }
+    { t:'六月', d:'学长不要毕业啊！' },
+    { t:'暑假前', d:'或许有天自己也会成为学长吧。' }
   ],
   [ /* 大四上 */
     { t:'秋招开闸', d:'九月一号。招聘网站首页换成了红色横幅。' },
@@ -4925,17 +4506,17 @@ F.SCENES = [
   ],
   [ /* 大四下 */
     { t:'最后半年', d:'课基本没了，宿舍楼里的人一天比一天少。' },
-    { t:'毕设', d:'导师问你进度，你说在做。其实你昨天才打开文档。' },
+    { t:'毕设', d:'老师，论文在做了。' },
     { t:'春招', d:'补录、补招、最后一批。机会比秋天少，但还有。' },
     { t:'答辩季', d:'走廊里全是穿正装的人。你也在里面。' },
     { t:'毕业', d:'论文交了，三方签了，或者都没签。反正要走了。' }
   ],
   [ /* 毕业后一年 */
-    { t:'毕业后', d:'没有课表，没有宿舍，没有辅导员。只有你自己。' },
-    { t:'自习室', d:'早上八点，位置已经坐了一半。你把书包放在靠窗的位置。' },
+    { t:'毕业后', d:'没有学习环境，如同无头苍蝇。' },
+    { t:'自习室', d:'图书馆里全是比自己小的学生。' },
     { t:'面试', d:'HR 问你为什么毕业一年还没工作。你准备了一个答案。' },
     { t:'年底', d:'日历翻到最后一个月。你知道时间不多了。' },
-    { t:'春天', d:'楼下的树又绿了。这是第二次看它绿。' }
+    { t:'春天', d:'春天总会到来。' }
   ]
 ];
 
@@ -4956,9 +4537,9 @@ F.startNew = function(majorKey, majorName, familyKey){
 F.ONBOARD_PAGES = [
   function(){
     return {
-      title:'这五年怎么过',
+      title:'怎么规划四年大学生活',
       html:
-        '<p class="ob-lead">你是双非二本，学校不会给你加分。<b>但每一周你都能给自己加一点。</b></p>' +
+        '<p class="ob-lead">每周都可以离自己的目标近一点。</p>' +
         '<div class="ob-list">' +
           '<div class="ob-item"><span class="n">1</span><span><b>一回合 = 一周</b>。每周从行动卡里选一张，花掉行动点（AP）后时间前进一周。</span></div>' +
           '<div class="ob-item"><span class="n">2</span><span>每学期 <b>20 AP / 20 周</b>。1 AP 的卡一周做一次，2 AP 的卡等于占两周，所以「休息」也是一种策略。</span></div>' +
@@ -4973,9 +4554,9 @@ F.ONBOARD_PAGES = [
              '<td>' + x.d + '</td><td>' + x.e + '</td></tr>';
     }).join('');
     return {
-      title:'六维分别影响什么',
+      title:'六维说明',
       html:
-        '<p class="ob-lead">简历分、笔试、面试、转学、答辩，全靠这六项。数值高的项目成长会变慢，<b>一学期只够主攻 1–2 项</b>。</p>' +
+        '<p class="ob-lead">简历分、笔试、面试、答辩皆依赖于六维数值。数值高的维度成长减缓，建议一学期主攻 1–2 项。</p>' +
         '<table class="rules-table"><tr><th>属性</th><th>怎么涨</th><th>影响什么</th></tr>' + rows + '</table>' +
         '<p class="rules-p" style="margin-top:10px">简历分 = 学历×30% + 项目×15% + 实习×20% + 竞赛×15% + 专业×10% + 沟通×10% + 标签。</p>'
     };
@@ -4985,7 +4566,7 @@ F.ONBOARD_PAGES = [
       return '<div class="rules-kv"><span class="k">' + x.k + '</span><span class="v">' + x.d + '；' + x.e + '</span></div>';
     }).join('');
     return {
-      title:'资源与学年目标',
+      title:'其余数值与学年目标',
       html:
         '<p class="ob-lead">除了六维，你还有五项资源要管：</p>' + res +
         '<p class="ob-lead" style="margin-top:16px">另外，<b>每学年开始会让你选一个目标</b>：绩点 / 研究 / 实习 / 创业。</p>' +
@@ -5154,10 +4735,10 @@ F.renderStage = function(){
   var sc = scenes[(s.week - 1) % scenes.length];
   var tips = [];
   if(s.res.money < 0) tips.push('你现在欠钱了：只能去打工（兼职 / 家教）把余额补到 0 以上。');
-  if(s.ap <= 2) tips.push('这个学期的行动点快见底了。');
-  if(s.res.energy <= 30) tips.push('你已经连着几天没睡好。');
-  if(s.res.mood <= 30) tips.push('你有点撑不住了。');
-  if(s.week === 20) tips.push('这是本学期的最后一周。');
+  if(s.ap <= 2) tips.push('学期快结束了。');
+  if(s.res.energy <= 30) tips.push('感觉身体被掏空。');
+  if(s.res.mood <= 30) tips.push('我还能看到明天的太阳吗。');
+  if(s.week === 20) tips.push('本学期最后一舞。');
   if(!tips.length) tips.push('第 ' + s.week + ' 周。还有 ' + (20 - s.week) + ' 周。');
 
   var storyHtml =
@@ -5174,7 +4755,7 @@ F.renderStage = function(){
 
 F.actionsHTML = function(){
   var s = G.state;
-  var cards = G.ACTIONS.slice();
+  var cards = G.ACTIONS.filter(function(c){ return !(c.hidden && c.hidden(s)); });
   var mcKey = G.MAJORS[s.major].card;
   var mc = G.MAJOR_ACTIONS[mcKey];
   if(mc) cards.splice(2, 0, mc);
@@ -5452,7 +5033,7 @@ F.advance = function(){
     s.week++;
     s.turn++;
     U.toast('病倒了', 'down', '跳过一周');
-    G.log('你发烧了，请了一周假。醒来时，桌上堆着三份打印的材料。', 'bad');
+    G.log('你发烧了，请了一周假。', 'bad');
   }
   if(s.res.mood <= 0){
     s.ending = 'dropout';
@@ -5691,7 +5272,7 @@ F.baoyanGate = function(cb){
     eyebrow:'第四年末 · 保研名额',
     title:'你有一个保底的研究生',
     body:'<p>三个专利换来的保研名额，现在生效了。</p>' +
-         '<p>接受就去读研；也可以先留着，第五年末还能用。</p>',
+         '<p>接受就去读研；也可以先留着，没有机会再读。</p>',
     opts:[
       { label:'现在就接受（读研）', hint:'结局锁定为「再给自己三年」',
         onClick:function(){
@@ -5702,10 +5283,10 @@ F.baoyanGate = function(cb){
           U.refresh();
           cb();
         } },
-      { label:'留到第五年末再看', hint:'先找工作，明年这个名额还在',
+      { label:'没有机会再读', hint:'先找工作，明年这个名额还在',
         onClick:function(){
           s.flags.baoyanDeferred = true;
-          G.log('保研名额先留着，明年再说。', 'event');
+          G.log('保研名额先留着。', 'event');
           cb();
         } }
     ]
@@ -5729,8 +5310,8 @@ F.VACATIONS = [
     fx:{ intern:3, money:400 }, minCh:0 },
   { id:'vol',   name:'支教 / 社会实践', ap:1, desc:'沟通 +3 · 声望 +8',
     fx:{ comm:3, rep:8 }, minCh:0 },
-  { id:'trans', name:'准备转学', ap:2, desc:'材料 +30%（仅大二）',
-    fx:{}, minCh:2, maxCh:3, custom:'transfer' },
+  { id:'trans', name:'准备转学（还能这样？）', ap:2, desc:'材料 +30%（仅大二）',
+    fx:{}, minCh:2, maxCh:3, custom:'transfer', hidden:function(s){ return !s.transfer.inquired; } },
   { id:'summer',name:'大厂暑期实习', ap:3, desc:'实习 +15 · 转正机会（仅大三）',
     fx:{ intern:15, flag:'summerIntern' }, minCh:4, maxCh:5 },
   { id:'study', name:'考研 / 考公复习', ap:1, desc:'对应路线 +10%（大三起）',
@@ -5748,6 +5329,7 @@ F.vacation = function(cb){
 
   function panel(){
     var opts = F.VACATIONS.filter(function(v){
+      if(v.hidden && v.hidden(s)) return false;
       if(s.chapter < v.minCh) return false;
       if(v.maxCh !== undefined && s.chapter > v.maxCh) return false;
       return true;
@@ -5796,7 +5378,7 @@ F.vacation = function(cb){
               else {
                 U.modal({
                   eyebrow:'寒暑假结束', title:'开学',
-                  body:'<p>你把行李箱从床底拖出来，重新装了一遍。</p>',
+                  body:'<p>妈妈咪呀！我不想上学！</p>',
                   size:'narrow',
                   footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="vac-go">回学校</button></div>',
                   onMount:function(pp){
@@ -5824,9 +5406,8 @@ F.FIXED = {};
 F.FIXED['0:1'] = function(done){
   U.modal({
     eyebrow:'序章 · 报到', title:'双非二本',
-    body:'<p>录取通知书上印着一行小字，你妈念了三遍才念顺。</p>' +
-         '<p>学校在城市的边上。坐了两趟地铁，一趟公交，最后一段路没有站牌。</p>' +
-         '<p>宿舍六楼，没有电梯。你把箱子拖上去的时候，听见有人在楼上喊「新来的？」</p>',
+    body:'<p>学校在荒郊野岭，入校如进山。</p>' +
+         '<p>教学楼离宿舍八百里远，爬到宿舍六楼。</p>',
     size:'narrow',
     footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="f-ok">推开那扇门</button></div>',
     onMount:function(p){
@@ -5843,7 +5424,7 @@ F.FIXED['0:5'] = function(done){
     eyebrow:'第一次班会', title:'自我介绍',
     body:'<p>教室里坐满了人。辅导员说，每个人上台讲两句，说说你为什么选这个专业。</p>',
     opts:[
-      { label:'上台讲，说清楚自己的想法', hint:'沟通 +3 · 声望 +5', onClick:function(){
+      { label:'上台讲，我是真的喜欢我们专业', hint:'沟通 +3 · 声望 +5', onClick:function(){
           U.toastDeltas(G.applyFx({ comm:3, rep:5, mood:2 }));
           G.log('班会上你上台讲了两分钟。有人记住了你的名字。', 'action');
           U.refresh(); done();
@@ -5861,7 +5442,7 @@ F.FIXED['0:9'] = function(done){
   var s = G.state;
   U.modal({
     eyebrow:'职业规划课', title:'你想走哪条路',
-    body:'<p>老师说：「现在想清楚，比大四再想清楚，能多三年。」</p>' +
+    body:'<p>老师说：「同学们，时间就是金钱。」</p>' +
          '<p>你真的一时想不清楚。但总要挑一个先写着。</p>',
     opts:[
       { label:'就业：去公司上班', hint:'秋招路线 · 项目/实习优先', onClick:function(){
@@ -5869,12 +5450,12 @@ F.FIXED['0:9'] = function(done){
           G.log('你在规划表上填了「就业」。', 'action');
           U.toast('路线', 'up', '就业'); done();
       } },
-      { label:'考研：先读个研', hint:'考研路线 · 专业/绩点优先', onClick:function(){
+      { label:'考研：先读个研？', hint:'考研路线 · 专业/绩点优先', onClick:function(){
           s.flags.routeGrad = true; s.routes.kaoyan += 10;
           G.log('你在规划表上填了「考研」。', 'action');
           U.toast('路线', 'up', '考研'); done();
       } },
-      { label:'考公：进体制', hint:'考公路线 · 沟通/声望优先', onClick:function(){
+      { label:'考公：铁饭碗', hint:'考公路线 · 沟通/声望优先', onClick:function(){
           s.flags.routeCivil = true; s.routes.kaogong += 10;
           G.log('你在规划表上填了「考公」。', 'action');
           U.toast('路线', 'up', '考公'); done();
@@ -5906,14 +5487,14 @@ F.FIXED['0:17'] = function(done){
 /* 大一下 W6 · 转学信息 */
 F.FIXED['1:6'] = function(done){
   var s = G.state;
-  s.transfer.known = true;
   U.modal({
     eyebrow:'第一章 · 一条帖子', title:'二本可以转学',
-    body:'<p>深夜，你在贴吧刷到一条帖子：《大二可以申请转学，考上了就是 211》。</p>' +
+    body:'<p>深夜，你在贴吧刷到一条帖子：《大二可以申请转学》。</p>' +
          '<p>评论区一片「假的吧」。但帖子的最后一句话是：</p>' +
-         '<p style="color:#ffc9b3">「名额很少，考试很难，但那是我唯一一次换掉第一学历的机会。」</p>',
+         '<p style="color:#ffc9b3">「名额很少，考试很难，但那是我唯一一次的机会。」</p>',
     opts:[
-      { label:'截图存下来', hint:'解锁转学线', onClick:function(){
+      { label:'截图存下来', hint:'记下线索', onClick:function(){
+          s.transfer.known = true;
           G.log('你把那张截图存进了相册，命名为「以后再说」。', 'event');
           U.toast('转学', 'up', '线索 +1');
           done();
@@ -5960,7 +5541,7 @@ F.FIXED['1:10'] = function(done){
 /* 大二上 W5 · 转学打听 */
 F.FIXED['2:5'] = function(done){
   var s = G.state;
-  if(s.transfer.done){ return done(); }
+  if(!s.transfer.known || s.transfer.done){ return done(); }
   var hasIntel = s.stats.network >= 35;
   U.modal({
     eyebrow:'第二章 · 打听', title:'名额与门槛',
@@ -5971,14 +5552,15 @@ F.FIXED['2:5'] = function(done){
         hint:'行动点 −1 · 材料完整度 +10%',
         onClick:function(){
           s.ap = Math.max(0, s.ap - 1);
+          s.transfer.inquired = true;
           s.transfer.prep = Math.min(100, s.transfer.prep + 10);
           if(hasIntel){
             s.transfer.trueIntel = true;
             G.log('学长给了你一份去年的名额表。', 'good');
             U.modal({
               eyebrow:'真情报', title:'今年有 2 个名额',
-              body:'<p>「今年开了两个名额，一所 211，一所一本。985 那个系没开。」</p>' +
-                   '<p>他压低声音：「评分里竞赛占两份，专业占一份。绩点够线就行。」</p>' +
+              body:'<p>「听说今年竞争激烈，你好好考虑一下。」</p>' +
+                   '<p>他压低声音：「评分里竞赛比较重要，专业次要。绩点够线就行。」</p>' +
                    '<p style="color:#9ecfe4">转学评分 =（竞赛 × 2 + 专业能力）÷ 3 + 骰点修正</p>',
               size:'narrow',
               footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="f-ok">记下来</button></div>',
@@ -6015,7 +5597,7 @@ F.FIXED['2:10'] = function(done){
   } else {
     G.addTag('六级未过', 'negative');
     G.gainRes('mood', -6);
-    body = '<p><b style="color:#f0a6c0">398</b>。差了 27 分。</p><p>你决定大三再考一次。后来没考。</p>';
+    body = '<p><b style="color:#f0a6c0">398</b>。差了 27 分。</p><p>有时间再说吧。</p>';
     G.sfx.lose();
   }
   U.modal({
@@ -6031,7 +5613,7 @@ F.FIXED['2:10'] = function(done){
 /* 大二上 W12 · 转学申请 */
 F.FIXED['2:12'] = function(done){
   var s = G.state;
-  if(s.transfer.done) return done();
+  if(!s.transfer.inquired || s.transfer.done) return done();
   var okGpa = s.gpa >= G.TRANSFER.req.gpa;
   var okMajor = s.stats.major >= G.TRANSFER.req.major;
   var okMoney = s.res.money >= 800;
@@ -6050,12 +5632,12 @@ F.FIXED['2:12'] = function(done){
           if(okGpa && okMajor){
             s.transfer.applied = true;
             G.log('转学申请提交成功。', 'good');
-            U.alert('材料寄出', '<p>你在快递单上写下收件地址，手有点抖。</p><p>大二下第三周，考试。</p>', function(){
+            U.alert('材料寄出', '<p>能心想事成吗？</p><p>大二下第三周，考试。</p>', function(){
               U.refresh(); done();
             }, '等通知');
           } else {
             G.log('转学申请被退回：条件不符。', 'bad');
-            U.alert('被退回', '<p>教务处的老师把材料推回来：「绩点不够，或者专业不达标。回去再练练。」</p>', function(){
+            U.alert('被退回', '<p>不达标。</p>', function(){
               U.refresh(); done();
             }, '知道了');
           }
@@ -6081,7 +5663,7 @@ F.FIXED['3:3'] = function(done){
   var q = {
     engineering:'面试官问：你做过最有技术含量的东西是什么？讲讲原理。',
     humanities:'面试官问：你为什么想转到我们学校？',
-    science:'面试官问：你最近读过的一篇论文，讲了什么？'
+    science:'面试官问：你最喜欢的假说是哪个？'
   };
   G.mini.diceOne({
     title:'转学面试', tagline:'大二下 · 第三周',
@@ -6148,7 +5730,7 @@ F.FIXED['4:6'] = function(done){
   var s = G.state;
   U.modal({
     eyebrow:'第四章 · 实习季', title:'第一份实习',
-    body:'<p>招聘软件上，「大三优先」的标签第一次出现了。你打开简历，发现自己能写的东西不到一页。</p>',
+    body:'<p>招聘软件上，「大三优先」的标签第一次出现了。发出消息鲜有回复。</p>',
     opts:[
       { label:'投大厂实习（2 AP）', hint:'难度高 · 实习 +15', onClick:function(){
           s.ap = Math.max(0, s.ap - 2);
@@ -6170,7 +5752,7 @@ F.FIXED['4:6'] = function(done){
       { label:'找一家本地公司（1 AP）', hint:'实习 +7 · 稳', onClick:function(){
           s.ap = Math.max(0, s.ap - 1);
           U.toastDeltas(G.applyFx({ intern:7, mood:2 }));
-          G.log('在一家本地公司实习，活不多，但要坐班。', 'action');
+          G.log('在离家近的地方打打杂。', 'action');
           done();
       } },
       { label:'不实习，先把绩点刷上去', hint:'专业 +4 · 心态 +2', onClick:function(){
@@ -6185,7 +5767,7 @@ F.FIXED['4:6'] = function(done){
 F.FIXED['4:14'] = function(done){
   U.modal({
     eyebrow:'第四章 · 开题', title:'毕业论文选题',
-    body:'<p>导师给了三个方向。他说：「选一个你能做完的，别选一个你想做的。」</p>',
+    body:'<p>导师给了三个方向。他说：「以写完论文为目的。」</p>',
     opts:[
       { label:'选导师手上的课题', hint:'项目 +5 · 稳', onClick:function(){
           U.toastDeltas(G.applyFx({ project:5, mood:2 }));
@@ -6249,8 +5831,8 @@ F.FIXED['5:14'] = function(done){
   var s = G.state;
   var score = G.resumeScore();
   var advice = score >= 70 ? '这份简历，能进大部分公司的初筛。'
-             : score >= 55 ? '还可以，但大厂会卡。'
-             : '有点空。HR 会看到第一行就划过去。';
+             : score >= 55 ? '大厂的希望不大。'
+             : '鲜有问津。';
   U.modal({
     eyebrow:'第五章 · 简历定稿', title:'简历分 ' + score,
     body:'<p>' + advice + '</p>' +
@@ -6283,7 +5865,7 @@ F.FIXED['7:4'] = function(done){
   }
   U.modal({
     eyebrow:'余韵篇 · 春招', title:'最后的补录',
-    body:'<p>春招开始了。岗位比秋招少一大半，节奏快，很多公司只开一周。</p>' +
+    body:'<p>春招开始了。岗位比秋招少一大半，真的还有机会吗。</p>' +
          '<p>你已经没有挑的余地了。</p>',
     opts:[
       { label:'投 3 家（1 AP）', hint:'需要跑酷投递', onClick:function(){
@@ -6379,17 +5961,17 @@ F.FIXED['7:8'] = function(done){
               if(r.wins >= 3){
                 G.gainRes('mood', 20); G.gainStat('project', 5);
                 G.log('答辩优秀。', 'good');
-                U.alert('优秀毕设', '<p>答辩主席说：「这个学生基础不错。」</p><p>你在走廊里站了一会儿，然后笑出了声。</p>', function(){ U.refresh(); done(); }, '继续');
+                U.alert('优秀毕设', '<p>答辩主席说：「有新意的想法。」</p><p>你在走廊里站了一会儿，然后笑出了声。</p>', function(){ U.refresh(); done(); }, '继续');
               } else if(r.wins === 2){
                 G.gainRes('mood', 6);
                 G.log('答辩通过。', 'good');
-                U.alert('通过', '<p>老师说了句「可以了，下一个」。你收拾东西的时候手还在抖。</p>', function(){ U.refresh(); done(); }, '继续');
+                U.alert('通过', '<p>老师说了句「还行吧」。你收拾东西的时候手还在抖。</p>', function(){ U.refresh(); done(); }, '继续');
               } else {
                 G.addTag('延毕','negative');
                 s.delaySemesters += 1;
                 G.gainRes('mood', -18);
                 G.log('答辩没过，需要补答辩。', 'bad');
-                U.alert('需要补答辩', '<p>老师说：「你这部分自己都没搞明白。」</p><p>补答辩在七月。你的毕业证要晚一点拿。</p>', function(){ U.refresh(); done(); }, '知道了');
+                U.alert('需要补答辩', '<p>老师说：「你浪费了你的四年。」</p><p>补考在7月，你的毕业证会比别人迟一些发。</p>', function(){ U.refresh(); done(); }, '知道了');
               }
             }
           });
@@ -6404,12 +5986,12 @@ F.FIXED['7:14'] = function(done){
   if(s.signed){
     U.modal({
       eyebrow:'余韵篇 · 选择', title:'已经签了',
-      body:'<p>三方协议在抽屉里。你偶尔会想，如果当初再冲一次，会不会不一样。</p>',
+      body:'<p>三方协议在抽屉里。你偶尔会想，再努力一些，是不是就有更光明的未来。</p>',
       opts:[
         { label:'就这样，安心毕业', hint:'心态 +5', onClick:function(){
             G.gainRes('mood', 5); done();
         } },
-        { label:'毁约，冲一次更好的', hint:'违约金 5000 · 风险', onClick:function(){
+        { label:'毁约，我要试试追梦', hint:'违约金 5000 · 风险', onClick:function(){
             G.gainMoney(-5000);
             s.signed = null;
             s.flags.brokeContract = true;
@@ -6422,7 +6004,7 @@ F.FIXED['7:14'] = function(done){
   } else {
     U.modal({
       eyebrow:'余韵篇 · 选择', title:'毕业前，最后决定',
-      body:'<p>离毕业还有一个多月。你可以继续找，也可以准备明年。</p>',
+      body:'<p>何去何从。</p>',
       opts:[
         { label:'准备秋招二战 / 考研 / 考公', hint:'进入第二人生', onClick:function(){
             s.flags.secondRun = true; done();
@@ -6448,8 +6030,7 @@ F.FIXED['7:18'] = function(done){
   var s = G.state;
   U.modal({
     eyebrow:'余韵篇 · 毕业', title:'毕业照',
-    body:'<p>学士服是租的，一天 40 块。拍照的时候太阳很大，所有人都在眯眼睛。</p>' +
-         '<p>宿舍要清空了。你把四年的东西装进两个箱子，其中一个箱子是空的。</p>',
+    body:'<p>宿舍已经清空，迈出这个门，从此以后就是大人了。</p>',
     footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="f-ok">合 影</button></div>',
     onMount:function(p){
       p.querySelector('#f-ok').addEventListener('click', function(){
@@ -6811,11 +6392,11 @@ D.makeCandidate = function(s, forcedPers){
     avatar:G.pick(G.LOVE_AVATARS[gender]),
     color1:colors[0], color2:colors[1],
     line:G.pick([
-      '在图书馆见过你几次，好像总坐同一个位置。',
+      '在图书馆见过你几次，下次一起学习吧。',
       '朋友圈里全是猫，签名是「别问，问就是在忙」。',
-      '聊天回得很快，但经常用表情包收尾。',
+      '聊天回得很快，但经常由你来收尾。',
       '第一次见面就问你以后想留在哪个城市。',
-      '说自己不着急，其实比谁都焦虑。',
+      '说自己不着急，其实很想恋爱。',
       '周末不是在自习室，就是在去自习室的路上。'
     ])
   };
@@ -7059,10 +6640,10 @@ G.mini.parkour = function(opts){
   var net = G.clamp(G.state.stats.network, 0, 100);
   var ease = P.easeMin + (net/100) * (P.easeMax - P.easeMin);
   var tickMs = Math.round(P.tick * ease);
-  var netLabel = net >= 80 ? '内推直达，HR 的动作像在放慢镜头'
-               : net >= 55 ? '有人帮你打过招呼，头像明显慢了一点'
+  var netLabel = net >= 80 ? '内推直达'
+               : net >= 55 ? '有人帮你打过招呼，hr收摊明显慢了一点'
                : net >= 30 ? '正常节奏'
-               : '人情生疏，头像跑得很快';
+               : '人情生疏，hr收拾完桌子风驰电掣跑了';
   var hits = 0, misses = 0, running = false, ended = false;
   var startAt = 0, rafId = null, moveTimer = null, endTimer = null;
   var avatarEl, hitsEl, missEl, fillEl, arenaEl;
@@ -7086,7 +6667,7 @@ G.mini.parkour = function(opts){
       '<div class="pk-hint-lock" id="pk-lock">' +
         '<div>' +
           '<h3>准备好了吗</h3>' +
-          '<p>5 秒，点中 HR 头像 ' + target + ' 次。<br>手会抖，这很正常。</p>' +
+          '<p>5 秒，点中 HR 头像 ' + target + ' 次。<br>加油。</p>' +
           '<p style="color:#c9c4b8;font-size:12px;margin-bottom:18px">人脉 ' + Math.round(net) + ' → ' + netLabel + '</p>' +
           '<button class="btn btn-primary btn-lg" id="pk-start">开 始</button>' +
         '</div>' +
@@ -7154,9 +6735,9 @@ G.mini.parkour = function(opts){
 
     var tier, label, sub, color;
     if(hits >= great){ tier = 'great'; label = '大成功'; color = '#f2d06b'; sub = '三份简历全部进初筛，其中一份盖了免笔试的章。'; }
-    else if(hits >= target){ tier = 'good'; label = '成功'; color = '#9ecfe4'; sub = '三份简历都进了初筛。HR 的头像在你眼前晃了一下。'; }
-    else if(hits >= meh){ tier = 'meh'; label = '勉强'; color = '#f2d06b'; sub = '只有一家进了初筛。另外两家在你点下去之前就关了窗口。'; }
-    else { tier = 'fail'; label = '失败'; color = '#f0a6c0'; sub = '全部已读不回。你甚至不确定自己有没有点中过。'; }
+    else if(hits >= target){ tier = 'good'; label = '成功'; color = '#9ecfe4'; sub = '三份简历都进了初筛。HR 发来笔试邀约。'; }
+    else if(hits >= meh){ tier = 'meh'; label = '勉强'; color = '#f2d06b'; sub = '只有一家进了初筛。'; }
+    else { tier = 'fail'; label = '失败'; color = '#f0a6c0'; sub = '全部已读不回。你甚至不确定自己有没有发过简历。'; }
 
     if(tier === 'great' || tier === 'good') G.sfx.win(); else G.sfx.lose();
 
@@ -7455,7 +7036,7 @@ G.mini.diceSeries = function(cfg){
           '<div><div class="k">题数</div><div class="v">' + questions.length + '</div></div>' +
         '</div>' +
         '<div class="big" style="color:' + color + '">' + title + '</div>' +
-        '<p>' + (passed ? '面试官合上了本子，说「等通知」。你知道这句话意味着什么。' : '面试官说「我们后面再联系」。你听懂了这句话。') + '</p>' +
+        '<p>' + (passed ? '面试官合上了本子，说「等通知」。你知道这句话意味着什么。' : '面试官说「我们后面再联系」。') + '</p>' +
         '<button class="btn btn-primary" id="dc-finish" style="margin-top:20px">继 续</button>' +
       '</div>';
     shell.body.querySelector('#dc-finish').addEventListener('click', function(){
@@ -7585,7 +7166,7 @@ G.mini.puzzle = function(cfg){
     var total = count;
     var title, color, sub;
     if(cfg.bank === 'yan'){
-      if(correct === total){ title = '全对 · 导师点头'; color = '#9ecfe4'; sub = '导师在名单上写了什么，你没看清。但他笑了。'; }
+      if(correct === total){ title = '全对 · 导师点头'; color = '#9ecfe4'; sub = '导师在名单上写了什么，似乎对你很满意。'; }
       else if(correct >= total - 1){ title = '正常'; color = '#f2d06b'; sub = '有一题答得含糊，总体还在他的预期里。'; }
       else { title = '被刷风险大增'; color = '#f0a6c0'; sub = '导师把笔放下，说「基础还是要再补一补」。'; }
     } else {
@@ -7593,7 +7174,7 @@ G.mini.puzzle = function(cfg){
       else if(correct >= 2){ title = '正常'; color = '#f2d06b'; sub = '够用了。行测这种东西，没有人能全对。'; }
       else { title = '大概率落榜'; color = '#f0a6c0'; sub = '你盯着那道图形推理，直到交卷铃响。'; }
     }
-    if(timeout) sub = '时间到了。剩下 ' + (total - answered) + ' 题按错算。' + sub;
+    if(timeout) sub = '时间到了。' + sub;
 
     shell.body.innerHTML =
       '<div class="mini-result">' +
@@ -7648,7 +7229,7 @@ G.mini.startup = function(cfg){
 
   var shell = G.mini.shell({
     title:'创业模拟',
-    sub:'8 个月 · 拿投资、招人、活下来'
+    sub:'8 个月 · 拿投资、活下来'
   });
 
   function pushLog(t){ st.log.unshift(t); if(st.log.length > 8) st.log.pop(); }
@@ -7691,7 +7272,7 @@ G.mini.startup = function(cfg){
       } },
     { id:'fire', name:'救火 / 稳住团队', desc:'花 5000 · 团队 +1 或止损',
       run:function(){
-        if(st.cash < 5000){ pushLog('连救火的钱都没有，办公室的灯坏了一周。'); return; }
+        if(st.cash < 5000){ pushLog('团队中的人陆续提出离职申请，却没钱挽留。'); return; }
         st.cash -= 5000;
         if(st.team < 3){ st.team += 1; pushLog('第 ' + st.month + ' 月：把人劝回来了，团队恢复。'); }
         else { st.users += Math.round(st.users*0.05); pushLog('第 ' + st.month + ' 月：稳住了核心用户，留存回升。'); }
@@ -7701,9 +7282,9 @@ G.mini.startup = function(cfg){
   var EVENTS = [
     { p:0.18, run:function(){ st.users = Math.round(st.users*0.9); pushLog('竞品上线，用户流失 10%。'); } },
     { p:0.14, run:function(){ st.team = Math.max(0, st.team-1); pushLog('合伙人退股，团队少一个人。'); } },
-    { p:0.14, run:function(){ st.cash -= 12000; pushLog('一笔坏账，赔了 1.2 万。'); } },
+    { p:0.14, run:function(){ st.cash -= 12000; pushLog('赔了 1.2 万。'); } },
     { p:0.16, run:function(){ st.users = Math.round(st.users*1.25)+200; pushLog('被一个科技博主写了，用户涨了 25%。'); } },
-    { p:0.12, run:function(){ st.product = Math.max(0, st.product-6); pushLog('服务器崩了两天，产品评分掉了。'); } }
+    { p:0.12, run:function(){ st.product = Math.max(0, st.product-6); pushLog('服务器404了两天，产品评分大幅下降。'); } }
   ];
 
   function monthlyCost(){ return S.costPerMonth + st.team*S.teamCost; }
@@ -7789,9 +7370,9 @@ G.mini.startup = function(cfg){
     var color = result === '上市' ? '#f2d06b' : result === '被收购' ? '#9ecfe4' : result === '小而美' ? '#f2efe6' : '#f0a6c0';
     var texts = {
       '上市':'你敲了钟。西装是租的，手是抖的。',
-      '被收购':'没上市，但也没输。合同上的数字够你在老家买一套房。',
-      '小而美':'八个人，一间办公室，每个月能发出工资。',
-      '烧光':'最后一个月，办公室的空调停了。你把电脑搬回了家。',
+      '被收购':'没上市，但也还行。合同上的数字够你在老家买一套房。',
+      '小而美':'八个人，一间办公室，每个月能发出工资就不错了。',
+      '烧光':'最后一个月，你把电脑搬回了家。',
       '跑路':'合伙人一个个离开。最后一天，办公室里只剩下你和一个纸箱。'
     };
     if(result === '上市') G.sfx.win(); else if(result === '被收购') G.sfx.win(); else G.sfx.lose();
@@ -7892,7 +7473,7 @@ A.setup = function(){
   function step1(){
     U.modal({
       eyebrow:'决战篇 · 第一周', title:'定岗、定城市',
-      body:'<p>秋招正式开闸。第一件事不是投简历，是想清楚：你要去哪儿，做什么。</p>' +
+      body:'<p>秋招正式开闸。</p>' +
            '<div class="section-label" style="margin:16px 0 8px">岗位</div>' +
            '<div class="pick-row">' + roles.map(function(r){
              return '<button class="pick-chip ' + (tmp.role === r ? 'sel' : '') + '" data-role="' + r + '">' + r + '</button>';
@@ -7938,7 +7519,7 @@ A.setup = function(){
            '<p>选创业，秋招的 20 周会被压缩成「创业 17 周 + 应急 3 周」。</p>' +
            '<p style="color:#f2d06b">毕设答辩 −10，心态每月 −5，失败不可逆。</p>',
       opts:[
-        { label:'创业 · 把秋招赌掉', hint:'进入创业模拟 · 17 周', onClick:function(){
+        { label:'创业', hint:'进入创业模拟 · 17 周', onClick:function(){
             s.autumn.mode = 'startup';
             G.log('你选择了创业。秋招停摆。', 'chapter');
             A.runStartup();
@@ -7956,13 +7537,13 @@ A.setup = function(){
     var score = G.resumeScore();
     U.modal({
       eyebrow:'决战篇 · 简历定稿', title:'简历分 ' + score,
-      body:'<p>你把简历又看了一遍。学历那一行永远在最上面。</p>' +
+      body:'<p>金子在哪里都会发光。</p>' +
            '<div class="kv-grid" style="margin-top:14px">' +
              G.resumeBreakdown().map(function(b){
                return '<div class="kv"><div class="k">' + b.k + '</div><div class="v">' + b.v + '</div></div>';
              }).join('') +
            '</div>' +
-           '<p style="margin-top:14px;color:#c9c4b8;font-size:12px">简历分越高，笔试难度越低。它不会直接给你 offer。</p>',
+           '<p style="margin-top:14px;color:#c9c4b8;font-size:12px">简历分越高，笔试通过率越高。</p>',
       size:'wide',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="au-start">开始投递</button></div>',
       onMount:function(p){
@@ -8231,7 +7812,7 @@ A.applyFlow = function(){
     return c.status === 'pool' || c.status === 'ghosted';
   });
   if(pool.length < 1){
-    U.alert('没公司可投了', '<p>列表已经空了。你知道这意味着什么。</p>', function(){ A.renderStage(); }, '知道了');
+    U.alert('没公司可投了', '<p>偌大世界，竟没有一个机会。</p>', function(){ A.renderStage(); }, '知道了');
     return;
   }
   var chosen = [];
@@ -8240,7 +7821,7 @@ A.applyFlow = function(){
   function renderPick(){
     U.modal({
       eyebrow:'投递 · 选 ' + need + ' 家', title:'这一轮投谁',
-      body:'<p>一次投递只跑一次跑酷。选错了，这一轮就废了。</p>' +
+      body:'<p>找工作需要跑起来。</p>' +
            '<div class="pick-list" style="margin-top:14px">' +
              pool.map(function(c,i){
                var sel = chosen.indexOf(c.id) >= 0;
@@ -8301,7 +7882,7 @@ A.applyFlow = function(){
             c.miss = (c.miss || 0) + 1;
             c.status = 'ghosted';
             lines.push('<div style="color:#f0a6c0">× ' + c.name + ' 已读不回</div>' +
-              (!okByCount ? '<div style="font-size:11px;color:#7d8a9e">　跑酷没跟上节奏</div>' :
+              (!okByCount ? '<div style="font-size:11px;color:#7d8a9e">　没跟上节奏</div>' :
                '<div style="font-size:11px;color:#7d8a9e">　简历分差 ' + Math.max(0, A.need(c) - resume) + ' 分</div>'));
           }
         });
@@ -8350,7 +7931,7 @@ A.oaWeek = function(){
   U.modal({
     eyebrow:'笔试周 · 第 ' + s.week + ' 周', title:'OA 来了',
     body:'<p>' + pending.length + ' 家公司的笔试链接躺在邮箱里，都写着「48 小时内完成」。</p>' +
-         '<p>选一种打法，一次应用到本周所有笔试。</p>',
+         '<p>既来之，则安之。</p>',
     opts:strategies.map(function(st){
       var ok = st.need();
       return { label:st.name, hint:ok ? st.desc : (st.id === 'drill' ? '还没有刷题加成' : '人脉不足或已用掉'),
@@ -8402,7 +7983,7 @@ A.interviewFlow = function(){
 
   U.modal({
     eyebrow:'面试周', title:'去面哪一家',
-    body:'<p>一周只够认真准备一场。选一家。</p>',
+    body:'<p>一周只够认真准备一场面试。</p>',
     size:'wide',
     opts:list.map(function(c){
       return { label:c.name + '（' + c.tier + '）',
@@ -8439,7 +8020,7 @@ A.interviewFlow = function(){
           c.status = 'rejected';
           G.gainRes('mood', -6);
           G.log(c.name + ' 面试没过。', 'bad');
-          U.alert('没通过', '<p>你没有等到消息。一周后，官网上的岗位状态变成了「已招满」。</p>',
+          U.alert('没通过', '<p>你没有等到消息。一周后，官网上的岗位被下了。</p>',
             function(){ U.refresh(); G.flow.advance(); }, '知道了');
         }
       }
@@ -8459,7 +8040,7 @@ A.offerWeek = function(){
     }).join('');
     U.modal({
       eyebrow:'第 13 周 · 开奖', title:'你有 ' + au.offers.length + ' 个 offer',
-      body:'<p>手机震了三次。你按顺序点开，心跳一次比一次快。</p><div style="margin-top:12px">' + lines + '</div>' +
+      body:'<p>手机震了三次。</p><div style="margin-top:12px">' + lines + '</div>' +
            '<p style="margin-top:14px;color:#c9c4b8;font-size:12px">接下来三周可以谈薪。谈好了再签。</p>',
       size:'narrow',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="of-ok">继 续</button></div>',
@@ -8474,7 +8055,7 @@ A.offerWeek = function(){
   if(s.week === 15 && !au.offers.length){
     U.modal({
       eyebrow:'第 15 周', title:'还没有 offer',
-      body:'<p>提前批结束了。群里开始出现「上岸」两个字。</p>' +
+      body:'<p>提前批结束了。群里陆续有人「上岸」。</p>' +
            '<p>你知道还有正式批、还有春招。但你也知道，越往后越难。</p>',
       size:'narrow',
       footHTML:'<div class="modal-foot"><button class="btn btn-primary" id="no-ok">继 续</button></div>',
@@ -8494,7 +8075,7 @@ A.negotiate = function(){
   if(!au.offers.length){ U.toast('没有可谈的 offer', 'down', ''); return; }
   var target = au.offers[au.offers.length-1];
   G.mini.diceOne({
-    title:'谈薪', question:'「这个数还有空间吗？」——你把这句话说出口了。',
+    title:'谈薪', question:'「这个数还有空间吗？」',
     dc:15, extra:Math.round(s.stats.comm/20), nextLabel:'看结果',
     onDone:function(r){
       if(r.success){
@@ -8528,7 +8109,7 @@ A.sign = function(){
                  s.offers = s.offers.concat([o]);
                  G.log('签约：' + o.name + '，' + o.salary + ' 万。', 'good');
                  G.gainRes('mood', 12);
-                 U.alert('签了', '<p>你在三方协议上签了名字，日期写得有点歪。</p><p>' + o.name + ' · ' + o.salary + ' 万/年。</p><p>你拍了张照，发给了家里。</p>',
+                 U.alert('签了', '<p>你在三方协议上签了名字，人生新篇章就此开始。</p><p>' + o.name + ' · ' + o.salary + ' 万/年。</p><p>你拍了张照，发给了家里。</p>',
                    function(){ U.refresh(); G.flow.advance(); }, '继续');
                } };
     }).concat([{ label:'再等等，也许还有更好的', hint:'心态 −2',
@@ -8641,8 +8222,8 @@ L.chooseRoute = function(){
 
   function render(){
     var routes = [
-      { id:'job', name:'秋招二战', desc:'补招、捡漏 · 岗位质量降一档' },
-      { id:'spring', name:'春招', desc:'岗位少、节奏快 · 九月到十二月' },
+      { id:'job', name:'秋招二战', desc:'补招、捡漏' },
+      { id:'spring', name:'春招', desc:'岗位少、节奏快' },
       { id:'kaoyan', name:'考研二战', desc:'初试 + 复试解密 · 复习进度 ' + Math.round(s.routes.kaoyan) + '%' },
       { id:'kaogong', name:'考公', desc:'行测解密 + 面试 · 复习进度 ' + Math.round(s.routes.kaogong) + '%' }
     ];
@@ -8651,7 +8232,7 @@ L.chooseRoute = function(){
     }
     U.modal({
       eyebrow:'第二人生 · 第一周', title:'这一年，怎么过',
-      body:'<p>毕业证拿到了。同学陆续入职，你的时间忽然变得很完整，也很空。</p>' +
+      body:'<p>毕业证拿到了。同学陆续入职，你的身旁空无一人。</p>' +
            '<p>选 <b>1 条主线 + 1 条辅线</b>。辅线效率只有 60%。</p>' +
            (hasOffer ? '<p style="color:#f2d06b">你手上还有一个 offer。选别的路，就意味着毁约——违约金 5000，口碑也会受影响。</p>' : '') +
            '<div class="section-label" style="margin:16px 0 8px">主线</div>' +
@@ -8728,9 +8309,9 @@ L.renderStage = function(){
   var scene = [
     '出租屋的窗户朝北，一年四季没有太阳。',
     '自习室的空调开得很足，你带了一件外套。',
-    '楼下的便利店换了第三批店员，你还没有工作。',
+    '楼下的便利店换了第三批店员，你却还没有工作。',
     '手机里还留着去年秋招的群，没人再说话了。',
-    '日历上划掉的格子越来越多。'
+    '没时间了。'
   ][(s.week - 1) % 5];
 
   var prog = '';
@@ -8890,7 +8471,7 @@ L.civilWritten = function(){
             s2.secondlife.flags.written = false;
             G.gainRes('mood', -12);
             G.log('考公笔试没过。', 'bad');
-            U.alert('没进面', '<p>分数线出来，你差了 3 分。</p><p>你想起那三道图形推理，其中一道你盯了很久。</p>',
+            U.alert('没进面', '<p>分数线出来，你差了 3 分。</p><p>你想起那三道图形推理，其中一道你认为很没逻辑。</p>',
               function(){ U.refresh(); L.renderStage(); }, '知道了');
           }
         }
@@ -8922,7 +8503,7 @@ L.civilInterview = function(){
         s.secondlife.flags.interview = false;
         G.gainRes('mood', -18);
         G.log('考公面试被刷。', 'bad');
-        U.alert('面试被刷', '<p>面试分数很低。你后来才知道，那个岗位有 300 人报名。</p><p>你走出考场，天很蓝。</p>',
+        U.alert('面试被刷', '<p>面试分数很低。面试光排队的都有近百人。</p><p>你走出考场，天很蓝。</p>',
           function(){ G.flow.advance(); }, '知道了');
       }
     }
@@ -8936,7 +8517,7 @@ L.gradExam = function(){
   var pass = G.chance(p);
   U.modal({
     eyebrow:'考研 · 初试', title:'十二月，考场',
-    body:'<p>两天，四门。第二天下午的专业课，你写满了十一页。</p>' +
+    body:'<p>两天，四门考试。不在大厂当牛马，就在项目组当牛马。</p>' +
          '<p style="color:#c9c4b8;font-size:12px">复习进度 ' + Math.round(s.routes.kaoyan) + '% · 专业 ' + Math.round(s.stats.major) + '</p>',
     opts:[{ label:'查分', onClick:function(){
       if(pass){
@@ -8950,7 +8531,7 @@ L.gradExam = function(){
         s.kaoyanResult = '落榜';
         G.gainRes('mood', -18);
         G.log('考研初试没过。', 'bad');
-        U.alert('差了一点', '<p>总分比国家线低了 6 分。</p><p>你关掉页面，把专业课书摞在一起，没有扔。</p>',
+        U.alert('差了一点', '<p>总分比国家线低了 6 分。</p><p>你关掉页面，把专业课书摞在一起，流下眼泪。</p>',
           function(){ U.refresh(); G.flow.advance(); }, '知道了');
       }
     } }]
@@ -8980,7 +8561,7 @@ L.gradRetest = function(){
             s2.kaoyanResult = '上岸';
             G.gainRes('mood', 8);
             G.log('考研复试通过。', 'good');
-            U.alert('拟录取', '<p>有一个问题答得含糊，但导师点了点头。</p><p>你被录了。</p>',
+            U.alert('拟录取', '<p>有一个问题回答的一般，但导师点了点头。</p><p>你被录了。</p>',
               function(){ U.refresh(); G.flow.advance(); }, '继续');
           } else {
             s2.kaoyanResult = '落榜';
@@ -9559,7 +9140,7 @@ M.help = function(){
       '<p>📮 <b>跑酷投递</b>：5 秒内点中 HR 头像（PC 6 次 / 手机 9 次）。人脉越高，HR 动得越慢、越好点。<br>' +
       '🎲 <b>跑团面试</b>：d20 + 六维加值 vs 难度 DC，三题过两题。<br>' +
       '🧩 <b>解密</b>：考公行测 3 题 90 秒 / 考研复试 2 题。<br>' +
-      '🚀 <b>创业</b>：8 个月，拿投资、招人、活下来。会吃掉大四秋招。</p>' +
+      '🚀 <b>创业</b>：8 个月，拿投资、活下来。会吃掉大四秋招。</p>' +
       '<p style="color:#c9c4b8">提示：先把「专业能力」和「竞赛」拉起来，转学和秋招都吃这两项。人脉决定你能不能拿到情报。</p>',
     size:'wide',
     closable:true,
